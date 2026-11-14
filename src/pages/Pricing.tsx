@@ -46,14 +46,14 @@ export default function Pricing() {
       <PricingValueBanner />
 
       {/* 3. LIGHT PRICING & PLAN CARDS */}
-      <section id="pricing-plans" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto space-y-12">
+      <section id="pricing-plans" className="py-12 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-b border-slate-200/80">
+        <div className="max-w-6xl mx-auto space-y-10">
           
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#00695C] bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
               Commercial Tiers
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-bold text-slate-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight">
               Transparent, per-seat platform plans.
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -61,7 +61,7 @@ export default function Pricing() {
             </p>
 
             {/* Billing Frequency Toggle */}
-            <div className="pt-4">
+            <div className="pt-3">
               <PricingToggle
                 billingCycle={billingCycle}
                 onChange={setBillingCycle}
@@ -71,7 +71,7 @@ export default function Pricing() {
           </div>
 
           {/* 4 Plan Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-4 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 pt-2 items-stretch">
             {PRICING_PLANS.map((plan) => (
               <PricingPlanCard
                 key={plan.id}
@@ -83,16 +83,16 @@ export default function Pricing() {
           </div>
 
           {/* Under-grid assurance note */}
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 shadow-2xs">
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#00695C] shrink-0" />
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600 shadow-2xs">
+            <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+              <ShieldCheck className="w-4 h-4 text-[#00695C] shrink-0 mt-0.5 sm:mt-0" />
               <span>
                 <strong>Zero Hidden Seat Lock-ins:</strong> Add or remove seats dynamically via your tenant dashboard. Unused seats are never penalized.
               </span>
             </div>
             <a
               href="#decision-helper"
-              className="font-semibold text-[#00695C] hover:text-[#004D40] whitespace-nowrap"
+              className="font-semibold text-[#00695C] hover:text-[#004D40] sm:whitespace-nowrap shrink-0"
             >
               Need help deciding which tier fits? Use the Decision Guide ↓
             </a>
@@ -132,46 +132,46 @@ export default function Pricing() {
       <PricingFAQ />
 
       {/* 12. HIGH-IMPACT FINAL CTA */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#00695C] via-[#00574B] to-[#004D40] text-white relative overflow-hidden">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#00695C] via-[#00574B] to-[#004D40] text-white relative overflow-hidden">
         {/* Subtle decorative circles */}
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5 pointer-events-none blur-2xl" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-black/10 pointer-events-none blur-2xl" />
 
-        <div className="max-w-4xl mx-auto text-center space-y-8 relative z-10">
+        <div className="max-w-4xl mx-auto text-center space-y-7 relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-semibold uppercase tracking-wider">
             <CheckCircle2 className="w-3.5 h-3.5 text-teal-300" />
             Clear Operational Path
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-[1.08]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-white leading-[1.08]">
             Ready to find the right setup <br className="hidden sm:block" />
             for your sales team?
           </h2>
 
-          <p className="text-base sm:text-xl text-teal-100/90 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-teal-100/90 leading-relaxed max-w-2xl mx-auto">
             Book a 20-minute architecture review with our solution engineering team. We'll map your team hierarchy, evaluate calling volumes, and structure a transparent commercial plan.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-2">
             <Link
               to="/contact"
               onClick={() => trackEvent('get_started_click', { source: 'pricing_final_cta' })}
-              className="inline-flex items-center gap-2 h-14 px-8 rounded-xl bg-white text-[#00695C] hover:bg-slate-50 text-base font-bold transition-all shadow-lg hover:shadow-xl active:scale-[0.99]"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] h-12 px-7 rounded-xl bg-white text-[#00695C] hover:bg-slate-50 text-sm sm:text-base font-bold transition-all shadow-lg hover:shadow-xl active:scale-[0.99]"
             >
               <span>Book Architecture Review</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </Link>
             <Link
               to="/contact"
               onClick={() => trackEvent('demo_click', { source: 'pricing_final_cta' })}
-              className="inline-flex items-center gap-2 h-14 px-7 rounded-xl bg-teal-800/60 hover:bg-teal-800 border border-teal-600/40 text-white text-base font-semibold transition-all"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] h-12 px-6 rounded-xl bg-teal-800/60 hover:bg-teal-800 border border-teal-600/40 text-white text-sm sm:text-base font-semibold transition-all"
             >
-              <Calendar className="w-4 h-4 text-teal-200" />
+              <Calendar className="w-4 h-4 text-teal-200 shrink-0" />
               <span>Request Guided Demo</span>
             </Link>
           </div>
 
-          <div className="pt-6 border-t border-teal-600/40 flex flex-wrap items-center justify-center gap-8 text-xs font-mono text-teal-200/90">
+          <div className="pt-6 border-t border-teal-600/40 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-teal-200/90">
             <span>✓ Multi-Tenant PostgreSQL Isolation</span>
             <span>✓ In-Browser WebRTC Softphone</span>
             <span>✓ Zero-Bypass DNC Verification</span>

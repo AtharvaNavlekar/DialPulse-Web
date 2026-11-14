@@ -47,12 +47,12 @@ export default function Cookies() {
   };
 
   return (
-    <div className="flex flex-col bg-surface min-h-screen text-on-surface">
+    <div className="flex flex-col bg-surface min-h-screen text-on-surface overflow-x-clip">
       {/* Hero Header */}
-      <section className="relative pt-12 pb-16 md:pt-20 md:pb-20 bg-surface border-b border-outline-variant/60 overflow-hidden">
+      <section className="relative pt-10 pb-12 md:pt-16 md:pb-16 bg-surface border-b border-outline-variant/60 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,105,92,0.05),transparent_60%)] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl">
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -73,21 +73,21 @@ export default function Cookies() {
             </div>
 
             {/* Title */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-on-surface leading-[1.1] mb-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-display font-bold tracking-tight text-on-surface leading-[1.1] mb-6">
               Cookie & Local <br />
               <span className="text-primary">Storage Policy</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-lg sm:text-xl text-on-surface-variant leading-relaxed max-w-3xl mb-8">
+            <p className="text-base sm:text-lg lg:text-xl text-on-surface-variant leading-relaxed max-w-3xl mb-8">
               This policy explains how DialPulse uses cookies, browser local storage, and similar client technologies across our website and CRM application. We prioritize data minimization and zero cross-site advertising surveillance.
             </p>
 
             {/* Quick Actions Card */}
             <div className="p-4 sm:p-5 rounded-2xl bg-surface-container border border-outline-variant/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 max-w-3xl">
               <div className="space-y-1">
-                <div className="text-xs font-bold text-on-surface">Manage Your Stored Choices</div>
-                <div className="text-xs text-on-surface-variant">
+                <div className="text-sm font-bold text-on-surface">Manage Your Stored Choices</div>
+                <div className="text-xs sm:text-sm text-on-surface-variant">
                   Current consent status:{' '}
                   <span className="font-mono text-primary font-semibold">
                     {preferences.hasConsented ? 'Customized' : 'Default (Essential Only)'}
@@ -97,7 +97,7 @@ export default function Cookies() {
               <button
                 type="button"
                 onClick={openPreferences}
-                className="px-4 py-2 rounded-xl bg-primary hover:bg-[#004D40] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-primary hover:bg-[#004D40] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer"
               >
                 <Sliders className="w-3.5 h-3.5" />
                 <span>Change Cookie Preferences</span>
@@ -108,7 +108,7 @@ export default function Cookies() {
       </section>
 
       {/* Main Content Body */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-12 w-full">
         {/* Section 1: What Are Cookies */}
         <section className="space-y-4">
           <span className="text-xs font-mono font-bold tracking-widest text-primary uppercase block">
@@ -117,10 +117,10 @@ export default function Cookies() {
           <h2 className="text-2xl sm:text-3xl font-display font-bold text-on-surface">
             What Are Cookies and Local Storage?
           </h2>
-          <p className="text-sm text-on-surface-variant leading-relaxed">
+          <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
             Cookies are small text files placed on your computer or mobile device when you load a webpage. Browser LocalStorage and SessionStorage are modern client storage mechanisms that allow applications to persist state directly inside your browser sandbox without sending that data in every HTTP header.
           </p>
-          <p className="text-sm text-on-surface-variant leading-relaxed">
+          <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
             DialPulse relies primarily on modern browser local storage for UI settings and cryptographically signed session tokens. We strictly limit storage to operational necessities.
           </p>
         </section>
@@ -137,19 +137,19 @@ export default function Cookies() {
           <div className="space-y-4">
             {/* 1. Strictly Necessary */}
             <div className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-primary" />
-                  <h3 className="text-sm font-bold text-on-surface">1. Strictly Necessary Storage</h3>
+                  <Lock className="w-4 h-4 text-primary shrink-0" />
+                  <h3 className="text-sm sm:text-base font-bold text-on-surface">1. Strictly Necessary Storage</h3>
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
+                <span className="font-mono text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
                   Always Required
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              <p className="text-sm text-on-surface-variant leading-relaxed">
                 These storage keys are indispensable for the website and web application to function properly. They handle user authentication, tenant routing verification, CSRF token protection, and remembering your cookie consent state. Disabling them would prevent access to protected areas of the CRM.
               </p>
-              <div className="p-3 rounded-xl bg-surface-container-low text-xs font-mono text-on-surface-variant space-y-1">
+              <div className="p-3 rounded-xl bg-surface-container-low text-xs font-mono text-on-surface-variant space-y-1.5 break-all sm:break-normal">
                 <div>• <code className="text-primary font-semibold">dialpulse_cookie_consent_v1</code>: Records your consent choice (LocalStorage).</div>
                 <div>• <code className="text-primary font-semibold">auth_session_token</code>: Encrypted JWT session identifier for authenticated users.</div>
               </div>
@@ -157,48 +157,48 @@ export default function Cookies() {
 
             {/* 2. Functional & Preferences */}
             <div className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-primary" />
-                  <h3 className="text-sm font-bold text-on-surface">2. Functional & UI Preferences</h3>
+                  <Sliders className="w-4 h-4 text-primary shrink-0" />
+                  <h3 className="text-sm sm:text-base font-bold text-on-surface">2. Functional & UI Preferences</h3>
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded border border-outline-variant uppercase">
+                <span className="font-mono text-xs font-semibold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded border border-outline-variant uppercase">
                   Optional
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              <p className="text-sm text-on-surface-variant leading-relaxed">
                 These keys remember your customization choices, such as your selected billing cycle (Monthly vs Annual) on pricing tables, collapsed sidebar state in the CRM console, or softphone audio device settings.
               </p>
             </div>
 
             {/* 3. Analytics & Telemetry */}
             <div className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-primary" />
-                  <h3 className="text-sm font-bold text-on-surface">3. Analytics & Usage Telemetry</h3>
+                  <Layers className="w-4 h-4 text-primary shrink-0" />
+                  <h3 className="text-sm sm:text-base font-bold text-on-surface">3. Analytics & Usage Telemetry</h3>
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded border border-outline-variant uppercase">
+                <span className="font-mono text-xs font-semibold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded border border-outline-variant uppercase">
                   Optional
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                Aggregated insights into how visitors navigate public documentation. In the current release, telemetry is handled via an internal analytics dispatcher (<code className="font-mono text-xs text-primary">/src/lib/analytics/index.ts</code>) that logs structured operational events. <strong>No external advertising trackers or third-party behavioral pixels are currently loaded.</strong>
+              <p className="text-sm text-on-surface-variant leading-relaxed">
+                Aggregated insights into how visitors navigate public documentation. In the current release, telemetry is handled via an internal analytics dispatcher (<code className="font-mono text-xs text-primary break-all">/src/lib/analytics/index.ts</code>) that logs structured operational events. <strong>No external advertising trackers or third-party behavioral pixels are currently loaded.</strong>
               </p>
             </div>
 
             {/* 4. Marketing & Third-Party Advertising */}
             <div className="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <h3 className="text-sm font-bold text-on-surface">4. Marketing & Targeted Advertising</h3>
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <h3 className="text-sm sm:text-base font-bold text-on-surface">4. Marketing & Targeted Advertising</h3>
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
+                <span className="font-mono text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
                   Inactive / Zero Trackers
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              <p className="text-sm text-on-surface-variant leading-relaxed">
                 Marketing cookies are typically utilized by third-party ad networks (e.g. Google Ads Remarketing, Meta Pixel, LinkedIn Insight Tag) to profile users across different domains. <strong>DialPulse does not participate in third-party advertising tracking networks and does not sell or share browsing telemetry with data brokers.</strong>
               </p>
             </div>

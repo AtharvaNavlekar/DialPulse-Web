@@ -28,12 +28,12 @@ export default function Refund() {
   });
 
   return (
-    <div className="flex flex-col bg-surface min-h-screen text-on-surface">
+    <div className="flex flex-col bg-surface min-h-screen text-on-surface overflow-x-clip">
       {/* Hero Header */}
-      <section className="relative pt-12 pb-16 md:pt-20 md:pb-20 bg-surface border-b border-outline-variant/60 overflow-hidden">
+      <section className="relative pt-10 pb-12 md:pt-16 md:pb-16 bg-surface border-b border-outline-variant/60 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,105,92,0.05),transparent_60%)] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl">
             {/* Eyebrow & Badges */}
             <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -54,13 +54,13 @@ export default function Refund() {
             </div>
 
             {/* Title */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-on-surface leading-[1.1] mb-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-display font-bold tracking-tight text-on-surface leading-[1.1] mb-6">
               Refund & Cancellation <br />
               <span className="text-primary">Policy</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-lg sm:text-xl text-on-surface-variant leading-relaxed max-w-3xl mb-8">
+            <p className="text-base sm:text-lg lg:text-xl text-on-surface-variant leading-relaxed max-w-3xl mb-8">
               DialPulse is a B2B enterprise telecalling CRM and operational sales management platform. 
               This document outlines how subscription cancellations, seat adjustments, telephony carrier charges, and refund requests are handled.
             </p>
@@ -77,7 +77,7 @@ export default function Refund() {
       </section>
 
       {/* Main Content Sections */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-12 w-full">
         {/* Section 1: Business-to-Business Premise */}
         <section className="space-y-4">
           <span className="text-xs font-mono font-bold tracking-widest text-primary uppercase block">
@@ -206,7 +206,7 @@ export default function Refund() {
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-semibold text-on-surface">Early Annual Commitment Termination</td>
-                  <td className="py-3 px-4 font-mono text-[11px] text-amber-800">To be confirmed / Per Order Form</td>
+                  <td className="py-3 px-4 font-mono text-xs text-amber-800">To be confirmed / Per Order Form</td>
                   <td className="py-3 px-4">Early cancellation of discounted annual contracts is subject to negotiated contract terms.</td>
                 </tr>
               </tbody>

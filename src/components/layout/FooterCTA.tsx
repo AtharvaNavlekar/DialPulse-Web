@@ -12,7 +12,7 @@ export function FooterCTA() {
   const { ctaPanel } = footerNavigation;
 
   return (
-    <div className="w-full bg-[#004D40] text-white relative overflow-hidden py-20 md:py-24 border-b border-teal-900/60">
+    <div className="w-full bg-[#004D40] text-white relative overflow-hidden py-14 md:py-20 border-b border-teal-900/60">
       {/* Background Architectural Geometry */}
       <div className="absolute inset-0 pointer-events-none opacity-25">
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#80D5C4]/20 blur-3xl" />
@@ -20,19 +20,19 @@ export function FooterCTA() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80D5C4_1px,transparent_1px),linear-gradient(to_bottom,#80D5C4_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-10" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-3xl mx-auto text-center space-y-5">
           
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#80D5C4] text-xs font-mono font-semibold uppercase tracking-wider backdrop-blur-sm">
             <Sparkles className="w-3.5 h-3.5" />
             <span>OPERATIONAL ARCHITECTURE</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-[1.1]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-[1.1]">
             {ctaPanel.headline}
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl text-teal-100/90 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-teal-100/90 leading-relaxed max-w-2xl mx-auto">
             {ctaPanel.supportingText}
           </p>
 

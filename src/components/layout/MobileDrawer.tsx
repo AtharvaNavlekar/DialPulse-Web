@@ -179,7 +179,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                   aria-expanded={expandedSection === 'product'}
                   onClick={() => toggleSection('product')}
                   className={cn(
-                    'w-full flex items-center justify-between p-3 text-left transition-colors cursor-pointer',
+                    'w-full min-h-[44px] flex items-center justify-between p-3 text-left transition-colors cursor-pointer',
                     expandedSection === 'product'
                       ? 'bg-teal-50/70 text-[#00695C]'
                       : isProductActive
@@ -187,10 +187,10 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                       : 'text-slate-800 hover:bg-slate-100/60'
                   )}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={cn(
-                        'w-7 h-7 rounded-lg flex items-center justify-center transition-colors',
+                        'w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors',
                         expandedSection === 'product' || isProductActive
                           ? 'bg-[#00695C] text-white shadow-2xs'
                           : 'bg-slate-100 text-slate-600'
@@ -198,11 +198,11 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                     >
                       <Layers className="w-4 h-4" />
                     </div>
-                    <span className="text-sm font-semibold tracking-tight">
+                    <span className="text-sm font-semibold tracking-tight truncate">
                       {headerNavigation.product.title}
                     </span>
                     {isProductActive && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-teal-100/70 text-[#00695C] font-semibold">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded-full bg-teal-100/70 text-[#00695C] font-semibold shrink-0">
                         Active
                       </span>
                     )}
@@ -256,9 +256,9 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                                   <Icon className="w-3.5 h-3.5" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <div className="truncate font-semibold">{item.label}</div>
+                                  <div className="truncate font-semibold text-sm">{item.label}</div>
                                   {item.description && (
-                                    <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                                    <div className="text-xs text-slate-500 truncate mt-0.5">
                                       {item.description}
                                     </div>
                                   )}
@@ -268,7 +268,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                           }
                         )}
 
-                        <div className="pt-2 pb-1 text-[10px] font-mono uppercase text-slate-400 px-2 font-bold tracking-wider">
+                        <div className="pt-2 pb-1 text-xs font-mono uppercase text-slate-500 px-2 font-bold tracking-wider">
                           Featured Capabilities
                         </div>
 
@@ -283,7 +283,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                               to={item.href}
                               onClick={onClose}
                               className={cn(
-                                'flex items-center gap-2.5 p-2 rounded-lg text-xs transition-colors border',
+                                'min-h-[44px] flex items-center gap-2.5 p-2 rounded-lg text-sm transition-colors border',
                                 active
                                   ? 'bg-teal-50/80 border-teal-200/70 text-[#00695C] font-semibold'
                                   : 'text-slate-700 hover:text-[#00695C] hover:bg-slate-50 border-transparent'
@@ -295,7 +295,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                                   active ? 'bg-[#00695C] text-white' : 'bg-slate-100 text-slate-500'
                                 )}
                               >
-                                <Icon className="w-3 h-3" />
+                                <Icon className="w-3.5 h-3.5" />
                               </div>
                               <span className="truncate">{item.label}</span>
                             </Link>
@@ -307,7 +307,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                           <Link
                             to={headerNavigation.product.bottomAction.href}
                             onClick={onClose}
-                            className="flex items-center justify-between p-2 text-xs font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
+                            className="min-h-[44px] flex items-center justify-between p-2 text-xs font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
                           >
                             <span>{headerNavigation.product.bottomAction.label}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -330,7 +330,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                   aria-expanded={expandedSection === 'solutions'}
                   onClick={() => toggleSection('solutions')}
                   className={cn(
-                    'w-full flex items-center justify-between p-3 text-left transition-colors cursor-pointer',
+                    'w-full min-h-[44px] flex items-center justify-between p-3 text-left transition-colors cursor-pointer',
                     expandedSection === 'solutions'
                       ? 'bg-teal-50/70 text-[#00695C]'
                       : isSolutionsActive
@@ -338,10 +338,10 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                       : 'text-slate-800 hover:bg-slate-100/60'
                   )}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={cn(
-                        'w-7 h-7 rounded-lg flex items-center justify-center transition-colors',
+                        'w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors',
                         expandedSection === 'solutions' || isSolutionsActive
                           ? 'bg-[#00695C] text-white shadow-2xs'
                           : 'bg-slate-100 text-slate-600'
@@ -349,11 +349,11 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                     >
                       <Sparkles className="w-4 h-4" />
                     </div>
-                    <span className="text-sm font-semibold tracking-tight">
+                    <span className="text-sm font-semibold tracking-tight truncate">
                       {headerNavigation.solutions.title}
                     </span>
                     {isSolutionsActive && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-teal-100/70 text-[#00695C] font-semibold">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded-full bg-teal-100/70 text-[#00695C] font-semibold shrink-0">
                         Active
                       </span>
                     )}
@@ -406,9 +406,9 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                                 <Icon className="w-3.5 h-3.5" />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="truncate font-semibold">{item.label}</div>
+                                <div className="truncate font-semibold text-sm">{item.label}</div>
                                 {item.description && (
-                                  <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                                  <div className="text-xs text-slate-500 truncate mt-0.5">
                                     {item.description}
                                   </div>
                                 )}
@@ -417,7 +417,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                           );
                         })()}
 
-                        <div className="pt-2 pb-1 text-[10px] font-mono uppercase text-slate-400 px-2 font-bold tracking-wider">
+                        <div className="pt-2 pb-1 text-xs font-mono uppercase text-slate-500 px-2 font-bold tracking-wider">
                           Workflows
                         </div>
 
@@ -432,7 +432,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                               to={item.href}
                               onClick={onClose}
                               className={cn(
-                                'flex items-center gap-2.5 p-2 rounded-lg text-xs transition-colors border',
+                                'min-h-[44px] flex items-center gap-2.5 p-2 rounded-lg text-sm transition-colors border',
                                 active
                                   ? 'bg-teal-50/80 border-teal-200/70 text-[#00695C] font-semibold'
                                   : 'text-slate-700 hover:text-[#00695C] hover:bg-slate-50 border-transparent'
@@ -444,7 +444,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                                   active ? 'bg-[#00695C] text-white' : 'bg-slate-100 text-slate-500'
                                 )}
                               >
-                                <Icon className="w-3 h-3" />
+                                <Icon className="w-3.5 h-3.5" />
                               </div>
                               <span className="truncate">{item.label}</span>
                             </Link>
@@ -456,7 +456,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                           <Link
                             to={headerNavigation.solutions.bottomAction.href}
                             onClick={onClose}
-                            className="flex items-center justify-between p-2 text-xs font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
+                            className="min-h-[44px] flex items-center justify-between p-2 text-xs font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
                           >
                             <span>{headerNavigation.solutions.bottomAction.label}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -479,7 +479,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                   aria-expanded={expandedSection === 'resources'}
                   onClick={() => toggleSection('resources')}
                   className={cn(
-                    'w-full flex items-center justify-between p-3 text-left transition-colors cursor-pointer',
+                    'w-full min-h-[44px] flex items-center justify-between p-3 text-left transition-colors cursor-pointer',
                     expandedSection === 'resources'
                       ? 'bg-teal-50/70 text-[#00695C]'
                       : isResourcesActive
@@ -487,10 +487,10 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                       : 'text-slate-800 hover:bg-slate-100/60'
                   )}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={cn(
-                        'w-7 h-7 rounded-lg flex items-center justify-center transition-colors',
+                        'w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors',
                         expandedSection === 'resources' || isResourcesActive
                           ? 'bg-[#00695C] text-white shadow-2xs'
                           : 'bg-slate-100 text-slate-600'
@@ -498,11 +498,11 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                     >
                       <BookOpen className="w-4 h-4" />
                     </div>
-                    <span className="text-sm font-semibold tracking-tight">
+                    <span className="text-sm font-semibold tracking-tight truncate">
                       {headerNavigation.resources.title}
                     </span>
                     {isResourcesActive && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-teal-100/70 text-[#00695C] font-semibold">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded-full bg-teal-100/70 text-[#00695C] font-semibold shrink-0">
                         Active
                       </span>
                     )}
@@ -555,9 +555,9 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                                 <Icon className="w-3.5 h-3.5" />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="truncate font-semibold">{item.label}</div>
+                                <div className="truncate font-semibold text-sm">{item.label}</div>
                                 {item.description && (
-                                  <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                                  <div className="text-xs text-slate-500 truncate mt-0.5">
                                     {item.description}
                                   </div>
                                 )}
@@ -566,7 +566,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                           );
                         })()}
 
-                        <div className="pt-2 pb-1 text-[10px] font-mono uppercase text-slate-400 px-2 font-bold tracking-wider">
+                        <div className="pt-2 pb-1 text-xs font-mono uppercase text-slate-500 px-2 font-bold tracking-wider">
                           Knowledge & Guidance
                         </div>
 
@@ -581,7 +581,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                               to={item.href}
                               onClick={onClose}
                               className={cn(
-                                'flex items-center gap-2.5 p-2 rounded-lg text-xs transition-colors border',
+                                'min-h-[44px] flex items-center gap-2.5 p-2 rounded-lg text-sm transition-colors border',
                                 active
                                   ? 'bg-teal-50/80 border-teal-200/70 text-[#00695C] font-semibold'
                                   : 'text-slate-700 hover:text-[#00695C] hover:bg-slate-50 border-transparent'
@@ -593,11 +593,11 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                                   active ? 'bg-[#00695C] text-white' : 'bg-slate-100 text-slate-500'
                                 )}
                               >
-                                <Icon className="w-3 h-3" />
+                                <Icon className="w-3.5 h-3.5" />
                               </div>
                               <span className="truncate flex-1">{item.label}</span>
                               {item.isComingSoon && (
-                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200/60 shrink-0">
+                                <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200/60 shrink-0">
                                   Soon
                                 </span>
                               )}
@@ -610,7 +610,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                           <Link
                             to={headerNavigation.resources.bottomAction.href}
                             onClick={onClose}
-                            className="flex items-center justify-between p-2 text-xs font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
+                            className="min-h-[44px] flex items-center justify-between p-2 text-xs font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
                           >
                             <span>{headerNavigation.resources.bottomAction.label}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -629,7 +629,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                 to={headerNavigation.pricing.href}
                 onClick={onClose}
                 className={cn(
-                  'flex items-center justify-between p-3 rounded-xl border text-sm font-semibold transition-colors',
+                  'min-h-[44px] flex items-center justify-between p-3 rounded-xl border text-sm font-semibold transition-colors',
                   isPricingActive
                     ? 'bg-teal-50/70 border-teal-200/80 text-[#00695C]'
                     : 'border-slate-200/80 text-slate-800 hover:bg-slate-100/60 bg-slate-50/40'
@@ -657,14 +657,14 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               <div className="pt-3 mt-1 border-t border-slate-200/80 flex flex-col gap-2">
                 <a
                   href="https://app.dialpulse.com/login"
-                  className="w-full h-10.5 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200/90 hover:bg-slate-100 transition-colors"
+                  className="w-full min-h-[44px] rounded-xl flex items-center justify-center text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200/90 hover:bg-slate-100 transition-colors"
                 >
                   Sign In
                 </a>
                 <Link
                   to={headerNavigation.cta.href}
                   onClick={onClose}
-                  className="w-full h-10.5 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#00695C] hover:bg-[#004D40] transition-colors shadow-xs active:scale-[0.99]"
+                  className="w-full min-h-[44px] rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#00695C] hover:bg-[#004D40] transition-colors shadow-xs active:scale-[0.99]"
                 >
                   <Calendar className="w-4 h-4 opacity-90" />
                   <span>{headerNavigation.cta.label}</span>

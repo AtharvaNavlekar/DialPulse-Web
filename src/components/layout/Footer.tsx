@@ -43,7 +43,7 @@ export function Footer() {
       <FooterCTA />
 
       {/* LAYER 2: FOOTER DIRECTORY */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:pt-18 sm:pb-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-14 sm:pb-12">
         {/* Desktop 5-Column Grid Layout (visible on lg+) */}
         <div className="hidden lg:grid lg:grid-cols-12 gap-8 xl:gap-12 pb-14 border-b border-slate-800/80">
           {/* Column 1: BRAND AREA (span 4 columns) */}
@@ -145,7 +145,7 @@ export function Footer() {
                     {item.label}
                   </Link>
                   {item.isComingSoon && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900 text-slate-500 border border-slate-800">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
                       Soon
                     </span>
                   )}
@@ -179,7 +179,7 @@ export function Footer() {
                       {item.label}
                     </Link>
                     {item.isComingSoon && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900 text-slate-500 border border-slate-800">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
                         Soon
                       </span>
                     )}
@@ -258,13 +258,13 @@ export function Footer() {
                   id="accordion-panel-product"
                   role="region"
                   aria-labelledby="accordion-trigger-product"
-                  className="px-4 pb-4 pt-1 space-y-2 border-t border-slate-800/60 text-xs animate-in fade-in duration-150"
+                  className="px-4 pb-4 pt-2 space-y-1 border-t border-slate-800/60 text-sm animate-in fade-in duration-150"
                 >
                   {productColumn.links.map((item) => (
                     <Link
                       key={item.href}
                       to={item.href}
-                      className="block text-slate-400 hover:text-[#80D5C4] py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
+                      className="min-h-[40px] flex items-center text-slate-300 hover:text-[#80D5C4] py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
                     >
                       {item.label}
                     </Link>
@@ -272,7 +272,7 @@ export function Footer() {
                   <div className="pt-2 border-t border-slate-800/80">
                     <Link
                       to={productColumn.bottomAction.href}
-                      className="font-mono text-xs text-[#80D5C4] font-semibold block py-1"
+                      className="min-h-[40px] flex items-center font-mono text-xs text-[#80D5C4] font-semibold py-1"
                     >
                       {productColumn.bottomAction.label}
                     </Link>
@@ -306,13 +306,13 @@ export function Footer() {
                   id="accordion-panel-solutions"
                   role="region"
                   aria-labelledby="accordion-trigger-solutions"
-                  className="px-4 pb-4 pt-1 space-y-2 border-t border-slate-800/60 text-xs animate-in fade-in duration-150"
+                  className="px-4 pb-4 pt-2 space-y-1 border-t border-slate-800/60 text-sm animate-in fade-in duration-150"
                 >
                   {solutionsColumn.links.map((item) => (
                     <Link
                       key={item.href}
                       to={item.href}
-                      className="block text-slate-400 hover:text-[#80D5C4] py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
+                      className="min-h-[40px] flex items-center text-slate-300 hover:text-[#80D5C4] py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
                     >
                       {item.label}
                     </Link>
@@ -320,7 +320,7 @@ export function Footer() {
                   <div className="pt-2 border-t border-slate-800/80">
                     <Link
                       to={solutionsColumn.bottomAction.href}
-                      className="font-mono text-xs text-[#80D5C4] font-semibold block py-1"
+                      className="min-h-[40px] flex items-center font-mono text-xs text-[#80D5C4] font-semibold py-1"
                     >
                       {solutionsColumn.bottomAction.label}
                     </Link>
@@ -354,18 +354,18 @@ export function Footer() {
                   id="accordion-panel-resources"
                   role="region"
                   aria-labelledby="accordion-trigger-resources"
-                  className="px-4 pb-4 pt-1 space-y-2 border-t border-slate-800/60 text-xs animate-in fade-in duration-150"
+                  className="px-4 pb-4 pt-2 space-y-1 border-t border-slate-800/60 text-sm animate-in fade-in duration-150"
                 >
                   {resourcesColumn.links.map((item) => (
-                    <div key={item.label} className="flex items-center justify-between py-1">
+                    <div key={item.label} className="min-h-[40px] flex items-center justify-between py-1">
                       <Link
                         to={item.href}
-                        className="text-slate-400 hover:text-[#80D5C4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
+                        className="text-slate-300 hover:text-[#80D5C4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
                       >
                         {item.label}
                       </Link>
                       {item.isComingSoon && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900 text-slate-500 border border-slate-800">
+                        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
                           Soon
                         </span>
                       )}
@@ -374,7 +374,7 @@ export function Footer() {
                   <div className="pt-2 border-t border-slate-800/80">
                     <Link
                       to={resourcesColumn.bottomAction.href}
-                      className="font-mono text-xs text-[#80D5C4] font-semibold block py-1"
+                      className="min-h-[40px] flex items-center font-mono text-xs text-[#80D5C4] font-semibold py-1"
                     >
                       {resourcesColumn.bottomAction.label}
                     </Link>
@@ -408,35 +408,35 @@ export function Footer() {
                   id="accordion-panel-company"
                   role="region"
                   aria-labelledby="accordion-trigger-company"
-                  className="px-4 pb-4 pt-1 space-y-3 border-t border-slate-800/60 text-xs animate-in fade-in duration-150"
+                  className="px-4 pb-4 pt-2 space-y-2 border-t border-slate-800/60 text-sm animate-in fade-in duration-150"
                 >
-                  <div className="font-mono uppercase text-[10px] text-slate-500 font-bold tracking-wider">
+                  <div className="font-mono uppercase text-xs text-slate-400 font-bold tracking-wider">
                     Company
                   </div>
                   {companyAndTrustColumn.companySection.links.map((item) => (
-                    <div key={item.href} className="flex items-center justify-between py-0.5">
+                    <div key={item.href} className="min-h-[40px] flex items-center justify-between py-0.5">
                       <Link
                         to={item.href}
-                        className="text-slate-400 hover:text-[#80D5C4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
+                        className="text-slate-300 hover:text-[#80D5C4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
                       >
                         {item.label}
                       </Link>
                       {item.isComingSoon && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900 text-slate-500 border border-slate-800">
+                        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
                           Soon
                         </span>
                       )}
                     </div>
                   ))}
 
-                  <div className="font-mono uppercase text-[10px] text-slate-500 font-bold tracking-wider pt-2 border-t border-slate-800/80">
+                  <div className="font-mono uppercase text-xs text-slate-400 font-bold tracking-wider pt-2 border-t border-slate-800/80">
                     Trust
                   </div>
                   {companyAndTrustColumn.trustSection.links.map((item) => (
                     <Link
                       key={item.href}
                       to={item.href}
-                      className="block text-slate-400 hover:text-[#80D5C4] py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
+                      className="min-h-[40px] flex items-center text-slate-300 hover:text-[#80D5C4] py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4]"
                     >
                       {item.label}
                     </Link>
@@ -448,13 +448,13 @@ export function Footer() {
         </div>
 
         {/* LAYER 3: LEGAL BOTTOM BAR */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
-          <div className="flex items-center gap-6">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2">
             {legalBottomBar.links.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className="hover:text-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4] rounded-sm"
+                className="py-1 hover:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4] rounded-sm"
               >
                 {item.label}
               </Link>

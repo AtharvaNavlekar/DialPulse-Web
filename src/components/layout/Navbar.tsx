@@ -135,20 +135,16 @@ export function Navbar() {
           </>
         }
       >
-        {/* Top Header Row (Compact & Balanced: 56-58px) */}
-        <div className="flex items-center justify-between h-14 sm:h-[58px] px-4 sm:px-5 lg:px-6 w-full">
+        {/* Top Header Row (Compact & Balanced) */}
+        <div className="flex items-center justify-between gap-4 lg:gap-8 h-14 px-3.5 sm:px-5 lg:px-6 w-full">
           {/* 1. Brand Logo */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center shrink-0 whitespace-nowrap">
             <Logo size="md" variant="light" />
-            <div className="hidden xl:block h-3.5 w-px bg-slate-200/90" aria-hidden="true" />
-            <span className="hidden xl:inline-flex items-center text-[10px] font-mono font-semibold tracking-wider uppercase text-slate-400 select-none">
-              COMMUNICATION CRM
-            </span>
           </div>
 
           {/* 2. Primary Navigation Links: Product, Solutions, Resources, Pricing */}
           <nav
-            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
+            className="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0"
             aria-label="Main Navigation"
             onMouseLeave={handleMouseLeave}
           >
@@ -163,7 +159,7 @@ export function Navbar() {
               onMouseEnter={() => handleMouseEnter('product')}
               onClick={() => setOpenMenu(openMenu === 'product' ? null : 'product')}
               className={cn(
-                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm transition-colors tracking-tight cursor-pointer',
+                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight cursor-pointer',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
                 openMenu === 'product'
                   ? 'bg-teal-50/90 text-[#00695C] font-semibold'
@@ -175,7 +171,7 @@ export function Navbar() {
               <span>{headerNavigation.product.title}</span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 transition-transform duration-200',
+                  'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
                   openMenu === 'product'
                     ? 'rotate-180 text-[#00695C]'
                     : isProductActive
@@ -203,7 +199,7 @@ export function Navbar() {
               onMouseEnter={() => handleMouseEnter('solutions')}
               onClick={() => setOpenMenu(openMenu === 'solutions' ? null : 'solutions')}
               className={cn(
-                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm transition-colors tracking-tight cursor-pointer',
+                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight cursor-pointer',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
                 openMenu === 'solutions'
                   ? 'bg-teal-50/90 text-[#00695C] font-semibold'
@@ -215,7 +211,7 @@ export function Navbar() {
               <span>{headerNavigation.solutions.title}</span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 transition-transform duration-200',
+                  'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
                   openMenu === 'solutions'
                     ? 'rotate-180 text-[#00695C]'
                     : isSolutionsActive
@@ -243,7 +239,7 @@ export function Navbar() {
               onMouseEnter={() => handleMouseEnter('resources')}
               onClick={() => setOpenMenu(openMenu === 'resources' ? null : 'resources')}
               className={cn(
-                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm transition-colors tracking-tight cursor-pointer',
+                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight cursor-pointer',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
                 openMenu === 'resources'
                   ? 'bg-teal-50/90 text-[#00695C] font-semibold'
@@ -255,7 +251,7 @@ export function Navbar() {
               <span>{headerNavigation.resources.title}</span>
               <ChevronDown
                 className={cn(
-                  'w-3.5 h-3.5 transition-transform duration-200',
+                  'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
                   openMenu === 'resources'
                     ? 'rotate-180 text-[#00695C]'
                     : isResourcesActive
@@ -278,7 +274,7 @@ export function Navbar() {
               aria-current={isPricingActive ? 'page' : undefined}
               onMouseEnter={() => setOpenMenu(null)}
               className={cn(
-                'px-3 py-1.5 rounded-xl text-sm transition-colors tracking-tight',
+                'px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
                 isPricingActive
                   ? 'bg-teal-50/50 text-[#00695C] font-semibold hover:bg-teal-50/70'
@@ -290,20 +286,18 @@ export function Navbar() {
           </nav>
 
           {/* 3. Action Group: Sign In + Talk to DialPulse CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <a
               href="https://app.dialpulse.com/login"
-              className="text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors px-2.5 py-1.5 rounded-lg hover:bg-slate-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30"
+              className="text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors px-2.5 py-1.5 rounded-lg hover:bg-slate-100/60 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30"
             >
               Sign In
             </a>
 
-            <div className="h-3.5 w-px bg-slate-200/90" aria-hidden="true" />
-
             <Link
               to={headerNavigation.cta.href}
               className={cn(
-                'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl text-xs sm:text-sm font-semibold tracking-normal transition-all shadow-2xs hover:shadow-xs active:scale-[0.98]',
+                'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl text-sm font-semibold tracking-normal whitespace-nowrap shrink-0 transition-all shadow-2xs hover:shadow-xs active:scale-[0.98]',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C] focus-visible:ring-offset-1',
                 location.pathname === '/contact'
                   ? 'bg-[#004D40] text-white ring-2 ring-[#00695C]/30'
@@ -311,17 +305,16 @@ export function Navbar() {
               )}
             >
               <Calendar className="w-3.5 h-3.5 opacity-90 shrink-0" aria-hidden="true" />
-              <span className="whitespace-nowrap">{headerNavigation.cta.label}</span>
+              <span>{headerNavigation.cta.label}</span>
             </Link>
           </div>
 
           {/* 4. Mobile & Tablet Navigation Controls */}
-          <div className="flex lg:hidden items-center gap-2">
-            {/* Direct CTA button for quick conversions on tablet/mobile */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <Link
               to={headerNavigation.cta.href}
               className={cn(
-                'inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold shadow-2xs transition-all active:scale-[0.98]',
+                'inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[42px] px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs transition-all active:scale-[0.98] whitespace-nowrap shrink-0',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/40 focus-visible:ring-offset-1',
                 location.pathname === '/contact'
                   ? 'bg-[#004D40] text-white'
@@ -329,8 +322,8 @@ export function Navbar() {
               )}
             >
               <Calendar className="w-3.5 h-3.5 opacity-90 shrink-0" aria-hidden="true" />
-              <span className="whitespace-nowrap hidden sm:inline">{headerNavigation.cta.label}</span>
-              <span className="whitespace-nowrap sm:hidden">Contact</span>
+              <span className="hidden sm:inline">{headerNavigation.cta.label}</span>
+              <span className="sm:hidden">Contact</span>
             </Link>
 
             <button
@@ -340,7 +333,7 @@ export function Navbar() {
                 setIsMobileOpen(!isMobileOpen);
                 setOpenMenu(null);
               }}
-              className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-950 hover:bg-slate-100/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/40 cursor-pointer shrink-0"
+              className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-950 hover:bg-slate-100/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/40 cursor-pointer shrink-0"
               aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isMobileOpen}
               aria-controls="mobile-nav-drawer"

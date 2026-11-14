@@ -13,7 +13,7 @@ export default function Terms() {
   });
 
   return (
-    <div className="flex flex-col bg-background min-h-screen text-on-surface">
+    <div className="flex flex-col bg-background min-h-screen text-on-surface overflow-x-clip">
       {/* Terms Hero */}
       <TermsHero />
 
@@ -21,7 +21,7 @@ export default function Terms() {
       <TermsSummary />
 
       {/* Main Content with Sticky TOC */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 w-full">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
           {/* Table of Contents */}
           <TermsTOC />

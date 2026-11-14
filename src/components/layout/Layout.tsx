@@ -6,9 +6,9 @@ import { CookieConsentBanner } from '@/components/common/CookieConsentBanner';
 
 export function Layout() {
   return (
-    <div className="flex flex-col min-h-screen bg-surface w-full max-w-full overflow-x-hidden">
+    <div className="flex flex-col min-h-screen bg-surface w-full max-w-full overflow-x-clip">
       <Navbar />
-      <main className="flex-grow w-full max-w-full overflow-x-hidden pt-20 sm:pt-24">
+      <main className="flex-grow w-full max-w-full overflow-x-clip pt-[4.5rem] sm:pt-20">
         <Outlet />
       </main>
       <Footer />

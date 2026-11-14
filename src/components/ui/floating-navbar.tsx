@@ -34,12 +34,12 @@ export const FloatingNav = ({
   }, []);
 
   return (
-    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 flex justify-center pointer-events-none px-3 sm:px-4 md:px-6">
-      <div className="w-full max-w-[1240px] relative pointer-events-auto">
+    <header className="fixed top-2.5 sm:top-3.5 inset-x-0 z-50 flex justify-center pointer-events-none px-3 sm:px-5 lg:px-6">
+      <div className="w-full max-w-6xl relative pointer-events-auto">
         {/* Floating Navbar Pill */}
         <div
           className={cn(
-            "w-full rounded-2xl lg:rounded-[20px] transition-[background-color,border-color,box-shadow] duration-200 ease-out",
+            "w-full rounded-2xl lg:rounded-[18px] transition-[background-color,border-color,box-shadow] duration-200 ease-out",
             "backdrop-blur-xl border",
             // DialPulse Palette: White / #F8FAF9 surface with subtle restrained shadows
             scrolled || isMenuOpen

@@ -170,7 +170,7 @@ export function DesktopDropdown({
 
                 {/* Section Divider & Eyebrow */}
                 <div className="border-t border-slate-200/60 pt-3">
-                  <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-1 mb-2">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-1 mb-2">
                     Featured Capabilities
                   </div>
 
@@ -304,7 +304,7 @@ export function DesktopDropdown({
 
                 {/* Section Divider & Eyebrow */}
                 <div className="border-t border-slate-200/60 pt-3">
-                  <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-1 mb-2">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-1 mb-2">
                     Operational Workflows
                   </div>
 
@@ -438,7 +438,7 @@ export function DesktopDropdown({
 
                 {/* Section Divider & Eyebrow */}
                 <div className="border-t border-slate-200/60 pt-3">
-                  <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-1 mb-2">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-1 mb-2">
                     Knowledge & Guidance
                   </div>
 
@@ -483,7 +483,7 @@ export function DesktopDropdown({
                                 {item.label}
                               </span>
                               {item.isComingSoon && (
-                                <span className="text-[9px] font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200/70">
+                                <span className="text-xs font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200/70">
                                   Soon
                                 </span>
                               )}

@@ -32,16 +32,16 @@ export default function LeadManagementFeature() {
     <div className="flex flex-col bg-white min-h-screen">
       {/* M3 Editorial Breadcrumb */}
       <div className="bg-[#F8FAF8] border-b border-slate-200 py-3.5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center text-xs font-medium text-slate-500 font-mono">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-y-1 text-xs font-medium text-slate-500 font-mono">
           <Link to="/" className="hover:text-[#00695C] transition-colors flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300" />
+          <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 shrink-0" />
           <Link to="/features" className="hover:text-[#00695C] transition-colors">
             Features
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300" />
+          <ChevronRight className="w-3.5 h-3.5 mx-2 text-slate-300 shrink-0" />
           <span className="text-slate-900 font-semibold">Leads</span>
         </div>
       </div>

@@ -103,42 +103,61 @@
 
   html {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    font-size: 16px;
     @apply font-sans;
   }
 
   body {
     width: 100%;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-on-background);
+    font-size: 0.9375rem;
+    line-height: 1.6;
     margin: 0;
     padding: 0;
     @apply bg-background text-foreground;
   }
 
+  @media (min-width: 640px) {
+    body {
+      font-size: 1rem;
+    }
+  }
+
   #root {
     width: 100%;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     display: flex;
     flex-direction: column;
   }
 
-  /* Prevent media elements from exceeding their container bounds */
-  img, svg, video, canvas, audio, iframe, embed, object {
+  /* Prevent raster and embedded media from overflowing container bounds */
+  img, video, canvas, audio, iframe, embed, object {
     display: block;
     max-width: 100%;
     height: auto;
   }
 
-  /* Robust word-wrapping to prevent long strings from breaking container widths */
-  p, h1, h2, h3, h4, h5, h6, span {
+  /* Constrain SVG width safely without overriding Tailwind height utilities */
+  svg {
+    max-width: 100%;
+  }
+
+  /* Balanced headings and robust word-wrapping across mobile and tablet widths */
+  h1, h2, h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p, h4, h5, h6, span, td, th, li {
     overflow-wrap: break-word;
   }
 
