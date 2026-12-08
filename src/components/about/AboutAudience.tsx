@@ -34,16 +34,16 @@ const AUDIENCE_ROLES = [
 
 export function AboutAudience() {
   return (
-    <section className="py-20 md:py-32 bg-surface-container-low border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface-container-low border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <Users2 className="w-3.5 h-3.5" />
             <span>OPERATIONAL AUDIENCE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight">
             Built around the people doing the work.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-on-surface-variant">
@@ -58,15 +58,15 @@ export function AboutAudience() {
             return (
               <div 
                 key={item.id}
-                className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group"
+                className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group"
               >
                 {/* Role Header */}
-                <div className="lg:col-span-4 flex items-center gap-4">
+                <div className="lg:col-span-4 flex items-center gap-4 min-w-0">
                   <div className="w-10 h-10 rounded-2xl bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <div>
-                    <span className="text-[10px] font-mono text-outline block">ROLE // 0{idx + 1}</span>
+                  <div className="min-w-0">
+                    <span className="text-xs font-mono text-outline block">ROLE // 0{idx + 1}</span>
                     <h3 className="text-lg sm:text-xl font-display font-bold text-on-surface">
                       {item.role}
                     </h3>
@@ -74,7 +74,7 @@ export function AboutAudience() {
                 </div>
 
                 {/* Role Quote & Realities */}
-                <div className="lg:col-span-8 space-y-2">
+                <div className="lg:col-span-8 space-y-2 min-w-0">
                   <p className="text-lg sm:text-xl font-medium text-on-surface leading-snug">
                     "{item.quote}"
                   </p>

@@ -36,16 +36,16 @@ const SESSION_PRACTICES = [
 
 export function SecurityAuthSessions() {
   return (
-    <section className="py-20 md:py-28 bg-surface border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <KeyRound className="w-3.5 h-3.5" />
             <span>AUTHENTICATION SAFEGUARDS</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight leading-tight">
             Accounts need <br />
             <span className="text-primary">strong boundaries too.</span>
           </h2>
@@ -55,13 +55,13 @@ export function SecurityAuthSessions() {
         </div>
 
         {/* 6 Grid items */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {SESSION_PRACTICES.map((item) => {
             const Icon = item.icon;
             return (
               <div 
                 key={item.title}
-                className="p-8 rounded-3xl bg-surface-container-low border border-outline-variant/80 hover:border-primary/40 transition-colors flex flex-col justify-between"
+                className="min-w-0 p-6 sm:p-8 rounded-3xl bg-surface-container-low border border-outline-variant/80 hover:border-primary/40 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6">
@@ -77,7 +77,7 @@ export function SecurityAuthSessions() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-outline-variant/40 text-[10px] font-mono text-outline">
+                <div className="mt-6 pt-3 border-t border-outline-variant/40 text-xs font-mono text-outline">
                   // IDENTITY_HYGIENE
                 </div>
               </div>

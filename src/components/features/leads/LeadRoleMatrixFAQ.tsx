@@ -63,17 +63,17 @@ export function LeadRoleMatrixFAQ() {
   return (
     <div>
       {/* SECTION 19: Role-Based Experience Feature Matrix */}
-      <section className="py-20 md:py-28 bg-[#F8FAF8] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mb-14">
+          <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 border border-slate-300 text-slate-700 text-xs font-mono font-medium tracking-wider uppercase mb-4">
               <span>RESPONSIBILITY MATRIX</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight mb-5">
+            <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight mb-5">
               Role-based lead experience.
             </h2>
-            <p className="text-lg text-slate-600 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               Every persona in your organization interacts with lead data differently. Here is how capabilities align with organizational responsibilities in DialPulse.
             </p>
           </div>
@@ -81,28 +81,28 @@ export function LeadRoleMatrixFAQ() {
           {/* Table / Matrix Card */}
           <div className="rounded-[28px] bg-white border border-slate-200 overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[640px] text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                    <th className="py-4 px-6 font-semibold">Organizational Role</th>
-                    <th className="py-4 px-6 font-semibold">Most Relevant Lead Capability</th>
-                    <th className="py-4 px-6 font-semibold">Typical Purpose</th>
-                    <th className="py-4 px-6 font-semibold">Access Scope</th>
+                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-mono uppercase tracking-wider text-slate-500">
+                    <th className="py-4 px-5 sm:px-6 font-semibold">Organizational Role</th>
+                    <th className="py-4 px-5 sm:px-6 font-semibold">Most Relevant Lead Capability</th>
+                    <th className="py-4 px-5 sm:px-6 font-semibold">Typical Purpose</th>
+                    <th className="py-4 px-5 sm:px-6 font-semibold">Access Scope</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm">
                   {matrixRows.map((row, idx) => (
                     <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-5 px-6 font-bold text-slate-900 whitespace-nowrap">
+                      <td className="py-4 sm:py-5 px-5 sm:px-6 font-bold text-slate-900 whitespace-nowrap">
                         {row.role}
                       </td>
-                      <td className="py-5 px-6 text-slate-700 max-w-sm">
+                      <td className="py-4 sm:py-5 px-5 sm:px-6 text-slate-700 max-w-sm">
                         {row.capability}
                       </td>
-                      <td className="py-5 px-6 text-slate-600 max-w-xs text-xs leading-relaxed">
+                      <td className="py-4 sm:py-5 px-5 sm:px-6 text-slate-600 max-w-xs text-xs leading-relaxed">
                         {row.purpose}
                       </td>
-                      <td className="py-5 px-6 whitespace-nowrap">
+                      <td className="py-4 sm:py-5 px-5 sm:px-6 whitespace-nowrap">
                         <span className="inline-block px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-teal-50 text-[#00695C] border border-teal-200">
                           {row.scope}
                         </span>
@@ -113,7 +113,7 @@ export function LeadRoleMatrixFAQ() {
               </table>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+            <div className="p-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
               <span>Role-Based Access Control (RBAC) Standard</span>
               <span>Tenant Isolation Guaranteed</span>
             </div>
@@ -123,14 +123,14 @@ export function LeadRoleMatrixFAQ() {
       </section>
 
       {/* SECTION 20: Frequently Asked Questions */}
-      <section className="py-20 md:py-28 bg-white border-b border-slate-200">
+      <section className="py-14 md:py-20 bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-medium tracking-wider uppercase mb-4">
               <span>QUESTIONS & CLARIFICATIONS</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 tracking-tight mb-4">
+            <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 tracking-tight mb-4">
               Common questions about <br />
               lead management.
             </h2>
@@ -150,7 +150,7 @@ export function LeadRoleMatrixFAQ() {
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-6 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-100/60 transition-colors"
+                    className="w-full min-h-[44px] text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-100/60 transition-colors"
                   >
                     <span className="font-bold text-slate-900 text-base sm:text-lg">
                       {faq.question}
@@ -163,7 +163,7 @@ export function LeadRoleMatrixFAQ() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 bg-white">
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 bg-white">
                       {faq.answer}
                     </div>
                   )}
@@ -176,15 +176,15 @@ export function LeadRoleMatrixFAQ() {
       </section>
 
       {/* SECTION 21: Final Typographic Statement */}
-      <section className="py-24 md:py-32 bg-[#F8FAF8] border-b border-slate-200 text-center relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200 text-center relative overflow-x-clip">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-mono uppercase tracking-widest text-[#00695C] block mb-4 font-semibold">
             THE DIALPULSE PHILOSOPHY
           </span>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold text-slate-900 tracking-tight leading-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight leading-tight mb-4">
             A lead is not just a record.
           </h2>
-          <p className="text-2xl sm:text-3xl lg:text-4xl font-display text-slate-500 italic mb-8">
+          <p className="text-xl sm:text-2xl lg:text-3xl font-display text-slate-500 italic mb-6">
             "It is a customer story in progress."
           </p>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -194,15 +194,15 @@ export function LeadRoleMatrixFAQ() {
       </section>
 
       {/* SECTION 22: Full-width Call to Action */}
-      <section className="py-20 md:py-28 bg-[#00695C] text-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#00695C] text-white relative overflow-x-clip">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="text-xs font-mono uppercase tracking-wider text-teal-200 block mb-4 font-semibold">
             TRANSFORM YOUR CUSTOMER PIPELINE
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-white tracking-tight mb-5">
             Ready to see your lead workflow differently?
           </h2>
-          <p className="text-lg text-teal-100 leading-relaxed max-w-2xl mx-auto mb-10 font-normal">
+          <p className="text-base sm:text-lg text-teal-100 leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
             Explore the full DialPulse platform or start a conversation about your team's workflow and operational architecture.
           </p>
 
@@ -210,7 +210,7 @@ export function LeadRoleMatrixFAQ() {
             <Button
               href="/product"
               size="lg"
-              className="h-14 px-8 text-base bg-white text-[#00695C] hover:bg-slate-100 font-semibold shadow-sm"
+              className="w-full sm:w-auto min-h-[44px] h-12 px-8 text-base bg-white text-[#00695C] hover:bg-slate-100 font-semibold shadow-sm"
             >
               <span>Explore Product</span>
               <ArrowRight className="w-4 h-4 ml-2" />
@@ -219,13 +219,13 @@ export function LeadRoleMatrixFAQ() {
               variant="outlined"
               href="/contact"
               size="lg"
-              className="h-14 px-8 text-base border-white text-white hover:bg-white/10"
+              className="w-full sm:w-auto min-h-[44px] h-12 px-8 text-base border-white text-white hover:bg-white/10"
             >
               <span>Talk to DialPulse</span>
             </Button>
           </div>
 
-          <div className="mt-12 pt-8 border-t border-teal-700/60 flex flex-wrap items-center justify-center gap-8 text-xs font-mono text-teal-200">
+          <div className="mt-10 pt-8 border-t border-teal-700/60 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs font-mono text-teal-200">
             <span>● Tenant-Scoped Data Model</span>
             <span>● Governed Role Access</span>
             <span>● Preference Safeguards</span>

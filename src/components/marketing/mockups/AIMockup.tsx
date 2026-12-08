@@ -19,14 +19,14 @@ export function AIMockup() {
       <div className="relative z-10 flex flex-col gap-4">
         {/* Step 1: Activity Context */}
         <div className="bg-slate-50/70 rounded-xl p-4 border border-slate-200 shadow-2xs">
-           <div className="flex items-center gap-2.5 mb-2.5">
-             <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+           <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+             <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                <FileText className="w-3.5 h-3.5" />
              </div>
              <span className="text-xs font-bold text-slate-900">Call Transcript Logged</span>
-             <span className="text-[10px] text-slate-400 font-mono ml-auto">14m 22s</span>
+             <span className="text-xs text-slate-400 font-mono ml-auto">14m 22s</span>
            </div>
-           <div className="pl-9">
+           <div className="sm:pl-9">
              <p className="text-xs text-slate-600 leading-relaxed italic bg-white p-3 rounded-lg border border-slate-200">
                "...the security requirements are critical for our team. If your RBAC handles multi-tenant data isolation out of the box, we want to initiate a pilot next month."
              </p>
@@ -35,7 +35,7 @@ export function AIMockup() {
 
         {/* Processing Indicator */}
         <div className="flex items-center justify-center py-1 relative">
-           <div className="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#00695C] text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-2xs">
+           <div className="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-2xs">
              <Sparkles className="w-3 h-3 animate-pulse" />
              <span>AI Extracted Intent</span>
            </div>
@@ -55,10 +55,10 @@ export function AIMockup() {
            </p>
 
            <div className="border-t border-teal-100 pt-3">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-2">Recommended Next Action</span>
-              <div className="bg-[#00695C] hover:bg-[#004D40] transition-colors rounded-lg p-2.5 px-3.5 flex items-center justify-between cursor-pointer text-white shadow-2xs">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Recommended Next Action</span>
+              <div className="bg-[#00695C] hover:bg-[#004D40] transition-colors rounded-lg p-2.5 px-3.5 flex items-center justify-between gap-2 cursor-pointer text-white shadow-2xs">
                  <span className="font-bold text-xs">Send Security Whitepaper & Pilot Agreement</span>
-                 <ArrowRight className="w-3.5 h-3.5" />
+                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </div>
            </div>
         </div>

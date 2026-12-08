@@ -24,8 +24,8 @@ export function PricingComparisonTable() {
   };
 
   return (
-    <section id="plan-comparison" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto space-y-10">
+    <section id="plan-comparison" className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200/80">
+      <div className="max-w-6xl mx-auto space-y-8 sm:space-y-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -33,7 +33,7 @@ export function PricingComparisonTable() {
             <Layers className="w-3.5 h-3.5 text-[#00695C]" />
             Side-by-Side Architectural Specifications
           </div>
-          <h2 className="text-3xl sm:text-5xl font-display font-bold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 tracking-tight">
             Detailed Capability Comparison
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -41,14 +41,14 @@ export function PricingComparisonTable() {
           </p>
         </div>
 
-        {/* Mobile Plan Selector Tabs */}
-        <div className="lg:hidden flex items-center justify-center p-1.5 rounded-2xl bg-slate-100 border border-slate-200 overflow-x-auto">
+        {/* Mobile/Tablet Plan Selector Tabs */}
+        <div className="lg:hidden grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
           {PRICING_PLANS.map((plan) => (
             <button
               key={plan.id}
               type="button"
               onClick={() => setMobileActivePlan(plan.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 mobileActivePlan === plan.id
                   ? 'bg-[#00695C] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -66,14 +66,16 @@ export function PricingComparisonTable() {
               {/* Header */}
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/90 text-slate-900">
-                  <th scope="col" className="p-4 sm:p-6 text-sm sm:text-base font-display font-bold w-1/3 min-w-[240px] sticky left-0 bg-slate-50/95 backdrop-blur-xs z-20">
+                  <th scope="col" className="p-3.5 sm:p-5 lg:p-6 text-sm sm:text-base font-display font-bold w-[58%] sm:w-1/2 lg:w-1/3 min-w-[160px] sm:min-w-[220px] lg:sticky lg:left-0 bg-slate-50/95 backdrop-blur-xs z-20">
                     Feature & Infrastructure
                   </th>
                   {PRICING_PLANS.map((plan) => (
                     <th
                       key={plan.id}
                       scope="col"
-                      className={`p-4 sm:p-6 text-center min-w-[140px] ${
+                      className={`p-3.5 sm:p-5 lg:p-6 text-center min-w-[120px] sm:min-w-[140px] ${
+                        mobileActivePlan === plan.id ? 'table-cell' : 'hidden lg:table-cell'
+                      } ${
                         plan.id === 'pro'
                           ? 'bg-teal-50/40 border-x border-teal-200/50'
                           : plan.id === 'enterprise'
@@ -81,7 +83,7 @@ export function PricingComparisonTable() {
                           : ''
                       }`}
                     >
-                      <div className="text-base sm:text-lg font-bold font-display">{plan.name}</div>
+                      <div className="text-sm sm:text-base lg:text-lg font-bold font-display">{plan.name}</div>
                       <div className={`text-xs font-mono mt-0.5 ${plan.id === 'enterprise' ? 'text-teal-400' : 'text-slate-500'}`}>
                         {plan.monthlyPrice}
                       </div>
@@ -106,18 +108,18 @@ export function PricingComparisonTable() {
                           <button
                             type="button"
                             onClick={() => toggleCategory(category.id)}
-                            className="w-full flex items-center justify-between text-left hover:text-[#00695C] transition-colors"
+                            className="w-full min-h-[36px] flex items-center justify-between gap-2 text-left hover:text-[#00695C] transition-colors"
                           >
-                            <span className="flex items-center gap-2">
+                            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                               <span>{category.name}</span>
-                              <span className="text-[11px] font-normal text-slate-500 lowercase">
+                              <span className="text-xs font-normal text-slate-500 lowercase">
                                 ({category.features.length} capabilities)
                               </span>
                             </span>
                             {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-slate-500" />
+                              <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-slate-500" />
+                              <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
                             )}
                           </button>
                         </td>
@@ -132,14 +134,14 @@ export function PricingComparisonTable() {
                             onClick={() => handleOpenDetail(feature)}
                           >
                             {/* Feature Name & Info */}
-                            <td className="p-4 sm:p-5 text-xs sm:text-sm font-medium text-slate-900 sticky left-0 bg-white group-hover:bg-slate-50/90 backdrop-blur-xs z-10 border-r border-slate-100">
-                              <div className="flex items-center justify-between gap-2">
-                                <div>
+                            <td className="p-3.5 sm:p-5 text-xs sm:text-sm font-medium text-slate-900 lg:sticky lg:left-0 bg-white group-hover:bg-slate-50/90 backdrop-blur-xs z-10 border-r border-slate-100">
+                              <div className="flex items-center justify-between gap-2 min-w-0">
+                                <div className="min-w-0">
                                   <div className="font-semibold text-slate-900 group-hover:text-[#00695C] transition-colors flex items-center gap-1.5">
                                     <span>{feature.name}</span>
                                     <HelpCircle className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#00695C] transition-colors shrink-0" />
                                   </div>
-                                  <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                                  <p className="text-xs text-slate-500 mt-0.5 line-clamp-2 sm:line-clamp-1">
                                     {feature.description}
                                   </p>
                                 </div>
@@ -155,7 +157,9 @@ export function PricingComparisonTable() {
                               return (
                                 <td
                                   key={plan.id}
-                                  className={`p-4 text-center text-xs sm:text-sm ${
+                                  className={`p-3.5 sm:p-4 text-center text-xs sm:text-sm ${
+                                    mobileActivePlan === plan.id ? 'table-cell' : 'hidden lg:table-cell'
+                                  } ${
                                     plan.id === 'pro'
                                       ? 'bg-teal-50/20 border-x border-teal-200/40'
                                       : plan.id === 'enterprise'
@@ -169,7 +173,7 @@ export function PricingComparisonTable() {
                                       <span className="sr-only">Included in {plan.name}</span>
                                     </div>
                                   ) : isString ? (
-                                    <span className="inline-block px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+                                    <span className="inline-block px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-slate-100 text-slate-800 border border-slate-200">
                                       {avail}
                                     </span>
                                   ) : (

@@ -30,16 +30,16 @@ const STATEMENTS = [
 
 export function AboutDifference() {
   return (
-    <section className="py-20 md:py-32 bg-surface border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>PRODUCT POSITIONING</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight">
             How we approach the product
           </h2>
           <p className="mt-4 text-base sm:text-lg text-on-surface-variant">
@@ -48,14 +48,14 @@ export function AboutDifference() {
         </div>
 
         {/* 4 Large Editorial Statements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {STATEMENTS.map((item) => (
             <div 
               key={item.heading}
-              className="p-8 sm:p-10 rounded-3xl bg-surface-container-low border border-outline-variant/80 flex flex-col justify-between group hover:border-primary/40 transition-colors"
+              className="min-w-0 p-6 sm:p-8 lg:p-10 rounded-3xl bg-surface-container-low border border-outline-variant/80 flex flex-col justify-between group hover:border-primary/40 transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span className="text-xs font-mono font-bold tracking-widest text-primary uppercase">
                     {item.heading}
                   </span>
@@ -73,7 +73,7 @@ export function AboutDifference() {
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-outline-variant/40 text-[11px] font-mono text-outline uppercase tracking-wider">
+              <div className="mt-8 pt-4 border-t border-outline-variant/40 text-xs font-mono text-outline uppercase tracking-wider">
                 CORE_PRODUCT_TENET
               </div>
             </div>

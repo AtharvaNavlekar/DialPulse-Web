@@ -33,7 +33,7 @@ export function FloatingScrollTop() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 pointer-events-none">
+        <div className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-30 pointer-events-none">
           <motion.button
             type="button"
             onClick={scrollToTop}

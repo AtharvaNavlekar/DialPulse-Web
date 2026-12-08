@@ -12,16 +12,16 @@ const EXPORT_FLOW = [
 
 export function SecurityExportControls() {
   return (
-    <section className="py-20 md:py-28 bg-surface border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <Download className="w-3.5 h-3.5" />
             <span>DATA EXFILTRATION SAFEGUARDS</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight leading-tight">
             Moving data should <br />
             <span className="text-primary">be intentional.</span>
           </h2>
@@ -31,24 +31,24 @@ export function SecurityExportControls() {
         </div>
 
         {/* 6-step Export Pipeline Diagram */}
-        <div className="p-6 sm:p-10 rounded-3xl bg-surface-container-low border border-outline-variant/80 shadow-xs mb-8">
-          <div className="flex items-center justify-between border-b border-outline-variant/60 pb-3 mb-6">
+        <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-surface-container-low border border-outline-variant/80 shadow-xs mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/60 pb-3 mb-6">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
               CONTROLLED_EXPORT_LIFECYCLE
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant">
               NO_SILENT_EXTRACTIONS
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
             {EXPORT_FLOW.map((f, idx, arr) => (
               <div 
                 key={f.step}
-                className="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col justify-between relative group hover:border-primary/50 transition-colors"
+                className="min-w-0 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant flex flex-col justify-between relative group hover:border-primary/50 transition-colors"
               >
                 <div>
-                  <span className="text-[10px] font-mono text-outline block mb-1">
+                  <span className="text-xs font-mono text-outline block mb-1">
                     STEP {f.step}
                   </span>
                   <div className="text-xs font-mono font-bold text-on-surface group-hover:text-primary transition-colors">
@@ -56,12 +56,12 @@ export function SecurityExportControls() {
                   </div>
                 </div>
 
-                <div className="mt-3 text-[11px] text-on-surface-variant leading-tight">
+                <div className="mt-3 text-xs text-on-surface-variant leading-relaxed">
                   {f.desc}
                 </div>
 
                 {idx < arr.length - 1 && (
-                  <div className="hidden lg:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 text-outline-variant pointer-events-none">
+                  <div className="hidden xl:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 text-outline-variant pointer-events-none">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 )}

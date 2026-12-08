@@ -98,16 +98,16 @@ const matrixData: MatrixRow[] = [
 
 export function ProductArchitectureMatrix() {
   return (
-    <div className="w-full bg-slate-900 text-white rounded-3xl p-6 sm:p-8 lg:p-12 border border-slate-800 shadow-2xl relative overflow-hidden">
+    <div className="w-full bg-slate-900 text-white rounded-3xl p-5 sm:p-8 lg:p-10 border border-slate-800 shadow-2xl relative overflow-hidden">
       
       {/* Background highlight */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(0,105,92,0.12),transparent_70%)] pointer-events-none" />
 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-slate-800 relative z-10">
-        <div>
+        <div className="min-w-0">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-950 border border-teal-500/30 text-teal-400 text-xs font-mono font-medium tracking-wide uppercase mb-3">
-            <Shield className="w-3.5 h-3.5" />
-            Product Truth & Capability Classification
+            <Shield className="w-3.5 h-3.5 shrink-0" />
+            <span>Product Truth & Capability Classification</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">
             Verified Architectural Matrix
@@ -117,7 +117,7 @@ export function ProductArchitectureMatrix() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 text-xs font-mono">
+        <div className="flex flex-wrap gap-2 text-xs font-mono shrink-0">
           <span className="px-2.5 py-1 rounded bg-teal-950 text-teal-300 border border-teal-500/30 font-bold">
             [IMPLEMENTED] Live in Platform
           </span>
@@ -132,7 +132,7 @@ export function ProductArchitectureMatrix() {
 
       {/* Table representation */}
       <div className="w-full overflow-x-auto relative z-10">
-        <table className="w-full text-left text-sm text-slate-300 border-collapse">
+        <table className="w-full min-w-[680px] text-left text-sm text-slate-300 border-collapse">
           <thead>
             <tr className="border-b border-slate-800 text-xs font-mono uppercase tracking-wider text-slate-400">
               <th className="py-3 px-4">Platform Capability</th>
@@ -153,7 +153,7 @@ export function ProductArchitectureMatrix() {
                 </td>
                 <td className="py-3.5 px-4 whitespace-nowrap">
                   <span className={cn(
-                    'text-[11px] font-mono font-bold px-2 py-0.5 rounded border inline-block',
+                    'text-xs font-mono font-bold px-2 py-0.5 rounded border inline-block',
                     row.status === 'IMPLEMENTED' && 'bg-teal-950 text-teal-300 border-teal-500/30',
                     row.status === 'CONFIRMED' && 'bg-blue-950 text-blue-300 border-blue-500/30',
                     row.status === 'PLANNED' && 'bg-amber-950 text-amber-300 border-amber-500/30'

@@ -145,8 +145,8 @@ export function ProductPersonas() {
   const Icon = activePersona.icon;
 
   return (
-    <div className="w-full bg-slate-50/60 rounded-3xl border border-slate-200/90 p-6 sm:p-8 lg:p-12">
-      <div className="max-w-3xl mb-10">
+    <div className="w-full bg-slate-50/60 rounded-3xl border border-slate-200/90 p-5 sm:p-8 lg:p-10">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-100/70 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <Briefcase className="w-3.5 h-3.5" />
           Multi-Persona Value Architecture
@@ -160,7 +160,7 @@ export function ProductPersonas() {
       </div>
 
       {/* Role Picker Tabs */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
         {personas.map((persona) => {
           const PIcon = persona.icon;
           const isSelected = persona.id === activePersonaId;
@@ -169,7 +169,7 @@ export function ProductPersonas() {
               key={persona.id}
               onClick={() => setActivePersonaId(persona.id)}
               className={cn(
-                'p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between h-full',
+                'min-h-[44px] p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between h-full min-w-0',
                 isSelected
                   ? 'bg-white border-[#00695C] shadow-md ring-2 ring-[#00695C]/15'
                   : 'bg-white/60 border-slate-200 hover:bg-white hover:border-slate-300 text-slate-700'
@@ -182,7 +182,7 @@ export function ProductPersonas() {
                 )}>
                   <PIcon className="w-5 h-5" />
                 </div>
-                <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+                <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
                   {persona.badge}
                 </div>
                 <div className={cn(
@@ -194,7 +194,7 @@ export function ProductPersonas() {
               </div>
 
               {isSelected && (
-                <div className="mt-3 flex items-center gap-1 text-[11px] font-mono text-[#00695C] font-semibold">
+                <div className="mt-3 flex items-center gap-1 text-xs font-mono text-[#00695C] font-semibold">
                   <span>Selected</span>
                   <ArrowRight className="w-3 h-3" />
                 </div>
@@ -205,9 +205,9 @@ export function ProductPersonas() {
       </div>
 
       {/* Active Persona Deep Dive Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-xs">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-          <div>
+          <div className="min-w-0">
             <span className="text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider">
               {activePersona.badge} EXPERIENCE
             </span>
@@ -219,9 +219,9 @@ export function ProductPersonas() {
             </p>
           </div>
 
-          <div className="bg-teal-50 border border-teal-200/80 rounded-xl p-4 max-w-sm self-start md:self-center">
+          <div className="bg-teal-50 border border-teal-200/80 rounded-xl p-4 w-full md:max-w-sm self-start md:self-center shrink-0">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#00695C] uppercase mb-1">
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-3.5 h-3.5 shrink-0" />
               Primary Business Impact
             </div>
             <p className="text-xs text-slate-700 leading-normal font-medium">
@@ -231,13 +231,13 @@ export function ProductPersonas() {
         </div>
 
         {/* 4 Capabilities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-6 sm:mt-8">
           {activePersona.capabilities.map((cap, i) => (
-            <div key={i} className="p-5 rounded-xl bg-slate-50/70 border border-slate-200/70 flex gap-4">
+            <div key={i} className="p-4 sm:p-5 rounded-xl bg-slate-50/70 border border-slate-200/70 flex gap-3.5 sm:gap-4 min-w-0">
               <div className="w-6 h-6 rounded-full bg-[#00695C]/10 text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
                 <Check className="w-3.5 h-3.5 stroke-[2.5]" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h5 className="text-base font-bold text-slate-900 font-display">
                   {cap.title}
                 </h5>
@@ -251,16 +251,16 @@ export function ProductPersonas() {
 
         <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
-            <Shield className="w-3.5 h-3.5 text-[#00695C]" />
+            <Shield className="w-3.5 h-3.5 text-[#00695C] shrink-0" />
             <span>Multi-Tenant Permission Scoped to {activePersona.role}</span>
           </div>
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40] transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40] transition-colors"
           >
             <span>Schedule live {activePersona.role.toLowerCase()} demo</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
         </div>
       </div>

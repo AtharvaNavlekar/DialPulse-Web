@@ -25,8 +25,8 @@ export function PricingDecisionHelper({ onSelectPlan, activePlanId }: PricingDec
   };
 
   return (
-    <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 border-y border-slate-200/80">
-      <div className="max-w-7xl mx-auto">
+    <section className="py-14 md:py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 border-y border-slate-200/80">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5" />
@@ -49,7 +49,7 @@ export function PricingDecisionHelper({ onSelectPlan, activePlanId }: PricingDec
                 key={opt.id}
                 type="button"
                 onClick={() => handleSelect(opt)}
-                className={`p-4 rounded-2xl text-left transition-all border flex flex-col justify-between ${
+                className={`min-h-[44px] p-4 rounded-2xl text-left transition-all border flex flex-col justify-between min-w-0 ${
                   isSelected
                     ? 'bg-white border-[#00695C] shadow-md ring-2 ring-teal-500/20'
                     : 'bg-white/70 hover:bg-white border-slate-200 hover:border-slate-300 text-slate-700'
@@ -84,10 +84,10 @@ export function PricingDecisionHelper({ onSelectPlan, activePlanId }: PricingDec
         </div>
 
         {/* Dynamic Mapping Card */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-8 space-y-4">
-              <div className="flex items-center gap-2">
+        <div className="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-8 space-y-4 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-mono uppercase tracking-wider bg-teal-50 text-[#00695C] px-2.5 py-1 rounded-md border border-teal-200 font-semibold">
                   Configured Operational Rule
                 </span>
@@ -124,7 +124,7 @@ export function PricingDecisionHelper({ onSelectPlan, activePlanId }: PricingDec
               </div>
             </div>
 
-            <div className="md:col-span-4 flex flex-col items-center justify-center p-6 bg-slate-50 rounded-xl border border-slate-200 text-center space-y-3">
+            <div className="lg:col-span-4 flex flex-col items-center justify-center p-5 sm:p-6 bg-slate-50 rounded-xl border border-slate-200 text-center space-y-3 min-w-0">
               <span className="text-xs font-mono uppercase tracking-wider text-slate-500">
                 Optimal Deployment Tier
               </span>
@@ -137,7 +137,7 @@ export function PricingDecisionHelper({ onSelectPlan, activePlanId }: PricingDec
               <a
                 href={`#plan-card-${recommendedPlan.id}`}
                 onClick={() => onSelectPlan(recommendedPlan.id)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all mt-1"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all mt-1"
               >
                 <span>Inspect {recommendedPlan.name} Tier</span>
                 <ArrowRight className="w-3.5 h-3.5" />

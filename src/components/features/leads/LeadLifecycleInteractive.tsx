@@ -114,18 +114,18 @@ export function LeadLifecycleInteractive() {
   const CurrentIcon = currentStep.icon;
 
   return (
-    <section className="py-20 md:py-28 bg-[#F8FAF8] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-14">
+        <div className="max-w-3xl mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 border border-slate-300 text-slate-700 text-xs font-mono font-medium tracking-wider uppercase mb-4">
             <span>INTERACTIVE WORKFLOW</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight mb-5">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight mb-5">
             From first contact to outcome.
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             Walk through each step in the customer journey. Click any phase below to examine how DialPulse maintains context, ownership, and compliance from initial intake to final conversion.
           </p>
           <div className="mt-3 text-xs font-mono text-slate-500">
@@ -133,25 +133,25 @@ export function LeadLifecycleInteractive() {
           </div>
         </div>
 
-        {/* Interactive Steps Bar (Horizontal Scroller / Clickable Tabs) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-8">
+        {/* Interactive Steps Bar */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-2.5 mb-8">
           {steps.map((step, idx) => {
             const isCurrent = idx === activeStepIndex;
             return (
               <button
                 key={step.id}
                 onClick={() => setActiveStepIndex(idx)}
-                className={`p-3.5 rounded-2xl text-left border transition-all cursor-pointer ${
+                className={`min-h-[44px] p-3.5 rounded-2xl text-left border transition-all cursor-pointer ${
                   isCurrent
                     ? 'bg-[#00695C] text-white border-[#00695C] shadow-sm'
                     : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className={`text-[10px] font-mono font-semibold ${isCurrent ? 'text-teal-200' : 'text-slate-400'}`}>
+                  <span className={`text-xs font-mono font-semibold ${isCurrent ? 'text-teal-200' : 'text-slate-400'}`}>
                     {step.short}
                   </span>
-                  {isCurrent && <CheckCircle2 className="w-3.5 h-3.5 text-teal-200" />}
+                  {isCurrent && <CheckCircle2 className="w-3.5 h-3.5 text-teal-200 shrink-0" />}
                 </div>
                 <span className="text-xs font-bold block truncate">
                   {step.title}
@@ -162,20 +162,20 @@ export function LeadLifecycleInteractive() {
         </div>
 
         {/* Active Step Deep-Dive Card */}
-        <div className="rounded-[28px] bg-white border border-slate-200 p-6 sm:p-10 shadow-sm">
+        <div className="rounded-[28px] bg-white border border-slate-200 p-5 sm:p-10 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Left Narrative */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#00695C]/10 text-[#00695C] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-[#00695C]/10 text-[#00695C] flex items-center justify-center shrink-0">
                   <CurrentIcon className="w-6 h-6" />
                 </div>
-                <div>
-                  <span className="text-[11px] font-mono text-[#00695C] font-semibold uppercase tracking-wider block">
+                <div className="min-w-0">
+                  <span className="text-xs font-mono text-[#00695C] font-semibold uppercase tracking-wider block">
                     PHASE {activeStepIndex + 1} OF {steps.length}
                   </span>
-                  <h3 className="text-2xl font-bold text-slate-900">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
                     {currentStep.title}
                   </h3>
                 </div>
@@ -186,7 +186,7 @@ export function LeadLifecycleInteractive() {
               </p>
 
               <div className="p-4 rounded-xl bg-[#F8FAF8] border border-slate-200 text-xs space-y-1.5 mb-6">
-                <span className="font-bold font-mono text-slate-800 uppercase block text-[10px]">
+                <span className="font-bold font-mono text-slate-800 uppercase block text-xs">
                   OPERATIONAL EMPHASIS:
                 </span>
                 <p className="text-slate-600 leading-normal">
@@ -195,18 +195,18 @@ export function LeadLifecycleInteractive() {
               </div>
 
               {/* Step Navigation Controls */}
-              <div className="flex items-center gap-3 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
                 <button
                   disabled={activeStepIndex === 0}
                   onClick={() => setActiveStepIndex((prev) => Math.max(0, prev - 1))}
-                  className="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   ← Previous Phase
                 </button>
                 <button
                   disabled={activeStepIndex === steps.length - 1}
                   onClick={() => setActiveStepIndex((prev) => Math.min(steps.length - 1, prev + 1))}
-                  className="px-4 py-2 rounded-lg bg-[#00695C] text-white hover:bg-[#004D40] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#00695C] text-white hover:bg-[#004D40] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Next Phase</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -215,15 +215,15 @@ export function LeadLifecycleInteractive() {
             </div>
 
             {/* Right Product Visualization Fragment */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#F8FAF8] border border-slate-200 p-6 shadow-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs font-mono text-slate-500 mb-4">
+            <div className="lg:col-span-5 min-w-0">
+              <div className="rounded-2xl bg-[#F8FAF8] border border-slate-200 p-5 sm:p-6 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 text-xs font-mono text-slate-500 mb-4">
                   <span>STATE TRANSITION SNAPSHOT</span>
                   <span className="text-[#00695C] font-semibold">{currentStep.preview.badge}</span>
                 </div>
 
                 <div className="bg-white rounded-xl p-4 border border-slate-200 mb-4">
-                  <span className="text-[10px] font-mono text-slate-400 uppercase block mb-1">
+                  <span className="text-xs font-mono text-slate-500 uppercase block mb-1">
                     {currentStep.preview.header}
                   </span>
                   <h4 className="text-base font-bold text-slate-900 mb-1">

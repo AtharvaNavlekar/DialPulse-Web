@@ -153,8 +153,8 @@ export function ProductLifecycle() {
   const activeStep = lifecycleSteps[activeStepIndex];
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-12 shadow-sm">
-      <div className="max-w-3xl mb-10">
+    <div className="w-full bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 lg:p-10 shadow-sm">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <Database className="w-3.5 h-3.5" />
           End-to-End Operational Workflow
@@ -168,7 +168,7 @@ export function ProductLifecycle() {
       </div>
 
       {/* Step Selector Horizontal Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8 pb-4 border-b border-slate-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-8 pb-4 border-b border-slate-100">
         {lifecycleSteps.map((step, idx) => {
           const Icon = step.icon;
           const isActive = idx === activeStepIndex;
@@ -177,20 +177,20 @@ export function ProductLifecycle() {
               key={step.number}
               onClick={() => setActiveStepIndex(idx)}
               className={cn(
-                'flex flex-col p-3 rounded-xl border text-left transition-all cursor-pointer',
+                'min-h-[44px] flex flex-col p-3 rounded-xl border text-left transition-all cursor-pointer min-w-0',
                 isActive
                   ? 'bg-teal-50/80 border-[#00695C] ring-2 ring-[#00695C]/15 shadow-xs'
                   : 'bg-slate-50/60 border-slate-200 hover:bg-slate-100/80 text-slate-700'
               )}
             >
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between mb-2 w-full">
                 <span className={cn(
                   'text-xs font-mono font-bold px-1.5 py-0.5 rounded',
                   isActive ? 'bg-[#00695C] text-white' : 'bg-slate-200 text-slate-600'
                 )}>
                   {step.number}
                 </span>
-                <Icon className={cn('w-4 h-4', isActive ? 'text-[#00695C]' : 'text-slate-400')} />
+                <Icon className={cn('w-4 h-4 shrink-0', isActive ? 'text-[#00695C]' : 'text-slate-400')} />
               </div>
               <span className={cn(
                 'text-xs font-bold leading-snug line-clamp-2',
@@ -204,18 +204,18 @@ export function ProductLifecycle() {
       </div>
 
       {/* Active Stage Detailed Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-slate-50/70 rounded-2xl p-6 sm:p-8 border border-slate-200/90">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start bg-slate-50/70 rounded-2xl p-5 sm:p-8 border border-slate-200/90">
         
         {/* Left Column: Descriptive Content */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="flex items-center gap-3">
+        <div className="lg:col-span-7 space-y-6 min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-[#00695C] text-white">
               STAGE {activeStep.number}
             </span>
             <span className="text-xs font-mono font-semibold tracking-wider text-slate-500 uppercase">
               {activeStep.badge}
             </span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold ml-auto">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold sm:ml-auto">
               [{activeStep.status}]
             </span>
           </div>
@@ -244,32 +244,32 @@ export function ProductLifecycle() {
             </ul>
           </div>
 
-          <div className="flex items-center gap-4 pt-4 border-t border-slate-200/80">
+          <div className="flex items-center gap-4 pt-3 border-t border-slate-200/80">
             <button
               onClick={() => setActiveStepIndex((prev) => (prev + 1) % lifecycleSteps.length)}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40] transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40] transition-colors cursor-pointer"
             >
               <span>Next Stage: {lifecycleSteps[(activeStepIndex + 1) % lifecycleSteps.length].title.split('&')[0]}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
         </div>
 
         {/* Right Column: JSON State Snapshot representing Real Architecture */}
-        <div className="lg:col-span-5 bg-slate-900 rounded-xl p-5 border border-slate-800 shadow-md">
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
-            <div className="flex items-center gap-2">
-              <Lock className="w-3.5 h-3.5 text-teal-400" />
-              <span className="text-xs font-mono text-teal-300">{activeStep.dataArtifact.label}</span>
+        <div className="lg:col-span-5 bg-slate-900 rounded-xl p-4 sm:p-5 border border-slate-800 shadow-md min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+            <div className="flex items-center gap-2 min-w-0">
+              <Lock className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+              <span className="text-xs font-mono text-teal-300 truncate">{activeStep.dataArtifact.label}</span>
             </div>
-            <span className="text-[10px] font-mono text-slate-500">JSON • STRICT TYPED</span>
+            <span className="text-xs font-mono text-slate-400 shrink-0">JSON • STRICT TYPED</span>
           </div>
 
           <pre className="text-xs font-mono text-teal-300/90 leading-relaxed overflow-x-auto p-1 max-h-[300px]">
             <code>{activeStep.dataArtifact.code}</code>
           </pre>
 
-          <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+          <div className="mt-4 pt-3 border-t border-slate-800 text-xs font-mono text-slate-400 flex flex-wrap items-center justify-between gap-2">
             <span>Verified Isolation: Tenant Scoped</span>
             <span className="text-emerald-400">● Live State Schema</span>
           </div>

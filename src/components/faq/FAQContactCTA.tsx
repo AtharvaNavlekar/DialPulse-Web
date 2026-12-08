@@ -11,11 +11,11 @@ import {
 
 export function FAQContactCTA() {
   return (
-    <section className="py-16 md:py-24 bg-surface-container-low border-t border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section className="py-14 md:py-20 bg-surface-container-low border-t border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
         
         {/* Main "Still have a question?" Panel */}
-        <div className="bg-surface-container rounded-3xl p-8 sm:p-12 border border-outline-variant/80 relative overflow-hidden">
+        <div className="bg-surface-container rounded-3xl p-6 sm:p-10 lg:p-12 border border-outline-variant/80 relative overflow-hidden">
           {/* Subtle decorative glow */}
           <div 
             aria-hidden="true" 
@@ -23,11 +23,11 @@ export function FAQContactCTA() {
           />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <div className="max-w-xl">
+            <div className="max-w-xl min-w-0">
               <span className="text-xs font-mono font-bold tracking-widest text-primary uppercase block mb-2">
                 UNRESOLVED INQUIRIES
               </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-on-surface tracking-tight leading-tight mb-4">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-on-surface tracking-tight leading-tight mb-4">
                 Still have a question?
               </h2>
               <p className="text-base text-on-surface-variant leading-relaxed">
@@ -35,12 +35,12 @@ export function FAQContactCTA() {
               </p>
             </div>
 
-            <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Button href="/contact" size="lg" className="shadow-sm">
+            <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full md:w-auto">
+              <Button href="/contact" size="lg" className="w-full sm:w-auto min-h-[44px] shadow-sm">
                 Talk to DialPulse
                 <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
-              <Button href="/product" variant="outlined" size="lg">
+              <Button href="/product" variant="outlined" size="lg" className="w-full sm:w-auto min-h-[44px]">
                 Explore the Product
               </Button>
             </div>
@@ -58,7 +58,7 @@ export function FAQContactCTA() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             
             {/* 1. SALES */}
             <Link

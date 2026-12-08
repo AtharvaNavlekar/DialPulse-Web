@@ -75,17 +75,17 @@ const JOURNEY_STEPS: JourneyStep[] = [
 
 export function FeaturesWorkflowJourney() {
   return (
-    <section className="py-20 md:py-28 bg-white border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+    <section className="py-14 md:py-20 bg-white border-b border-slate-200/80">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
           <span className="text-xs font-mono font-semibold tracking-wider text-[#00695C] uppercase block mb-3">
             CONNECTED EXECUTION
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight leading-[1.12] mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight leading-[1.12] mb-5">
             Features work better <br />
             when they work together.
           </h2>
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             "A customer workflow doesn't happen one feature at a time. A lead becomes a conversation. A conversation becomes follow-up. Follow-up becomes activity. Activity becomes visibility."
           </p>
         </div>
@@ -93,9 +93,9 @@ export function FeaturesWorkflowJourney() {
         {/* Visual Journey Nodes */}
         <div className="relative">
           {/* Desktop connecting guide line */}
-          <div className="hidden lg:block absolute top-1/2 left-4 right-4 h-0.5 bg-gradient-to-r from-slate-200 via-[#00695C]/20 to-slate-200 -translate-y-8 z-0" />
+          <div className="hidden xl:block absolute top-1/2 left-4 right-4 h-0.5 bg-gradient-to-r from-slate-200 via-[#00695C]/20 to-slate-200 -translate-y-8 z-0" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-7 gap-4 relative z-10">
             {JOURNEY_STEPS.map((item, idx) => {
               const Icon = item.icon;
               const isLast = idx === JOURNEY_STEPS.length - 1;
@@ -103,7 +103,7 @@ export function FeaturesWorkflowJourney() {
               return (
                 <div
                   key={item.step}
-                  className="rounded-[20px] bg-[#F8FAF8] border border-slate-200 p-4 sm:p-5 flex flex-col justify-between hover:border-[#00695C]/50 hover:bg-white transition-all shadow-xs group"
+                  className="min-w-0 rounded-[20px] bg-[#F8FAF8] border border-slate-200 p-4 sm:p-5 flex flex-col justify-between hover:border-[#00695C]/50 hover:bg-white transition-all shadow-xs group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -121,12 +121,12 @@ export function FeaturesWorkflowJourney() {
                     <div className="text-xs font-medium text-[#00695C] mb-2">
                       {item.subtitle}
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-500 leading-relaxed">
                       {item.meta}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-mono text-slate-500">
                     <span>STAGE {item.step}</span>
                     {!isLast && (
                       <ArrowRight className="w-3 h-3 text-slate-300 group-hover:text-[#00695C] group-hover:translate-x-0.5 transition-all" />

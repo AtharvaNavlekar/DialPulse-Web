@@ -36,16 +36,16 @@ const SAFEGUARDS = [
 
 export function SecurityCommunicationSafeguards() {
   return (
-    <section className="py-20 md:py-28 bg-surface border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <BellOff className="w-3.5 h-3.5" />
             <span>COMMUNICATION CONTROLS</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight leading-tight">
             Security also means <br />
             <span className="text-primary">knowing when not to send.</span>
           </h2>
@@ -55,13 +55,13 @@ export function SecurityCommunicationSafeguards() {
         </div>
 
         {/* Safeguard Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12">
           {SAFEGUARDS.map((s) => {
             const Icon = s.icon;
             return (
               <div 
                 key={s.name}
-                className="p-6 rounded-3xl bg-surface-container-low border border-outline-variant/80 hover:border-primary/40 transition-colors flex flex-col justify-between"
+                className="min-w-0 p-6 rounded-3xl bg-surface-container-low border border-outline-variant/80 hover:border-primary/40 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4">
@@ -75,7 +75,7 @@ export function SecurityCommunicationSafeguards() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-outline-variant/40 text-[10px] font-mono text-outline">
+                <div className="mt-4 pt-3 border-t border-outline-variant/40 text-xs font-mono text-outline">
                   // OUTREACH_GUARDRAIL
                 </div>
               </div>

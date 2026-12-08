@@ -20,8 +20,8 @@ export function PricingAddOns() {
   };
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto space-y-12">
+    <section className="py-14 md:py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200/80">
+      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-semibold uppercase tracking-wider">
             <Cpu className="w-3.5 h-3.5 text-[#00695C]" />
@@ -36,14 +36,14 @@ export function PricingAddOns() {
         </div>
 
         {/* Commercial notice banner */}
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 text-xs flex items-center justify-between gap-4 max-w-4xl mx-auto">
-          <div className="flex items-center gap-2.5">
-            <ShieldAlert className="w-4 h-4 text-slate-500 shrink-0" />
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-4xl mx-auto">
+          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+            <ShieldAlert className="w-4 h-4 text-slate-500 shrink-0 mt-0.5 sm:mt-0" />
             <span>
               <strong>Pass-Through Commercial Policy:</strong> Telephony minutes, SMS packets, and AI model compute are billed directly at carrier cost or provisioned via your existing SIP trunk accounts.
             </span>
           </div>
-          <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider shrink-0 hidden sm:inline">
+          <span className="font-mono text-xs text-slate-500 uppercase tracking-wider shrink-0">
             Zero Mark-Up Option
           </span>
         </div>
@@ -54,14 +54,14 @@ export function PricingAddOns() {
             return (
               <div
                 key={addon.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between min-w-0"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/60 flex items-center justify-center text-[#00695C]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/60 flex items-center justify-center text-[#00695C] shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono font-medium text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono font-medium text-slate-600 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">
                       {addon.unit}
                     </span>
                   </div>
@@ -76,7 +76,7 @@ export function PricingAddOns() {
                   </div>
 
                   <div className="pt-3 border-t border-slate-100 space-y-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold block">
+                    <span className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold block">
                       Architectural Specs:
                     </span>
                     <ul className="space-y-1" role="list">
@@ -90,7 +90,7 @@ export function PricingAddOns() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-slate-500 font-medium">Billing Model:</span>
                   <span className="font-mono font-semibold text-slate-800">
                     {addon.commercialModel}
@@ -104,7 +104,7 @@ export function PricingAddOns() {
         <div className="text-center pt-2">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40]"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40]"
           >
             <span>Discuss specialized carrier routing or custom compute requirements with our team →</span>
           </Link>

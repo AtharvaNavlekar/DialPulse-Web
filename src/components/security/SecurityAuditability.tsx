@@ -56,16 +56,16 @@ const AUDIT_EVENTS = [
 
 export function SecurityAuditability() {
   return (
-    <section className="py-20 md:py-32 bg-surface-container-low border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface-container-low border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <Activity className="w-3.5 h-3.5" />
             <span>OPERATIONAL AUDITABILITY</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight leading-tight">
             Important actions <br />
             <span className="text-primary">should be explainable.</span>
           </h2>
@@ -75,15 +75,15 @@ export function SecurityAuditability() {
         </div>
 
         {/* Timeline-Style Visual of Events */}
-        <div className="bg-surface-container-lowest border border-outline-variant/80 rounded-3xl p-6 sm:p-8 shadow-xs mb-8">
-          <div className="flex items-center justify-between border-b border-outline-variant/60 pb-4 mb-6">
+        <div className="bg-surface-container-lowest border border-outline-variant/80 rounded-3xl p-5 sm:p-8 shadow-xs mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/60 pb-4 mb-6">
             <div className="flex items-center gap-2">
-              <FileCheck2 className="w-4 h-4 text-primary" />
+              <FileCheck2 className="w-4 h-4 text-primary shrink-0" />
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-on-surface">
                 STRUCTURED_AUDIT_LOG
               </span>
             </div>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">
+            <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">
               ATTRIBUTED_TIMESTAMPS
             </span>
           </div>
@@ -96,16 +96,16 @@ export function SecurityAuditability() {
                   key={evt.type}
                   className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-primary/40 transition-colors"
                 >
-                  <div className="flex items-start sm:items-center gap-3">
+                  <div className="flex items-start sm:items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-on-surface">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-mono font-bold text-on-surface break-all">
                           {evt.type}
                         </span>
-                        <span className="text-[10px] font-mono text-outline">
+                        <span className="text-xs font-mono text-outline">
                           // {evt.category}
                         </span>
                       </div>
@@ -115,7 +115,7 @@ export function SecurityAuditability() {
                     </div>
                   </div>
 
-                  <span className="self-start sm:self-center text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-semibold shrink-0">
+                  <span className="self-start sm:self-center text-xs font-mono px-2.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-semibold shrink-0">
                     {evt.status}
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export function SecurityAuditability() {
           <p className="text-xs sm:text-sm text-on-surface-variant font-mono">
             Explore how supervisory roles access team activity histories.
           </p>
-          <Button href="/product" variant="outlined">
+          <Button href="/product" variant="outlined" className="w-full sm:w-auto min-h-[44px]">
             Explore Product
             <ArrowRight className="w-4 h-4 ml-1.5" />
           </Button>

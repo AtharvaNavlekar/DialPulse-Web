@@ -39,15 +39,15 @@ const ROLES_HIERARCHY = [
 
 export function FeaturesTeamsSpotlight() {
   return (
-    <section className="py-20 md:py-28 bg-[#F8FAF8] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Copy & Details */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00695C]/10 border border-[#00695C]/20 text-[#00695C] text-xs font-mono font-semibold tracking-wider uppercase mb-5">
               <span>05 / TEAMS & ROLES</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight leading-[1.12] mb-6">
+            <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight leading-[1.12] mb-5">
               Give every role the right view.
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-8">
@@ -71,7 +71,7 @@ export function FeaturesTeamsSpotlight() {
 
             <Link
               to="/features/teams"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white text-sm font-semibold tracking-normal transition-all shadow-xs group"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] gap-2 px-6 py-3 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white text-sm font-semibold tracking-normal transition-all shadow-xs group"
             >
               <span>Explore Teams</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -79,9 +79,9 @@ export function FeaturesTeamsSpotlight() {
           </div>
 
           {/* Right Column: Role Hierarchy Diagram */}
-          <div className="lg:col-span-7">
-            <div className="rounded-[28px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="rounded-[28px] bg-white border border-slate-200/90 p-5 sm:p-8 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                 <div>
                   <span className="text-xs font-mono uppercase text-slate-400">ORGANIZATIONAL ARCHITECTURE</span>
                   <h3 className="text-base font-bold text-slate-900">Role & Scope Hierarchy</h3>
@@ -103,7 +103,7 @@ export function FeaturesTeamsSpotlight() {
                             {item.role}
                           </span>
                         </div>
-                        <span className={`px-2 py-0.5 rounded text-[11px] font-mono border ${item.color} w-fit`}>
+                        <span className={`px-2 py-0.5 rounded text-xs font-mono border ${item.color} w-fit`}>
                           {item.badge}
                         </span>
                       </div>

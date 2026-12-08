@@ -36,33 +36,33 @@ import { SOLUTIONS_DATA, SolutionDefinition } from '@/data/solutionsData';
 // Dedicated Teams Mockup for Solution 02
 function TeamsSolutionMockup() {
   return (
-    <div className="w-full bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-      <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-        <div>
+    <div className="w-full bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 md:p-8 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div className="min-w-0">
           <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">TEAM HIERARCHY & ACTIVE SUPERVISION</div>
           <div className="text-base font-bold font-display text-slate-900 mt-0.5">West Coast Inside Sales • 14 Telecallers</div>
         </div>
-        <span className="text-xs font-mono px-2.5 py-1 rounded bg-blue-50 border border-blue-200 text-blue-800 font-bold">
+        <span className="text-xs font-mono px-2.5 py-1 rounded bg-blue-50 border border-blue-200 text-blue-800 font-bold shrink-0">
           [CONFIRMED RBAC]
         </span>
       </div>
 
       {/* Role Hierarchy Visual */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="p-3.5 rounded-xl bg-slate-900 text-white font-mono text-xs">
-          <div className="text-[10px] text-teal-400 font-bold uppercase">Tier 1: Owner</div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="p-3.5 rounded-xl bg-slate-900 text-white font-mono text-xs min-w-0">
+          <div className="text-xs text-teal-400 font-bold uppercase">Tier 1: Owner</div>
           <div className="text-sm font-bold text-white mt-1">Tenant Admin</div>
-          <div className="text-[10px] text-slate-400 mt-1">Full config & billing</div>
+          <div className="text-xs text-slate-400 mt-1">Full config & billing</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-blue-900 text-white font-mono text-xs">
-          <div className="text-[10px] text-blue-300 font-bold uppercase">Tier 2: Team Lead</div>
+        <div className="p-3.5 rounded-xl bg-blue-900 text-white font-mono text-xs min-w-0">
+          <div className="text-xs text-blue-300 font-bold uppercase">Tier 2: Team Lead</div>
           <div className="text-sm font-bold text-white mt-1">Supervisor Queue</div>
-          <div className="text-[10px] text-blue-200 mt-1">Live call monitoring & routing</div>
+          <div className="text-xs text-blue-200 mt-1">Live call monitoring & routing</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-teal-900 text-white font-mono text-xs">
-          <div className="text-[10px] text-teal-300 font-bold uppercase">Tier 3: Telecaller</div>
+        <div className="p-3.5 rounded-xl bg-teal-900 text-white font-mono text-xs min-w-0">
+          <div className="text-xs text-teal-300 font-bold uppercase">Tier 3: Telecaller</div>
           <div className="text-sm font-bold text-white mt-1">Assigned Pipeline</div>
-          <div className="text-[10px] text-teal-200 mt-1">One-click browser dialing</div>
+          <div className="text-xs text-teal-200 mt-1">One-click browser dialing</div>
         </div>
       </div>
 
@@ -72,42 +72,42 @@ function TeamsSolutionMockup() {
           Real-Time Agent Presence & State Feed
         </div>
         <div className="space-y-2 font-mono text-xs">
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <div>
+          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <div className="min-w-0">
                 <span className="font-bold text-slate-900">Marcus Vance</span>
-                <span className="text-slate-400 ml-2">• On Call with Elena Rostova (03:42)</span>
+                <span className="text-slate-500 block sm:inline sm:ml-2">On Call with Elena Rostova (03:42)</span>
               </div>
             </div>
-            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">DIALING</span>
+            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs shrink-0">DIALING</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-teal-500" />
-              <div>
+          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-2.5 h-2.5 rounded-full bg-teal-500 shrink-0" />
+              <div className="min-w-0">
                 <span className="font-bold text-slate-900">Sarah Chen</span>
-                <span className="text-slate-400 ml-2">• Ready in Queue (Idle 00:45)</span>
+                <span className="text-slate-500 block sm:inline sm:ml-2">Ready in Queue (Idle 00:45)</span>
               </div>
             </div>
-            <span className="px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-bold text-[10px]">AVAILABLE</span>
+            <span className="px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-bold text-xs shrink-0">AVAILABLE</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-              <div>
+          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
+              <div className="min-w-0">
                 <span className="font-bold text-slate-900">David Ross</span>
-                <span className="text-slate-400 ml-2">• Post-Call Note Entry (12 leads in queue)</span>
+                <span className="text-slate-500 block sm:inline sm:ml-2">Post-Call Note Entry (12 leads in queue)</span>
               </div>
             </div>
-            <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">WRAP-UP</span>
+            <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-xs shrink-0">WRAP-UP</span>
           </div>
         </div>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
         <span>Lead Reassignment: Dynamic Round-Robin</span>
         <span className="text-blue-700 font-semibold">Role-Based Access Enforced</span>
       </div>
@@ -118,13 +118,13 @@ function TeamsSolutionMockup() {
 // Dedicated Follow-Up Mockup for Solution 04
 function FollowupSolutionMockup() {
   return (
-    <div className="w-full bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-      <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-        <div>
+    <div className="w-full bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 md:p-8 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div className="min-w-0">
           <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">CADENCE & FOLLOW-UP DISCIPLINE</div>
           <div className="text-base font-bold font-display text-slate-900 mt-0.5">Automated Lead Touchpoint Timeline</div>
         </div>
-        <span className="text-xs font-mono px-2.5 py-1 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold">
+        <span className="text-xs font-mono px-2.5 py-1 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold shrink-0">
           [SCHEDULED DISCIPLINE]
         </span>
       </div>
@@ -133,13 +133,13 @@ function FollowupSolutionMockup() {
       <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-indigo-100">
         
         <div className="relative flex items-start gap-4">
-          <div className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold absolute -left-6 mt-0.5">
+          <div className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold absolute -left-6 mt-0.5">
             1
           </div>
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 w-full text-xs">
-            <div className="flex items-center justify-between font-mono font-bold text-slate-900 mb-1">
+            <div className="flex flex-wrap items-center justify-between gap-1 font-mono font-bold text-slate-900 mb-1">
               <span>Day 1 • Outbound Call Attempt (No Answer)</span>
-              <span className="text-[10px] text-slate-400">10:14 AM</span>
+              <span className="text-xs text-slate-400">10:14 AM</span>
             </div>
             <div className="text-slate-600">
               Telecaller dialed via WebRTC. Ring timeout at 30 seconds. Outcome tagged as <span className="font-mono font-bold text-amber-700">UNANSWERED</span>.
@@ -148,13 +148,13 @@ function FollowupSolutionMockup() {
         </div>
 
         <div className="relative flex items-start gap-4">
-          <div className="w-5 h-5 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px] font-bold absolute -left-6 mt-0.5">
+          <div className="w-5 h-5 rounded-full bg-cyan-600 text-white flex items-center justify-center text-xs font-bold absolute -left-6 mt-0.5">
             2
           </div>
           <div className="p-3.5 rounded-xl bg-cyan-50/70 border border-cyan-200 w-full text-xs">
-            <div className="flex items-center justify-between font-mono font-bold text-cyan-900 mb-1">
+            <div className="flex flex-wrap items-center justify-between gap-1 font-mono font-bold text-cyan-900 mb-1">
               <span>Day 1 • Automated WhatsApp Fallback Nudge</span>
-              <span className="text-[10px] text-cyan-700">10:15 AM (Instant)</span>
+              <span className="text-xs text-cyan-700">10:15 AM (Instant)</span>
             </div>
             <div className="text-slate-700">
               System dispatched pre-approved WhatsApp template: &quot;Hi Alex, tried reaching you regarding your enterprise inquiry. When is a good time to connect?&quot;
@@ -163,13 +163,13 @@ function FollowupSolutionMockup() {
         </div>
 
         <div className="relative flex items-start gap-4">
-          <div className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold absolute -left-6 mt-0.5">
+          <div className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold absolute -left-6 mt-0.5">
             3
           </div>
           <div className="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 w-full text-xs">
-            <div className="flex items-center justify-between font-mono font-bold text-emerald-900 mb-1">
+            <div className="flex flex-wrap items-center justify-between gap-1 font-mono font-bold text-emerald-900 mb-1">
               <span>Day 2 • Scheduled Follow-Up Reminder Alert</span>
-              <span className="text-[10px] text-emerald-700">02:00 PM</span>
+              <span className="text-xs text-emerald-700">02:00 PM</span>
             </div>
             <div className="text-slate-700">
               Telecaller notified in app drawer. One-click dial initiated. Call connected: 6 minutes duration. Status advanced to <span className="font-mono font-bold text-emerald-800">QUALIFIED OPPORTUNITY</span>.
@@ -179,7 +179,7 @@ function FollowupSolutionMockup() {
 
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
         <span>Follow-Up Leakage Prevention: Active</span>
         <span className="text-indigo-700 font-semibold">100% Outcome Accountability</span>
       </div>
@@ -190,51 +190,51 @@ function FollowupSolutionMockup() {
 // Dedicated Central Customer Operations Mockup for Solution 07
 function CentralCustomerMockup() {
   return (
-    <div className="w-full bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-      <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-        <div>
+    <div className="w-full bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 md:p-8 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div className="min-w-0">
           <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">UNIFIED CUSTOMER 360 HUB</div>
           <div className="text-base font-bold font-display text-slate-900 mt-0.5">Apex Global Logistics • Enterprise Account #9914</div>
         </div>
-        <span className="text-xs font-mono px-2.5 py-1 rounded bg-teal-50 border border-teal-200 text-[#00695C] font-bold">
+        <span className="text-xs font-mono px-2.5 py-1 rounded bg-teal-50 border border-teal-200 text-[#00695C] font-bold shrink-0">
           [CONSOLIDATED STACK]
         </span>
       </div>
 
       {/* 4 Interconnected Core Surfaces */}
-      <div className="grid grid-cols-2 gap-3 text-xs">
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
           <div className="flex items-center gap-2 text-[#00695C] font-mono font-bold mb-1">
-            <Users className="w-3.5 h-3.5" /> Pipeline & Leads
+            <Users className="w-3.5 h-3.5 shrink-0" /> Pipeline & Leads
           </div>
-          <div className="text-slate-600 text-[11px]">
+          <div className="text-slate-600 text-xs">
             Deal value: $48,000 ARR • Stage: Contract Review • Custom properties mapped.
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
           <div className="flex items-center gap-2 text-indigo-600 font-mono font-bold mb-1">
-            <PhoneCall className="w-3.5 h-3.5" /> Telephony Audio
+            <PhoneCall className="w-3.5 h-3.5 shrink-0" /> Telephony Audio
           </div>
-          <div className="text-slate-600 text-[11px]">
+          <div className="text-slate-600 text-xs">
             5 total calls • 38 mins total handle time • Dual-track recordings attached.
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
           <div className="flex items-center gap-2 text-cyan-600 font-mono font-bold mb-1">
-            <MessageSquare className="w-3.5 h-3.5" /> Omnichannel Inbox
+            <MessageSquare className="w-3.5 h-3.5 shrink-0" /> Omnichannel Inbox
           </div>
-          <div className="text-slate-600 text-[11px]">
+          <div className="text-slate-600 text-xs">
             Unified thread: 8 SMS + 4 WhatsApp replies from CTO & Finance Lead.
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
           <div className="flex items-center gap-2 text-violet-600 font-mono font-bold mb-1">
-            <Sparkles className="w-3.5 h-3.5" /> AI Action Items
+            <Sparkles className="w-3.5 h-3.5 shrink-0" /> AI Action Items
           </div>
-          <div className="text-slate-600 text-[11px]">
+          <div className="text-slate-600 text-xs">
             Extracted: Requested security whitepaper & architecture review before Friday.
           </div>
         </div>
@@ -246,7 +246,7 @@ function CentralCustomerMockup() {
         <div>All 4 operational modules share the exact same PostgreSQL record and tenant_id. No Zapier triggers or third-party sync lag required.</div>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
         <span>Architecture: Multi-Tenant PostgreSQL</span>
         <span className="text-[#00695C] font-semibold">Single Unified Record</span>
       </div>
@@ -301,15 +301,15 @@ export function SolutionExplorer({ selectedSlug }: { selectedSlug?: string }) {
   };
 
   return (
-    <div id="solution-explorer" className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-12 shadow-sm">
+    <div id="solution-explorer" className="w-full bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 lg:p-10 shadow-sm">
       
       {/* Section Header */}
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <Layers className="w-3.5 h-3.5" />
           Problem-First Solution Selector
         </div>
-        <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 tracking-tight">
           What business problem are you trying to solve?
         </h2>
         <p className="text-slate-600 text-base sm:text-lg mt-2 leading-relaxed">
@@ -321,7 +321,7 @@ export function SolutionExplorer({ selectedSlug }: { selectedSlug?: string }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left Column: Solution Selector Menu */}
-        <div className="lg:col-span-5 space-y-2.5">
+        <div className="lg:col-span-5 space-y-2.5 min-w-0">
           <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">
             Choose Operational Challenge:
           </div>
@@ -332,22 +332,23 @@ export function SolutionExplorer({ selectedSlug }: { selectedSlug?: string }) {
               return (
                 <button
                   key={sol.id}
+                  type="button"
                   onClick={() => setActiveSlug(sol.slug)}
                   className={cn(
-                    'w-full text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between',
+                    'w-full min-h-[56px] text-left p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 min-w-0',
                     isActive
                       ? 'bg-slate-900 border-slate-900 text-white shadow-md ring-2 ring-[#00695C]/20'
                       : 'bg-slate-50/70 border-slate-200/80 text-slate-700 hover:bg-slate-100/90 hover:border-slate-300'
                   )}
                 >
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <span className={cn(
-                      'text-xs font-mono font-bold px-2 py-0.5 rounded',
+                      'text-xs font-mono font-bold px-2 py-0.5 rounded shrink-0',
                       isActive ? 'bg-teal-400 text-slate-950' : 'bg-slate-200 text-slate-600'
                     )}>
                       {sol.number}
                     </span>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className={cn(
                         'text-sm font-bold font-display leading-snug',
                         isActive ? 'text-white' : 'text-slate-900'
@@ -355,7 +356,7 @@ export function SolutionExplorer({ selectedSlug }: { selectedSlug?: string }) {
                         {sol.title}
                       </div>
                       <div className={cn(
-                        'text-[11px] font-mono mt-0.5 truncate max-w-[210px] sm:max-w-[280px]',
+                        'text-xs font-mono mt-0.5 truncate',
                         isActive ? 'text-teal-300' : 'text-slate-500'
                       )}>
                         {sol.badge}
@@ -378,18 +379,20 @@ export function SolutionExplorer({ selectedSlug }: { selectedSlug?: string }) {
         </div>
 
         {/* Right Column: Deep-Dive Solution Experience & Dynamic Mockup */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-6 min-w-0">
           
           {/* Solution Header Card */}
-          <div className="bg-slate-50/90 rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-900 text-white">
-                SOLUTION {currentSolution.number}
-              </span>
-              <span className="text-xs font-mono font-semibold tracking-wider text-slate-500 uppercase">
-                {currentSolution.badge}
-              </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold ml-auto">
+          <div className="bg-slate-50/90 rounded-2xl border border-slate-200 p-5 sm:p-8 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-900 text-white">
+                  SOLUTION {currentSolution.number}
+                </span>
+                <span className="text-xs font-mono font-semibold tracking-wider text-slate-500 uppercase">
+                  {currentSolution.badge}
+                </span>
+              </div>
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">
                 {currentSolution.statusBadge}
               </span>
             </div>
@@ -499,14 +502,14 @@ export function SolutionExplorer({ selectedSlug }: { selectedSlug?: string }) {
           </div>
 
           {/* Dynamic Live Mockup Display */}
-          <div className="w-full">
-            <div className="mb-2 flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+          <div className="w-full min-w-0">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 px-1">
               <span>LIVE INTERFACE REPRESENTATION: {currentSolution.title.toUpperCase()}</span>
               <span className="text-[#00695C] font-semibold">INTERACTIVE STATE</span>
             </div>
             {renderMockup(currentSolution.mockupType)}
             <div className="mt-2 text-center">
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-xs font-mono text-slate-400">
                 {currentSolution.mockupDisclaimer}
               </span>
             </div>

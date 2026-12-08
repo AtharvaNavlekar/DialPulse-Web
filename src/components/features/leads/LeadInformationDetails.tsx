@@ -82,39 +82,39 @@ export function LeadInformationDetails() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F8FAF8] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/80 border border-slate-300 text-slate-700 text-xs font-mono font-medium tracking-wider uppercase mb-4">
             <span>STRUCTURED DATA MODEL</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight mb-5">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight mb-5">
             The details that keep <br />
             the work moving.
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             Every lead in DialPulse is structured to support clean operations: clear identification, visible ownership, real-time stage tracking, customer communication preferences, and deep context.
           </p>
         </div>
 
         {/* Asymmetric 2x3 Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((cat, idx) => {
             const Icon = cat.icon;
             return (
               <div
                 key={idx}
-                className="rounded-[24px] bg-white border border-slate-200/90 p-7 flex flex-col justify-between shadow-sm hover:border-[#00695C]/40 transition-all"
+                className="min-w-0 rounded-[24px] bg-white border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#00695C]/40 transition-all"
               >
                 <div>
                   {/* Category Top Banner */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-mono font-bold text-[#00695C] tracking-wider">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span className="text-xs font-mono font-bold text-[#00695C] tracking-wider">
                       {cat.group}
                     </span>
-                    <span className="text-[10px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-mono bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">
                       {cat.tag}
                     </span>
                   </div>
@@ -136,10 +136,10 @@ export function LeadInformationDetails() {
                   <div className="space-y-3 pt-2 border-t border-slate-100">
                     {cat.fields.map((field, fIdx) => (
                       <div key={fIdx} className="text-xs">
-                        <span className="font-semibold text-slate-800 block font-mono text-[11px]">
+                        <span className="font-semibold text-slate-800 block font-mono text-xs">
                           • {field.name}
                         </span>
-                        <span className="text-slate-500 leading-normal pl-3 block text-[11px]">
+                        <span className="text-slate-500 leading-normal pl-3 block text-xs">
                           {field.desc}
                         </span>
                       </div>
@@ -147,9 +147,9 @@ export function LeadInformationDetails() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-mono">
                   <span>Verified Parameter</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-300" />
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
                 </div>
               </div>
             );

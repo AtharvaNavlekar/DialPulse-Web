@@ -28,12 +28,12 @@ export function AnalyticsMockup() {
           { label: 'Connect Rate', value: '38.5%', trend: '+4.2%', color: 'text-blue-700', bg: 'bg-blue-50', icon: Target },
           { label: 'Meetings Booked', value: '842', trend: '+12%', color: 'text-emerald-700', bg: 'bg-emerald-50', icon: Users },
         ].map((metric, i) => (
-          <div key={i} className="bg-slate-50/70 rounded-xl p-4 border border-slate-200 hover:border-teal-300 transition-colors">
-            <div className="flex justify-between items-start mb-3">
-              <div className={`w-8 h-8 rounded-lg ${metric.bg} ${metric.color} flex items-center justify-center`}>
+          <div key={i} className="bg-slate-50/70 rounded-xl p-4 border border-slate-200 hover:border-teal-300 transition-colors min-w-0">
+            <div className="flex justify-between items-start gap-2 mb-3">
+              <div className={`w-8 h-8 rounded-lg ${metric.bg} ${metric.color} flex items-center justify-center shrink-0`}>
                 <metric.icon className="w-4 h-4" />
               </div>
-              <div className="flex items-center gap-0.5 text-[11px] font-bold text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded-full">
+              <div className="flex items-center gap-0.5 text-xs font-bold text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded-full shrink-0">
                 <ArrowUpRight className="w-3 h-3" />
                 {metric.trend}
               </div>
@@ -46,7 +46,7 @@ export function AnalyticsMockup() {
 
       {/* Main Chart Area */}
       <div className="bg-slate-50/50 rounded-xl p-4 md:p-5 border border-slate-200">
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
           <span className="text-xs font-bold text-slate-800 uppercase tracking-wide">Conversion Velocity</span>
           <div className="flex items-center gap-4 text-xs font-semibold">
             <div className="flex items-center gap-1.5 text-teal-800">
@@ -81,7 +81,7 @@ export function AnalyticsMockup() {
             </div>
           ))}
         </div>
-        <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-3 px-1">
+        <div className="flex justify-between text-xs text-slate-400 font-mono mt-3 px-1">
           <span>Week 1</span>
           <span>Week 2</span>
           <span>Week 3</span>

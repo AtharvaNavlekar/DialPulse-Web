@@ -39,17 +39,17 @@ const TRUST_RESOURCES = [
 
 export const ResourcesTrustSecurity: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#0F172A] text-white border-b border-slate-800 relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-[#0F172A] text-white border-b border-slate-800 relative overflow-x-clip">
       {/* Subtle background radial gradient */}
       <div 
         className="absolute inset-0 bg-[radial-gradient(#80D5C4_1px,transparent_1px)] [background-size:32px_32px] opacity-5 pointer-events-none" 
         aria-hidden="true" 
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-14">
+        <div className="max-w-3xl mb-12">
           <div className="flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-[#80D5C4]" />
             <span className="text-xs font-mono uppercase tracking-widest text-[#80D5C4] font-semibold">
@@ -57,8 +57,8 @@ export const ResourcesTrustSecurity: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12] mb-5">
-            Some questions deserve <br />
+          <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white tracking-tight leading-[1.12] mb-5">
+            Some questions deserve <br className="hidden sm:inline" />
             <span className="text-[#80D5C4]">more than a sales page.</span>
           </h2>
 
@@ -75,21 +75,21 @@ export const ResourcesTrustSecurity: React.FC = () => {
               <Link
                 key={item.href}
                 to={item.href}
-                className="p-8 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-teal-500/50 transition-all duration-200 group flex flex-col justify-between"
+                className="min-w-0 p-6 sm:p-8 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-teal-500/50 transition-all duration-200 group flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-[#80D5C4] group-hover:bg-[#00695C] group-hover:text-white transition-colors">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-[#80D5C4] group-hover:bg-[#00695C] group-hover:text-white transition-colors shrink-0">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-teal-400 bg-teal-950/70 border border-teal-900 px-2.5 py-1 rounded-full">
+                    <span className="text-xs font-mono uppercase tracking-wider text-teal-400 bg-teal-950/70 border border-teal-900 px-2.5 py-1 rounded-full">
                       {item.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-2xl font-bold text-white mb-2 group-hover:text-[#80D5C4] transition-colors flex items-center justify-between">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-[#80D5C4] transition-colors flex items-center justify-between gap-2">
                     <span>{item.title}</span>
-                    <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#80D5C4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-5 h-5 shrink-0 text-slate-400 group-hover:text-[#80D5C4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </h3>
 
                   <div className="text-xs font-mono text-slate-400 mb-4">
@@ -101,7 +101,7 @@ export const ResourcesTrustSecurity: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                <div className="pt-6 mt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
                   <span>PUBLISHED DOCUMENTATION</span>
                   <span className="text-[#80D5C4] group-hover:underline">Read page &rarr;</span>
                 </div>

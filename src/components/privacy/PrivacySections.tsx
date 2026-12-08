@@ -37,7 +37,7 @@ export function PrivacySections() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Account Information</h3>
-                  <span className="text-[11px] font-mono text-primary font-medium">Operators & Agents</span>
+                  <span className="text-xs font-mono text-primary font-medium">Operators & Agents</span>
                 </div>
               </div>
               <ul className="text-xs text-on-surface-variant space-y-1.5 leading-relaxed">
@@ -58,7 +58,7 @@ export function PrivacySections() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Lead Information</h3>
-                  <span className="text-[11px] font-mono text-primary font-medium">Prospects & Contacts</span>
+                  <span className="text-xs font-mono text-primary font-medium">Prospects & Contacts</span>
                 </div>
               </div>
               <ul className="text-xs text-on-surface-variant space-y-1.5 leading-relaxed">
@@ -79,7 +79,7 @@ export function PrivacySections() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Call Information</h3>
-                  <span className="text-[11px] font-mono text-primary font-medium">Telephony Sessions</span>
+                  <span className="text-xs font-mono text-primary font-medium">Telephony Sessions</span>
                 </div>
               </div>
               <ul className="text-xs text-on-surface-variant space-y-1.5 leading-relaxed">
@@ -100,7 +100,7 @@ export function PrivacySections() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Messaging Information</h3>
-                  <span className="text-[11px] font-mono text-primary font-medium">WhatsApp & SMS Channels</span>
+                  <span className="text-xs font-mono text-primary font-medium">WhatsApp & SMS Channels</span>
                 </div>
               </div>
               <ul className="text-xs text-on-surface-variant space-y-1.5 leading-relaxed">
@@ -121,7 +121,7 @@ export function PrivacySections() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Support Information</h3>
-                  <span className="text-[11px] font-mono text-primary font-medium">Service Operations</span>
+                  <span className="text-xs font-mono text-primary font-medium">Service Operations</span>
                 </div>
               </div>
               <ul className="text-xs text-on-surface-variant space-y-1.5 leading-relaxed">
@@ -141,7 +141,7 @@ export function PrivacySections() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Security & Audit Information</h3>
-                  <span className="text-[11px] font-mono text-primary font-medium">Compliance & Access Logs</span>
+                  <span className="text-xs font-mono text-primary font-medium">Compliance & Access Logs</span>
                 </div>
               </div>
               <ul className="text-xs text-on-surface-variant space-y-1.5 leading-relaxed">
@@ -162,7 +162,7 @@ export function PrivacySections() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Website Inquiries & Local Preferences</h3>
-                  <span className="text-[11px] font-mono text-primary font-medium">Public Marketing Site Data</span>
+                  <span className="text-xs font-mono text-primary font-medium">Public Marketing Site Data</span>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-on-surface-variant leading-relaxed">
@@ -310,48 +310,48 @@ export function PrivacySections() {
             VERIFIED EXECUTION PIPELINE
           </div>
           
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-3 text-center">
             {/* Step 1 */}
-            <div className="w-full md:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs">
-              <span className="font-mono text-[10px] text-primary block mb-1">01. INITIATION</span>
+            <div className="w-full lg:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs min-w-0">
+              <span className="font-mono text-xs text-primary block mb-1">01. INITIATION</span>
               <span className="text-xs font-bold text-on-surface">USER</span>
-              <p className="text-[11px] text-on-surface-variant mt-0.5">Authenticated request</p>
+              <p className="text-xs text-on-surface-variant mt-0.5">Authenticated request</p>
             </div>
 
-            <div className="text-primary font-bold md:rotate-0 rotate-90 text-sm">→</div>
+            <div className="text-primary font-bold lg:rotate-0 rotate-90 text-sm">→</div>
 
             {/* Step 2 */}
-            <div className="w-full md:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs">
-              <span className="font-mono text-[10px] text-primary block mb-1">02. VERIFY</span>
+            <div className="w-full lg:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs min-w-0">
+              <span className="font-mono text-xs text-primary block mb-1">02. VERIFY</span>
               <span className="text-xs font-bold text-on-surface">AUTHENTICATION</span>
-              <p className="text-[11px] text-on-surface-variant mt-0.5">Signed token validation</p>
+              <p className="text-xs text-on-surface-variant mt-0.5">Signed token validation</p>
             </div>
 
-            <div className="text-primary font-bold md:rotate-0 rotate-90 text-sm">→</div>
+            <div className="text-primary font-bold lg:rotate-0 rotate-90 text-sm">→</div>
 
             {/* Step 3 */}
-            <div className="w-full md:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs">
-              <span className="font-mono text-[10px] text-primary block mb-1">03. CONTEXT</span>
+            <div className="w-full lg:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs min-w-0">
+              <span className="font-mono text-xs text-primary block mb-1">03. CONTEXT</span>
               <span className="text-xs font-bold text-on-surface">SECURITY CONTEXT</span>
-              <p className="text-[11px] text-on-surface-variant mt-0.5">RBAC & role binding</p>
+              <p className="text-xs text-on-surface-variant mt-0.5">RBAC & role binding</p>
             </div>
 
-            <div className="text-primary font-bold md:rotate-0 rotate-90 text-sm">→</div>
+            <div className="text-primary font-bold lg:rotate-0 rotate-90 text-sm">→</div>
 
             {/* Step 4 */}
-            <div className="w-full md:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs">
-              <span className="font-mono text-[10px] text-primary block mb-1">04. PARTITION</span>
+            <div className="w-full lg:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs min-w-0">
+              <span className="font-mono text-xs text-primary block mb-1">04. PARTITION</span>
               <span className="text-xs font-bold text-on-surface">TENANT SCOPE</span>
-              <p className="text-[11px] text-on-surface-variant mt-0.5">Enforced tenant_id</p>
+              <p className="text-xs text-on-surface-variant mt-0.5">Enforced tenant_id</p>
             </div>
 
-            <div className="text-primary font-bold md:rotate-0 rotate-90 text-sm">→</div>
+            <div className="text-primary font-bold lg:rotate-0 rotate-90 text-sm">→</div>
 
             {/* Step 5 */}
-            <div className="w-full md:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs">
-              <span className="font-mono text-[10px] text-primary block mb-1">05. EXECUTE</span>
+            <div className="w-full lg:w-auto flex-1 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xs min-w-0">
+              <span className="font-mono text-xs text-primary block mb-1">05. EXECUTE</span>
               <span className="text-xs font-bold text-on-surface">DATABASE QUERY</span>
-              <p className="text-[11px] text-on-surface-variant mt-0.5">Scoped SQL transaction</p>
+              <p className="text-xs text-on-surface-variant mt-0.5">Scoped SQL transaction</p>
             </div>
           </div>
         </div>
@@ -465,7 +465,7 @@ export function PrivacySections() {
           <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant">
             <span className="text-xs font-bold text-on-surface block mb-1">Secure Production Cookies</span>
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Session cookies enforce <code className="font-mono text-[11px] bg-surface-container px-1 py-0.5 rounded">HttpOnly</code>, <code className="font-mono text-[11px] bg-surface-container px-1 py-0.5 rounded">Secure</code>, and <code className="font-mono text-[11px] bg-surface-container px-1 py-0.5 rounded">SameSite</code> headers.
+              Session cookies enforce <code className="font-mono text-xs bg-surface-container px-1 py-0.5 rounded">HttpOnly</code>, <code className="font-mono text-xs bg-surface-container px-1 py-0.5 rounded">Secure</code>, and <code className="font-mono text-xs bg-surface-container px-1 py-0.5 rounded">SameSite</code> headers.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant">
@@ -495,7 +495,7 @@ export function PrivacySections() {
           <div className="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant">
             <span className="text-xs font-bold text-on-surface block mb-1">Injection Defenses</span>
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Input sanitization and spreadsheet formula escaping (<code className="font-mono text-[11px] bg-surface-container px-1 py-0.5 rounded">=, +, -, @</code>) protect CSV export artifacts.
+              Input sanitization and spreadsheet formula escaping (<code className="font-mono text-xs bg-surface-container px-1 py-0.5 rounded">=, +, -, @</code>) protect CSV export artifacts.
             </p>
           </div>
         </div>
@@ -586,7 +586,7 @@ export function PrivacySections() {
 
         {/* Subprocessor Table */}
         <div className="overflow-x-auto rounded-2xl border border-outline-variant bg-surface-container-lowest">
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-outline-variant bg-surface-container-low text-on-surface font-semibold">
                 <th className="py-3.5 px-4">Provider</th>
@@ -603,7 +603,7 @@ export function PrivacySections() {
                 <td className="py-3.5 px-4">AI inference and transcription</td>
                 <td className="py-3.5 px-4">Sanitized text / audio buffers where applicable</td>
                 <td className="py-3.5 px-4">
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded">
                     Legal/provider terms require confirmation
                   </span>
                 </td>
@@ -615,7 +615,7 @@ export function PrivacySections() {
                 <td className="py-3.5 px-4">WhatsApp communication relay</td>
                 <td className="py-3.5 px-4">Phone numbers and message content</td>
                 <td className="py-3.5 px-4">
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded">
                     Integration/business terms require confirmation
                   </span>
                 </td>
@@ -627,7 +627,7 @@ export function PrivacySections() {
                 <td className="py-3.5 px-4">Hosting, application runtime & managed database</td>
                 <td className="py-3.5 px-4">Application and tenant data as applicable</td>
                 <td className="py-3.5 px-4">
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-primary bg-primary/10 px-2 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-primary bg-primary/10 px-2 py-0.5 rounded">
                     Deployment configuration determines exact region
                   </span>
                 </td>
@@ -639,7 +639,7 @@ export function PrivacySections() {
                 <td className="py-3.5 px-4">Rate limiting & asynchronous job processing</td>
                 <td className="py-3.5 px-4">Session, rate-limit, and background job metadata</td>
                 <td className="py-3.5 px-4">
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-primary bg-primary/10 px-2 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-primary bg-primary/10 px-2 py-0.5 rounded">
                     Infrastructure configuration dependent
                   </span>
                 </td>
@@ -651,7 +651,7 @@ export function PrivacySections() {
                 <td className="py-3.5 px-4">WebRTC audio relay, PSTN dialing & SMS termination</td>
                 <td className="py-3.5 px-4">Phone numbers, call audio streams, timestamps & SMS payloads</td>
                 <td className="py-3.5 px-4">
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded">
                     Configured per customer / BYOC trunking
                   </span>
                 </td>
@@ -688,7 +688,7 @@ export function PrivacySections() {
 
         {/* Retention Table */}
         <div className="overflow-x-auto rounded-2xl border border-outline-variant bg-surface-container-lowest">
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-outline-variant bg-surface-container-low text-on-surface font-semibold">
                 <th className="py-3.5 px-4">Data Category</th>
@@ -702,55 +702,55 @@ export function PrivacySections() {
                 <td className="py-3.5 px-4 font-semibold text-on-surface">Lead records</td>
                 <td className="py-3.5 px-4">Hard deletion endpoint exists in application code</td>
                 <td className="py-3.5 px-4">No scheduled purge for ordinary retained records</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">Requires business/legal confirmation</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">Requires business/legal confirmation</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">Calls</td>
                 <td className="py-3.5 px-4">Stored in application database records</td>
                 <td className="py-3.5 px-4">No automated purge identified in code</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">Retention TBD</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">Retention TBD</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">Messages</td>
                 <td className="py-3.5 px-4">Stored in application database records</td>
                 <td className="py-3.5 px-4">No automated purge identified in code</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">Retention TBD</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">Retention TBD</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">Audit logs</td>
                 <td className="py-3.5 px-4">Stored in append-only tables for security governance</td>
                 <td className="py-3.5 px-4">No automated purge identified in code</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">Retention TBD</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">Retention TBD</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">Sessions</td>
                 <td className="py-3.5 px-4">Token expiration and revocation mechanisms exist</td>
                 <td className="py-3.5 px-4">Session lifecycle is technically controlled</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">Final retention wording TBD</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">Final retention wording TBD</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">Exports</td>
                 <td className="py-3.5 px-4">Generated through asynchronous background worker jobs</td>
                 <td className="py-3.5 px-4">Storage lifecycle requires infrastructure confirmation</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">TBD</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">TBD</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">Call Audio Media</td>
                 <td className="py-3.5 px-4">Stored in encrypted object buckets / carrier media vaults</td>
                 <td className="py-3.5 px-4">Dependent on bucket lifecycle rules / TBD</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">Retention TBD (Hot vs Cold Archive)</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">Retention TBD (Hot vs Cold Archive)</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">AI Summaries & Transcripts</td>
                 <td className="py-3.5 px-4">Stored as text fields linked to call logs and leads</td>
                 <td className="py-3.5 px-4">No automated purge identified in code</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">Requires business/legal confirmation</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">Requires business/legal confirmation</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-4 font-semibold text-on-surface">DNC & Opt-Out Records</td>
                 <td className="py-3.5 px-4">Stored in tenant suppression lists to prevent unlawful dialing</td>
                 <td className="py-3.5 px-4">Retained permanently to enforce ongoing opt-out suppression</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-emerald-800">Permanent Suppression Rationale</td>
+                <td className="py-3.5 px-4 font-mono text-xs text-emerald-800">Permanent Suppression Rationale</td>
               </tr>
             </tbody>
           </table>
@@ -1002,17 +1002,17 @@ export function PrivacySections() {
         {/* Timestamps */}
         <div className="flex flex-wrap items-center gap-4 mb-8 p-4 rounded-xl bg-surface-container-low border border-outline-variant text-xs font-mono text-on-surface-variant">
           <div>
-            <span className="text-outline block text-[10px]">POLICY STATUS</span>
+            <span className="text-outline block text-xs">POLICY STATUS</span>
             <span className="font-semibold text-on-surface">Draft for Legal Review</span>
           </div>
           <div className="h-6 w-px bg-outline-variant hidden sm:block" />
           <div>
-            <span className="text-outline block text-[10px]">LAST UPDATED</span>
+            <span className="text-outline block text-xs">LAST UPDATED</span>
             <span className="font-semibold text-on-surface">To be confirmed</span>
           </div>
           <div className="h-6 w-px bg-outline-variant hidden sm:block" />
           <div>
-            <span className="text-outline block text-[10px]">EFFECTIVE DATE</span>
+            <span className="text-outline block text-xs">EFFECTIVE DATE</span>
             <span className="font-semibold text-on-surface">To be confirmed</span>
           </div>
         </div>
@@ -1033,7 +1033,7 @@ export function PrivacySections() {
                 <span>PRIVACY CONTACT</span>
               </div>
               <span className="text-sm font-semibold text-on-surface block">To be confirmed</span>
-              <span className="text-[11px] text-on-surface-variant">Pending DPO inbox setup</span>
+              <span className="text-xs text-on-surface-variant">Pending DPO inbox setup</span>
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
@@ -1042,7 +1042,7 @@ export function PrivacySections() {
                 <span>LEGAL ENTITY</span>
               </div>
               <span className="text-sm font-semibold text-on-surface block">To be confirmed</span>
-              <span className="text-[11px] text-on-surface-variant">Corporate registry disclosure</span>
+              <span className="text-xs text-on-surface-variant">Corporate registry disclosure</span>
             </div>
 
             <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
@@ -1051,7 +1051,7 @@ export function PrivacySections() {
                 <span>REGISTERED ADDRESS</span>
               </div>
               <span className="text-sm font-semibold text-on-surface block">To be confirmed</span>
-              <span className="text-[11px] text-on-surface-variant">Official headquarters location</span>
+              <span className="text-xs text-on-surface-variant">Official headquarters location</span>
             </div>
           </div>
         </div>
@@ -1075,8 +1075,8 @@ export function PrivacySections() {
             </p>
           </div>
 
-          <div className="shrink-0">
-            <Button size="lg" href="/product" className="h-12 px-8">
+          <div className="w-full sm:w-auto shrink-0">
+            <Button size="lg" href="/product" className="w-full sm:w-auto min-h-[44px] h-12 px-8">
               Explore DialPulse
             </Button>
           </div>

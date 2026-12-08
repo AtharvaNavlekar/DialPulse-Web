@@ -3,11 +3,11 @@ import { Shield, Clock, FileText, AlertCircle } from 'lucide-react';
 
 export function PrivacyHero() {
   return (
-    <section className="relative pt-12 pb-16 md:pt-20 md:pb-20 bg-surface border-b border-outline-variant/60 overflow-hidden">
+    <section className="relative pt-6 pb-12 sm:pt-10 sm:pb-16 bg-surface border-b border-outline-variant/60 overflow-x-clip">
       {/* Subtle architectural grid pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,105,92,0.05),transparent_60%)] pointer-events-none" />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl">
           {/* Eyebrow and Status */}
           <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -28,14 +28,14 @@ export function PrivacyHero() {
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-on-surface leading-[1.1] mb-6">
+          <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-display font-bold tracking-tight text-on-surface leading-[1.1] mb-6">
             Your data. <br />
             <span className="text-primary">Your boundaries.</span> <br />
             Our responsibility.
           </h1>
 
           {/* Supporting Copy */}
-          <p className="text-lg sm:text-xl text-on-surface-variant leading-relaxed max-w-3xl mb-8">
+          <p className="text-base sm:text-lg lg:text-xl text-on-surface-variant leading-relaxed max-w-3xl mb-8">
             DialPulse is built to manage customer relationships, communication workflows, and sales operations. 
             This page explains, in plain language, what information the platform handles, why it is processed, 
             how access is controlled, and which details still require confirmation before this policy is finalized.

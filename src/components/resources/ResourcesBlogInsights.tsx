@@ -4,10 +4,10 @@ import { Button } from '@/components/ui/Button';
 
 export const ResourcesBlogInsights: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F8FAF8] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xs">
+        <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 lg:p-14 shadow-2xs">
           <div className="max-w-3xl">
             
             {/* Eyebrow / Badges */}
@@ -24,13 +24,13 @@ export const ResourcesBlogInsights: React.FC = () => {
             </div>
 
             {/* Headline */}
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#191C1B] tracking-tight leading-[1.12] mb-6">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#191C1B] tracking-tight leading-[1.12] mb-6">
               Thinking beyond <br />
               <span className="text-[#00695C]">the product.</span>
             </h2>
 
             {/* Supporting Copy */}
-            <p className="text-lg text-[#3F4946] leading-relaxed mb-8">
+            <p className="text-base sm:text-lg text-[#3F4946] leading-relaxed mb-8">
               Articles and practical ideas about customer operations, CRM workflows, communication, compliance and AI-assisted work.
             </p>
 
@@ -40,11 +40,11 @@ export const ResourcesBlogInsights: React.FC = () => {
                 <span className="w-6 h-6 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5">
                   A
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-sm font-bold text-slate-900 mb-1">
                     Why speed-to-lead without operational context burns telecaller morale
                   </h4>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     A critical review of aggressive lead allocation vs. intelligent readiness gating.
                   </p>
                 </div>
@@ -54,11 +54,11 @@ export const ResourcesBlogInsights: React.FC = () => {
                 <span className="w-6 h-6 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5">
                   B
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-sm font-bold text-slate-900 mb-1">
                     The invisible tax of disconnected WhatsApp threads in high-volume CRM
                   </h4>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     How private messaging silos erode ticket ownership and administrative visibility.
                   </p>
                 </div>
@@ -68,11 +68,11 @@ export const ResourcesBlogInsights: React.FC = () => {
                 <span className="w-6 h-6 rounded-md bg-white border border-slate-300 text-slate-700 flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5">
                   C
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-sm font-bold text-slate-900 mb-1">
                     Governing generative AI summaries on customer telephony audio
                   </h4>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     Protecting customer PII while delivering instant structured call outcomes to team leads.
                   </p>
                 </div>
@@ -80,12 +80,12 @@ export const ResourcesBlogInsights: React.FC = () => {
             </div>
 
             {/* Status Button */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <Button
                 variant="outlined"
                 size="md"
                 disabled
-                className="border-slate-300 text-slate-400 bg-slate-50 cursor-not-allowed opacity-80"
+                className="w-full sm:w-auto justify-center min-h-[44px] border-slate-300 text-slate-400 bg-slate-50 cursor-not-allowed opacity-80"
               >
                 <span>Articles in Drafting</span>
                 <span className="text-xs font-mono ml-2 text-slate-400">Coming Soon</span>

@@ -41,12 +41,12 @@ export function PricingValueBanner() {
   ];
 
   return (
-    <section className="py-16 md:py-20 bg-slate-900 text-white relative overflow-hidden border-b border-slate-800">
+    <section className="py-14 md:py-20 bg-slate-900 text-white relative overflow-hidden border-b border-slate-800">
       {/* Subtle backdrop pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-8 border-b border-slate-800/80">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 pb-8 border-b border-slate-800/80">
           <div className="space-y-3 max-w-2xl">
             <span className="text-teal-400 font-mono text-xs uppercase tracking-widest font-semibold">
               The Architecture You Are Investing In
@@ -66,14 +66,14 @@ export function PricingValueBanner() {
             return (
               <div
                 key={item.title}
-                className="p-6 rounded-2xl bg-slate-800/60 border border-slate-700/60 hover:border-teal-500/40 transition-colors group flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-2xl bg-slate-800/60 border border-slate-700/60 hover:border-teal-500/40 transition-colors group flex flex-col justify-between min-w-0"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 group-hover:scale-105 transition-transform">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 group-hover:scale-105 transition-transform shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider bg-slate-900/60 px-2.5 py-1 rounded-md border border-slate-700">
+                    <span className="text-xs font-mono text-slate-400 uppercase tracking-wider bg-slate-900/60 px-2.5 py-1 rounded-md border border-slate-700">
                       {item.tag}
                     </span>
                   </div>

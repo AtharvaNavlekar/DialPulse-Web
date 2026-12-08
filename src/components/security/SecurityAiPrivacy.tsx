@@ -3,16 +3,16 @@ import { Sparkles, Shield, Key, Eye, Mic, AlertCircle, CheckCircle2 } from 'luci
 
 export function SecurityAiPrivacy() {
   return (
-    <section className="py-20 md:py-32 bg-surface-container-low border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface-container-low border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>AI GOVERNANCE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight leading-tight">
             AI with <br className="hidden sm:inline" />
             <span className="text-primary">boundaries.</span>
           </h2>
@@ -22,9 +22,9 @@ export function SecurityAiPrivacy() {
         </div>
 
         {/* 5 Architectural AI Controls */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 sm:mb-12">
           
-          <div className="p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
+          <div className="min-w-0 p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
             <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <Shield className="w-5 h-5" />
             </div>
@@ -34,7 +34,7 @@ export function SecurityAiPrivacy() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
+          <div className="min-w-0 p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
             <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <Sparkles className="w-5 h-5" />
             </div>
@@ -44,7 +44,7 @@ export function SecurityAiPrivacy() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
+          <div className="min-w-0 p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
             <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <Eye className="w-5 h-5" />
             </div>
@@ -54,7 +54,7 @@ export function SecurityAiPrivacy() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
+          <div className="min-w-0 p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3">
             <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <Key className="w-5 h-5" />
             </div>
@@ -64,7 +64,7 @@ export function SecurityAiPrivacy() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3 md:col-span-2 lg:col-span-2">
+          <div className="min-w-0 p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 space-y-3 sm:col-span-2 lg:col-span-2">
             <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <CheckCircle2 className="w-5 h-5" />
             </div>

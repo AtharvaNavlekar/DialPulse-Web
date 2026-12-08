@@ -42,16 +42,16 @@ const BELIEFS = [
 
 export function AboutBeliefs() {
   return (
-    <section className="py-20 md:py-32 bg-surface-container-low border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface-container-low border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-2xl mb-16 md:mb-20">
+        <div className="max-w-2xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <Bookmark className="w-3.5 h-3.5" />
             <span>FOUNDATIONAL PRINCIPLES</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight">
             What we believe
           </h2>
           <p className="mt-4 text-base sm:text-lg text-on-surface-variant">
@@ -64,11 +64,11 @@ export function AboutBeliefs() {
           {BELIEFS.map((belief) => (
             <div 
               key={belief.num}
-              className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group"
+              className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-baseline group"
             >
               {/* Left Column: Number and Label */}
-              <div className="lg:col-span-4 flex items-center gap-4">
-                <span className="text-3xl sm:text-4xl font-mono font-bold text-primary/40 group-hover:text-primary transition-colors">
+              <div className="lg:col-span-4 flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
+                <span className="text-3xl sm:text-4xl font-mono font-bold text-primary/40 group-hover:text-primary transition-colors shrink-0">
                   {belief.num}
                 </span>
                 <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-primary">
@@ -77,7 +77,7 @@ export function AboutBeliefs() {
               </div>
 
               {/* Right Column: Statement & Elaboration */}
-              <div className="lg:col-span-8 space-y-3">
+              <div className="lg:col-span-8 space-y-3 min-w-0">
                 <h3 className="text-xl sm:text-2xl font-display font-bold text-on-surface leading-snug">
                   "{belief.title}"
                 </h3>

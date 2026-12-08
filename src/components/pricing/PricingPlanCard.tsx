@@ -30,7 +30,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
   return (
     <div
       id={`plan-card-${plan.id}`}
-      className={`rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 relative ${
+      className={`rounded-[24px] p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 relative min-w-0 ${
         isEnterprise
           ? 'bg-slate-900 text-white border-2 border-slate-700 shadow-xl'
           : isEmphasized
@@ -40,9 +40,9 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
     >
       {/* Badge if present or highlighted */}
       {(plan.badge || isHighlightedByDecision) && (
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100%-2rem)]">
           <span
-            className={`px-3.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider shadow-xs ${
+            className={`inline-block whitespace-nowrap px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider shadow-xs ${
               isHighlightedByDecision
                 ? 'bg-amber-500 text-white border border-amber-600'
                 : isEnterprise
@@ -57,7 +57,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
 
       {/* Top Header & Description */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h3
             className={`text-2xl font-display font-bold tracking-tight ${
               isEnterprise ? 'text-white' : 'text-slate-900'
@@ -66,7 +66,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
             {plan.name}
           </h3>
           <span
-            className={`text-[11px] font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
+            className={`text-xs font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
               isEnterprise
                 ? 'bg-slate-800 text-slate-300 border border-slate-700'
                 : 'bg-slate-100 text-slate-600 border border-slate-200'
@@ -114,7 +114,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
           </div>
 
           {plan.commercialStatus === 'tbd' && (
-            <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-amber-600 dark:text-amber-400 font-mono">
+            <div className="mt-2.5 flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 font-mono">
               <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
               <span>Commercial pricing in final legal review</span>
             </div>
@@ -129,7 +129,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
               : 'bg-slate-50 text-slate-700 border border-slate-200/80'
           }`}
         >
-          <span className="font-semibold block mb-0.5 text-[11px] font-mono uppercase tracking-wider text-[#00695C] dark:text-teal-400">
+          <span className="font-semibold block mb-0.5 text-xs font-mono uppercase tracking-wider text-[#00695C] dark:text-teal-400">
             Operational Fit:
           </span>
           {plan.bestFor}
@@ -178,7 +178,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
             <button
               type="button"
               onClick={() => setShowAllFeatures(!showAllFeatures)}
-              className={`text-xs font-semibold inline-flex items-center gap-1 mt-1 transition-colors ${
+              className={`min-h-[44px] py-2 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
                 isEnterprise
                   ? 'text-teal-400 hover:text-teal-300'
                   : 'text-[#00695C] hover:text-[#004D40]'
@@ -196,7 +196,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
         <Link
           to={plan.ctaHref}
           onClick={handleCtaClick}
-          className={`w-full h-12 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold transition-all shadow-xs ${
+          className={`w-full min-h-[44px] h-12 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold transition-all shadow-xs ${
             isEnterprise
               ? 'bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold'
               : isEmphasized
@@ -210,7 +210,7 @@ export function PricingPlanCard({ plan, billingCycle, isHighlightedByDecision }:
 
         {plan.operationalLimitNote && (
           <p
-            className={`text-[11px] text-center ${
+            className={`text-xs text-center ${
               isEnterprise ? 'text-slate-400' : 'text-slate-500'
             }`}
           >

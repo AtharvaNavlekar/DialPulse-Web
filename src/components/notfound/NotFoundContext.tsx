@@ -4,9 +4,9 @@ import { ArrowRight, Layers, PhoneCall, MessageSquare, Ticket, Users, BarChart3 
 
 export function NotFoundContext() {
   return (
-    <section className="py-16 md:py-24 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto bg-surface-container rounded-3xl p-8 sm:p-12 border border-outline-variant/80 relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-surface">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto bg-surface-container rounded-3xl p-6 sm:p-10 lg:p-12 border border-outline-variant/80 relative overflow-hidden">
           
           {/* Subtle background glow */}
           <div 
@@ -15,12 +15,12 @@ export function NotFoundContext() {
           />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <div className="max-w-xl">
+            <div className="max-w-xl min-w-0">
               <span className="text-xs font-mono font-bold tracking-widest text-primary uppercase block mb-2">
                 PLATFORM CONTINUITY
               </span>
               
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-on-surface tracking-tight leading-tight mb-4">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-on-surface tracking-tight leading-tight mb-4">
                 Lost page. <br />
                 <span className="text-primary">Not lost context.</span>
               </h2>
@@ -54,8 +54,8 @@ export function NotFoundContext() {
               </div>
             </div>
 
-            <div className="shrink-0 flex flex-col items-start md:items-end">
-              <Button href="/product" size="lg" className="w-full sm:w-auto shadow-sm">
+            <div className="w-full sm:w-auto shrink-0 flex flex-col items-stretch sm:items-start md:items-end">
+              <Button href="/product" size="lg" className="w-full sm:w-auto min-h-[44px] shadow-sm">
                 Explore DialPulse
                 <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>

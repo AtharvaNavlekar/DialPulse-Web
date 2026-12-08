@@ -17,11 +17,11 @@ export function PricingFeatureDrawer({ feature, onClose }: PricingFeatureDrawerP
       aria-modal="true"
       aria-labelledby="drawer-feature-title"
     >
-      <div className="relative w-full max-w-xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-white rounded-3xl p-5 sm:p-8 shadow-2xl border border-slate-200 space-y-6 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
-          <div className="space-y-1">
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#00695C] bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200">
+          <div className="space-y-1.5 min-w-0">
+            <span className="inline-block text-xs font-mono font-semibold uppercase tracking-wider text-[#00695C] bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200">
               Feature Specification
             </span>
             <h3 id="drawer-feature-title" className="text-xl sm:text-2xl font-display font-bold text-slate-900">
@@ -31,7 +31,7 @@ export function PricingFeatureDrawer({ feature, onClose }: PricingFeatureDrawerP
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
             aria-label="Close feature details"
           >
             <X className="w-5 h-5" />
@@ -70,12 +70,11 @@ export function PricingFeatureDrawer({ feature, onClose }: PricingFeatureDrawerP
               const availability = feature.availability[plan.id];
               const isIncluded = availability === true;
               const isCustom = typeof availability === 'string';
-              const isExcluded = availability === false;
 
               return (
                 <div
                   key={plan.id}
-                  className={`p-3 rounded-xl border text-center flex flex-col justify-between ${
+                  className={`p-3 rounded-xl border text-center flex flex-col justify-between min-w-0 ${
                     plan.id === 'pro'
                       ? 'bg-teal-50/50 border-teal-200'
                       : plan.id === 'enterprise'
@@ -93,7 +92,7 @@ export function PricingFeatureDrawer({ feature, onClose }: PricingFeatureDrawerP
                         <span>Included</span>
                       </span>
                     ) : isCustom ? (
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-teal-300">
+                      <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-teal-300">
                         {availability}
                       </span>
                     ) : (
@@ -110,14 +109,14 @@ export function PricingFeatureDrawer({ feature, onClose }: PricingFeatureDrawerP
         </div>
 
         {/* Footer Action */}
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+        <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <span className="text-xs text-slate-500">
             Need tailored configuration?
           </span>
           <Link
             to="/contact"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white text-xs font-semibold transition-colors"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white text-xs font-semibold transition-colors"
           >
             <span>Ask Architecture Team</span>
             <ArrowRight className="w-3.5 h-3.5" />

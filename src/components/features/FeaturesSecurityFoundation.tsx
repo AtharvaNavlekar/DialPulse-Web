@@ -41,13 +41,13 @@ const BOUNDARY_LAYERS = [
 
 export function FeaturesSecurityFoundation() {
   return (
-    <section className="py-20 md:py-28 bg-[#F8FAF8] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+    <section className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00695C]/10 border border-[#00695C]/20 text-[#00695C] text-xs font-mono font-semibold tracking-wider uppercase mb-5">
             <span>FOUNDATION</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight leading-[1.12] mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight leading-[1.12] mb-5">
             Behind every feature: <br />
             a boundary.
           </h2>
@@ -57,13 +57,13 @@ export function FeaturesSecurityFoundation() {
         </div>
 
         {/* Foundation Layer Visual Flow */}
-        <div className="max-w-5xl mx-auto bg-white rounded-[28px] border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-10">
-          <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#00695C]/10 text-[#00695C] flex items-center justify-center">
+        <div className="max-w-5xl mx-auto bg-white rounded-[28px] border border-slate-200/90 p-5 sm:p-10 shadow-xs mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-100 mb-8">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#00695C]/10 text-[#00695C] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-mono uppercase text-slate-400">ARCHITECTURAL MODEL</span>
                 <h3 className="text-base font-bold text-slate-900">End-to-End Boundary Enforcement</h3>
               </div>
@@ -74,13 +74,13 @@ export function FeaturesSecurityFoundation() {
           </div>
 
           {/* Sequential 5-Layer Stack */}
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
-            {BOUNDARY_LAYERS.map((layer, index) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 relative">
+            {BOUNDARY_LAYERS.map((layer) => {
               const Icon = layer.icon;
               return (
                 <div
                   key={layer.name}
-                  className="p-5 rounded-2xl bg-[#F8FAF8] border border-slate-200/80 flex flex-col justify-between hover:border-[#00695C]/50 hover:bg-white transition-all shadow-2xs group"
+                  className="min-w-0 p-5 rounded-2xl bg-[#F8FAF8] border border-slate-200/80 flex flex-col justify-between hover:border-[#00695C]/50 hover:bg-white transition-all shadow-2xs group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -95,12 +95,12 @@ export function FeaturesSecurityFoundation() {
                     <div className="text-xs font-mono font-bold text-slate-900 tracking-wide mb-1">
                       {layer.name}
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed font-normal">
+                    <p className="text-xs text-slate-500 leading-relaxed font-normal">
                       {layer.desc}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-2 border-t border-slate-200/60 text-[10px] font-mono text-slate-400 flex items-center justify-between">
+                  <div className="mt-4 pt-2 border-t border-slate-200/60 text-xs font-mono text-slate-500 flex items-center justify-between">
                     <span>LAYER {layer.step}</span>
                     <span className="text-emerald-600">Enforced</span>
                   </div>
@@ -113,7 +113,7 @@ export function FeaturesSecurityFoundation() {
         <div className="text-center">
           <Link
             to="/security"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white text-sm font-semibold tracking-normal transition-all shadow-xs group"
+            className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] gap-2 px-6 py-3 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white text-sm font-semibold tracking-normal transition-all shadow-xs group"
           >
             <span>Explore Security</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

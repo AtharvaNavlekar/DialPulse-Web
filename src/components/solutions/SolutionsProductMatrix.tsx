@@ -89,9 +89,9 @@ export function SolutionsProductMatrix() {
   const [selectedSolution, setSelectedSolution] = useState<string | null>(null);
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-12 shadow-sm">
+    <div className="w-full bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 lg:p-10 shadow-sm">
       
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <Layers className="w-3.5 h-3.5" />
           Cross-Functional Solution Matrix
@@ -105,9 +105,9 @@ export function SolutionsProductMatrix() {
       </div>
 
       <div className="w-full overflow-x-auto">
-        <table className="w-full text-left border-collapse text-xs">
+        <table className="w-full min-w-[760px] text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-slate-200 text-[11px] font-mono uppercase tracking-wider text-slate-500 bg-slate-50/70">
+            <tr className="border-b border-slate-200 text-xs font-mono uppercase tracking-wider text-slate-500 bg-slate-50/70">
               <th className="py-3 px-4 font-bold">Solution / Workflow</th>
               <th className="py-3 px-3">Classification</th>
               {moduleColumns.map((col) => (
@@ -135,14 +135,14 @@ export function SolutionsProductMatrix() {
                       <Link
                         to={`/solutions/${row.slug}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-[10px] font-mono font-normal text-[#00695C] hover:underline"
+                        className="text-xs font-mono font-normal text-[#00695C] hover:underline"
                         title="View solution detail"
                       >
                         [spec →]
                       </Link>
                     </div>
                   </td>
-                  <td className="py-3 px-3 text-[11px] font-mono text-slate-500 whitespace-nowrap">
+                  <td className="py-3 px-3 text-xs font-mono text-slate-500 whitespace-nowrap">
                     {row.category}
                   </td>
                   {moduleColumns.map((col) => {
@@ -168,15 +168,15 @@ export function SolutionsProductMatrix() {
 
       <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-slate-500">
         <div className="flex items-center gap-2">
-          <Shield className="w-3.5 h-3.5 text-[#00695C]" />
+          <Shield className="w-3.5 h-3.5 text-[#00695C] shrink-0" />
           <span>Interactive Architectural Mapping • Strict tenant-level execution</span>
         </div>
         <Link
           to="/product"
-          className="inline-flex items-center gap-1.5 font-semibold text-[#00695C] hover:text-[#004D40] transition-colors"
+          className="min-h-[44px] inline-flex items-center gap-1.5 font-semibold text-[#00695C] hover:text-[#004D40] transition-colors"
         >
           <span>Explore Product Module Architecture</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </Link>
       </div>
 

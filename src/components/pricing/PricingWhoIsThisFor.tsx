@@ -62,8 +62,8 @@ export function PricingWhoIsThisFor() {
   ];
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto space-y-12">
+    <section className="py-14 md:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-slate-200/80">
+      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider">
             <Users className="w-3.5 h-3.5" />
@@ -83,15 +83,15 @@ export function PricingWhoIsThisFor() {
             return (
               <div
                 key={item.category}
-                className="p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between"
+                className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between min-w-0"
               >
                 <div className="space-y-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200/60 flex items-center justify-center text-[#00695C]">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200/60 flex items-center justify-center text-[#00695C] shrink-0">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="text-xl font-display font-bold text-slate-900">
                           {item.category}
                         </h3>
@@ -100,7 +100,7 @@ export function PricingWhoIsThisFor() {
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                       Tier: {item.recommendedPlan}
                     </span>
                   </div>
@@ -110,7 +110,7 @@ export function PricingWhoIsThisFor() {
                   </p>
 
                   <div className="space-y-2 pt-2 border-t border-slate-100">
-                    <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 block">
+                    <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 block">
                       Key Operational Requirements:
                     </span>
                     <ul className="space-y-2" role="list">
@@ -124,10 +124,10 @@ export function PricingWhoIsThisFor() {
                   </div>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-slate-100">
+                <div className="pt-5 mt-6 border-t border-slate-100">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40] transition-colors"
+                    className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00695C] hover:text-[#004D40] transition-colors"
                   >
                     <span>{item.ctaText}</span>
                     <ArrowRight className="w-4 h-4" />

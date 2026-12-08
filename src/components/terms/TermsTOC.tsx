@@ -75,11 +75,11 @@ export function TermsTOC() {
   return (
     <>
       {/* Mobile Selector Bar (Fixed/Sticky on small screens) */}
-      <div className="lg:hidden sticky top-16 z-30 bg-surface/95 backdrop-blur-md border-b border-outline-variant/80 py-3 px-4 shadow-xs">
+      <div className="lg:hidden sticky top-[4.5rem] z-30 bg-surface/95 backdrop-blur-md border-b border-outline-variant/80 py-2.5 px-4 shadow-xs">
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium text-on-surface"
+          className="w-full min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant text-sm font-medium text-on-surface"
           aria-expanded={mobileOpen}
         >
           <span className="flex items-center gap-2 truncate">
@@ -97,13 +97,13 @@ export function TermsTOC() {
                 key={sec.id}
                 href={`#${sec.id}`}
                 onClick={(e) => handleLinkClick(e, sec.id)}
-                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                className={`min-h-[44px] flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                   activeId === sec.id
                     ? 'bg-primary/10 text-primary font-semibold'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
                 }`}
               >
-                <span className="font-mono text-[11px] opacity-70 w-5">{sec.number}</span>
+                <span className="font-mono text-xs opacity-70 w-5">{sec.number}</span>
                 <span className="truncate">{sec.label}</span>
               </a>
             ))}
@@ -134,7 +134,7 @@ export function TermsTOC() {
                   }`}
                 >
                   <span
-                    className={`font-mono text-[11px] w-6 shrink-0 transition-colors ${
+                    className={`font-mono text-xs w-6 shrink-0 transition-colors ${
                       isActive ? 'text-primary font-bold' : 'text-outline group-hover:text-on-surface-variant'
                     }`}
                   >
@@ -147,7 +147,7 @@ export function TermsTOC() {
           </nav>
 
           {/* Quick Notice in Sidebar */}
-          <div className="mt-8 p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/70 text-[11px] text-on-surface-variant leading-relaxed">
+          <div className="mt-8 p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/70 text-xs text-on-surface-variant leading-relaxed">
             <span className="font-semibold text-on-surface block mb-1">Status: Pre-Publication Draft</span>
             Technical specifications verified. Legal and commercial provisions pending legal review.
           </div>

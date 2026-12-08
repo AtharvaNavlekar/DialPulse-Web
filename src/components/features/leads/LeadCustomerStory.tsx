@@ -101,22 +101,22 @@ export function LeadCustomerStory() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#0F172A] text-white relative overflow-hidden border-b border-slate-800">
+    <section className="py-14 md:py-20 bg-[#0F172A] text-white relative overflow-x-clip border-b border-slate-800">
       {/* Visual background subtle grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1E293B0A_1px,transparent_1px),linear-gradient(to_bottom,#1E293B0A_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00695C]/20 border border-[#80D5C4]/30 text-[#80D5C4] text-xs font-mono font-medium tracking-wider uppercase mb-4">
             <span>OPERATIONAL TIMELINE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-white mb-5">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold tracking-tight text-white mb-5">
             See the story, <br />
             not just the record.
           </h2>
-          <p className="text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
             Leads change over time. Calls happen. Messages are exchanged. Notes are added. Ownership can change. DialPulse is designed to keep those pieces close to the customer record.
           </p>
           <div className="mt-4 text-xs font-mono text-slate-400 bg-slate-800/60 inline-block px-3 py-1.5 rounded-lg border border-slate-700">
@@ -125,28 +125,28 @@ export function LeadCustomerStory() {
         </div>
 
         {/* Chronological Story Cards */}
-        <div className="relative border-l-2 border-slate-800 ml-4 md:ml-6 pl-6 md:pl-10 space-y-8">
+        <div className="relative border-l-2 border-slate-800 ml-3 sm:ml-6 pl-5 sm:pl-10 space-y-6 sm:space-y-8">
           {storyEvents.map((event) => {
             const Icon = event.icon;
             return (
               <div key={event.id} className="relative group">
                 {/* Node icon on timeline */}
-                <div className="absolute -left-[35px] md:-left-[51px] top-1.5 w-8 h-8 rounded-xl bg-slate-900 border-2 border-[#80D5C4] text-[#80D5C4] flex items-center justify-center shadow-md">
+                <div className="absolute -left-[37px] sm:-left-[57px] top-1.5 w-8 h-8 rounded-xl bg-slate-900 border-2 border-[#80D5C4] text-[#80D5C4] flex items-center justify-center shadow-md">
                   <Icon className="w-4 h-4" />
                 </div>
 
                 {/* Event Card */}
-                <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 hover:border-slate-700 transition-colors">
+                <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 hover:border-slate-700 transition-colors">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-[11px] font-mono font-bold text-[#80D5C4] tracking-wider">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="text-xs font-mono font-bold text-[#80D5C4] tracking-wider">
                         {event.badge}
                       </span>
                       <h3 className="text-lg font-bold text-white">
                         {event.title}
                       </h3>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400">
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400 shrink-0">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{event.timestamp}</span>
                     </div>
@@ -160,7 +160,7 @@ export function LeadCustomerStory() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-800 text-xs">
                     {event.details.map((detail, idx) => (
                       <div key={idx} className="bg-slate-950/60 rounded-lg p-2.5 border border-slate-800/80">
-                        <span className="text-[10px] text-slate-500 font-mono block uppercase">
+                        <span className="text-xs text-slate-400 font-mono block uppercase">
                           {detail.label}
                         </span>
                         <span className="font-mono font-medium text-slate-200">

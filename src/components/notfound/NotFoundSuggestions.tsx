@@ -58,7 +58,7 @@ const DESTINATIONS: QuickDestination[] = [
 export function NotFoundSuggestions() {
   return (
     <section className="py-12 bg-surface-container-low border-y border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Panel Header */}
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -83,7 +83,7 @@ export function NotFoundSuggestions() {
               <Link
                 key={dest.id}
                 to={dest.href}
-                className="group p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                className="group min-w-0 p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

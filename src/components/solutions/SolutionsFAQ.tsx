@@ -66,9 +66,9 @@ export function SolutionsFAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <div className="w-full bg-slate-50/70 rounded-3xl border border-slate-200/90 p-6 sm:p-8 lg:p-12">
+    <div className="w-full bg-slate-50/70 rounded-3xl border border-slate-200/90 p-5 sm:p-8 lg:p-10">
       
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-100/70 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <HelpCircle className="w-3.5 h-3.5" />
           Common Solutions Questions
@@ -91,10 +91,10 @@ export function SolutionsFAQ() {
             >
               <button
                 onClick={() => setOpenIdx(isOpen ? null : i)}
-                className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/50 transition-colors"
+                className="w-full min-h-[44px] p-4 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/50 transition-colors"
               >
-                <div className="flex items-center gap-3.5">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 min-w-0">
+                  <span className="self-start sm:self-auto text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">
                     {faq.category}
                   </span>
                   <span className="text-sm sm:text-base font-bold font-display text-slate-900">
@@ -108,7 +108,7 @@ export function SolutionsFAQ() {
               </button>
 
               {isOpen && (
-                <div className="px-5 sm:px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100 font-sans">
+                <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-slate-600 text-sm leading-relaxed border-t border-slate-100 font-sans">
                   {faq.answer}
                 </div>
               )}
@@ -121,10 +121,10 @@ export function SolutionsFAQ() {
         <div>Have a specific operational question not listed here?</div>
         <Link
           to="/contact"
-          className="inline-flex items-center gap-1.5 font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
+          className="min-h-[44px] inline-flex items-center gap-1.5 font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
         >
           <span>Speak directly with our technical team</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </Link>
       </div>
 

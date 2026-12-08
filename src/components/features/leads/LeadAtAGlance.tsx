@@ -7,25 +7,25 @@ import { User, Phone, Mail, Shield, Building2, Tag, FileText, Sliders, BellOff, 
 
 export function LeadAtAGlance() {
   return (
-    <section className="py-20 md:py-28 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-white border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-medium tracking-wider uppercase mb-4">
             <span>UNIFIED CUSTOMER RECORD</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight mb-5">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight mb-5">
             One record. <br />
             The context around it.
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             A useful lead record is more than a name and number. DialPulse brings the information and operational context around that customer into one place.
           </p>
         </div>
 
         {/* Large Profile Visual Card */}
-        <div className="rounded-[28px] bg-[#F8FAF8] border border-slate-200 p-6 sm:p-10 shadow-sm">
+        <div className="rounded-[28px] bg-[#F8FAF8] border border-slate-200 p-5 sm:p-10 shadow-sm">
           
           {/* Top Metadata Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between pb-8 border-b border-slate-200/80 gap-4">
@@ -61,7 +61,7 @@ export function LeadAtAGlance() {
           </div>
 
           {/* 9-Part Context Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
             
             {/* 1. Identity & Contact */}
             <div className="bg-white rounded-2xl p-5 border border-slate-200/90">
@@ -137,7 +137,7 @@ export function LeadAtAGlance() {
               </div>
               <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs text-slate-700 space-y-1.5">
                 <p className="font-medium text-slate-900">"Wants to support 45 telecallers across Mumbai & Pune hubs."</p>
-                <span className="text-[10px] text-slate-400 font-mono block">
+                <span className="text-xs text-slate-500 font-mono block">
                   Logged by Priya Sharma • Sep 19, 11:02 AM
                 </span>
               </div>
@@ -191,18 +191,18 @@ export function LeadAtAGlance() {
 
           {/* Activity Context Bottom Bar */}
           <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <span className="flex items-center gap-1.5 font-mono">
-                <History className="w-3.5 h-3.5 text-slate-400" />
+                <History className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 Contact Attempts: <strong className="text-slate-900 font-semibold">2 Attempts</strong>
               </span>
-              <span className="text-slate-300">|</span>
+              <span className="hidden sm:inline text-slate-300">|</span>
               <span className="font-mono">
                 Last Interaction: <strong className="text-slate-900 font-semibold">Today, 11:15 AM (WhatsApp)</strong>
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500">
-              <Shield className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
+              <Shield className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               Resource authorization verified for user role
             </div>
           </div>

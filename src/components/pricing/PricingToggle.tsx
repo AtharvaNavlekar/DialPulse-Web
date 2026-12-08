@@ -15,31 +15,37 @@ export function PricingToggle({ billingCycle, onChange, annualNotice }: PricingT
 
   return (
     <div className="flex flex-col items-center justify-center space-y-3">
-      <div className="inline-flex items-center p-1.5 rounded-2xl bg-slate-100 border border-slate-200/90 shadow-inner">
+      <div className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/90 shadow-inner max-w-full">
         <button
           type="button"
           onClick={() => handleToggle('monthly')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          className={`min-h-[44px] flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
             billingCycle === 'monthly'
               ? 'bg-white text-slate-900 shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Calendar className="w-3.5 h-3.5" />
+          <Calendar className="w-3.5 h-3.5 shrink-0" />
           <span>Monthly Schedule</span>
         </button>
 
         <button
           type="button"
           onClick={() => handleToggle('annual')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          className={`min-h-[44px] flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
             billingCycle === 'annual'
               ? 'bg-[#00695C] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <span>Annual / Multi-Year</span>
-          <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-100/30 text-teal-800 font-bold border border-teal-200/40">
+          <span
+            className={`text-xs font-mono uppercase tracking-wider px-2 py-0.5 rounded-md font-bold border ${
+              billingCycle === 'annual'
+                ? 'bg-teal-900/40 text-teal-100 border-teal-400/40'
+                : 'bg-teal-100/50 text-teal-800 border-teal-200/60'
+            }`}
+          >
             Enterprise Terms
           </span>
         </button>

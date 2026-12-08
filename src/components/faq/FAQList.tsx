@@ -36,7 +36,7 @@ export function FAQList({
         <button
           type="button"
           onClick={onClearSearch}
-          className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-primary bg-primary/10 hover:bg-primary/20 rounded-full transition-colors"
+          className="inline-flex items-center justify-center px-5 min-h-[44px] text-sm font-medium text-primary bg-primary/10 hover:bg-primary/20 rounded-full transition-colors"
         >
           Clear search
         </button>
@@ -50,12 +50,12 @@ export function FAQList({
   );
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-12 md:space-y-16">
       {/* Live Result Counter Banner if search is active */}
       {searchQuery && (
-        <div className="flex items-center justify-between pb-4 border-b border-outline-variant/60">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-primary" />
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-outline-variant/60">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
             <span className="text-sm font-mono font-medium text-on-surface">
               {items.length} {items.length === 1 ? 'question' : 'questions'} found for "{searchQuery}"
             </span>
@@ -63,7 +63,7 @@ export function FAQList({
           <button
             type="button"
             onClick={onClearSearch}
-            className="text-xs font-mono text-primary hover:underline font-semibold"
+            className="text-xs font-mono text-primary hover:underline font-semibold min-h-[44px] inline-flex items-center px-1"
           >
             Reset filter
           </button>

@@ -93,10 +93,10 @@ export function SolutionsByRole() {
   const Icon = activeRole.icon;
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-12 shadow-sm">
+    <div className="w-full bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 lg:p-10 shadow-sm">
       
       {/* Header */}
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <Briefcase className="w-3.5 h-3.5" />
           Role-Centric Operational Fit
@@ -110,7 +110,7 @@ export function SolutionsByRole() {
       </div>
 
       {/* Role Picker Selector */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
         {roleSolutions.map((role) => {
           const RIcon = role.icon;
           const isSelected = role.id === activeRoleId;
@@ -119,23 +119,23 @@ export function SolutionsByRole() {
               key={role.id}
               onClick={() => setActiveRoleId(role.id)}
               className={cn(
-                'p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between',
+                'min-h-[44px] p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between min-w-0',
                 isSelected
                   ? 'bg-slate-900 border-slate-900 text-white shadow-md ring-2 ring-[#00695C]/20'
                   : 'bg-slate-50/70 border-slate-200 hover:bg-slate-100 text-slate-700'
               )}
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className={cn(
-                    'w-8 h-8 rounded-lg flex items-center justify-center',
+                    'w-8 h-8 rounded-lg flex items-center justify-center shrink-0',
                     isSelected ? 'bg-teal-400 text-slate-950' : 'bg-slate-200 text-slate-600'
                   )}>
                     <RIcon className="w-4 h-4" />
                   </div>
                   <span className={cn(
-                    'text-[10px] font-mono font-bold uppercase tracking-wider',
-                    isSelected ? 'text-teal-300' : 'text-slate-400'
+                    'text-xs font-mono font-bold uppercase tracking-wider',
+                    isSelected ? 'text-teal-300' : 'text-slate-500'
                   )}>
                     {role.badge.split('&')[0]}
                   </span>
@@ -146,7 +146,7 @@ export function SolutionsByRole() {
               </div>
 
               {isSelected && (
-                <div className="mt-3 flex items-center gap-1 text-[11px] font-mono text-teal-300 font-semibold">
+                <div className="mt-3 flex items-center gap-1 text-xs font-mono text-teal-300 font-semibold">
                   <span>Selected</span>
                   <ArrowRight className="w-3 h-3" />
                 </div>
@@ -157,10 +157,10 @@ export function SolutionsByRole() {
       </div>
 
       {/* Active Role Detail View */}
-      <div className="bg-slate-50/80 rounded-2xl border border-slate-200/90 p-6 sm:p-8 lg:p-10 space-y-6">
+      <div className="bg-slate-50/80 rounded-2xl border border-slate-200/90 p-5 sm:p-8 space-y-6">
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider">
               {activeRole.badge}
             </div>
@@ -172,9 +172,9 @@ export function SolutionsByRole() {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-teal-50 border border-teal-200/80 max-w-sm self-start md:self-center">
+          <div className="p-4 rounded-xl bg-teal-50 border border-teal-200/80 w-full md:max-w-sm self-start md:self-center shrink-0">
             <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#00695C] uppercase mb-1">
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-3.5 h-3.5 shrink-0" />
               Verified Outcome
             </div>
             <p className="text-xs text-slate-700 leading-normal font-medium">
@@ -186,7 +186,7 @@ export function SolutionsByRole() {
         {/* 4 Core Capabilities */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           {activeRole.capabilities.map((cap, i) => (
-            <div key={i} className="p-4 rounded-xl bg-white border border-slate-200/80 flex items-start gap-3 shadow-2xs">
+            <div key={i} className="p-4 rounded-xl bg-white border border-slate-200/80 flex items-start gap-3 shadow-2xs min-w-0">
               <div className="w-5 h-5 rounded-full bg-teal-100 text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
                 <Check className="w-3 h-3 stroke-[2.5]" />
               </div>
@@ -199,16 +199,16 @@ export function SolutionsByRole() {
 
         <div className="pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2 text-slate-500">
-            <Lock className="w-3.5 h-3.5 text-[#00695C]" />
+            <Lock className="w-3.5 h-3.5 text-[#00695C] shrink-0" />
             <span>Role-Based Access Enforcement: Active</span>
           </div>
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 font-bold text-[#00695C] hover:text-[#004D40] transition-colors"
           >
             <span>Book personalized {activeRole.role.toLowerCase()} demonstration</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
         </div>
 

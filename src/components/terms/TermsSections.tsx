@@ -457,7 +457,7 @@ export function TermsSections() {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs">
+        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-amber-900 font-medium">AI provider terms & zero-retention verification:</span>
           <span className="font-mono text-amber-800 bg-amber-500/20 px-2 py-0.5 rounded border border-amber-500/30">
             Pending legal review
@@ -482,7 +482,7 @@ export function TermsSections() {
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-outline-variant bg-surface-container-lowest">
-          <table className="w-full text-left text-xs sm:text-sm">
+          <table className="w-full min-w-[600px] text-left text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-outline-variant bg-surface-container-low text-on-surface font-semibold">
                 <th className="py-3.5 px-4">Provider</th>
@@ -496,7 +496,7 @@ export function TermsSections() {
                   Google Cloud / Gemini
                 </td>
                 <td className="py-3.5 px-4">AI inference and speech transcription</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">
                   Configuration / contractual details subject to confirmation
                 </td>
               </tr>
@@ -505,7 +505,7 @@ export function TermsSections() {
                   Meta / WhatsApp Cloud API
                 </td>
                 <td className="py-3.5 px-4">WhatsApp business communication relay</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">
                   Configuration / contractual details subject to confirmation
                 </td>
               </tr>
@@ -514,7 +514,7 @@ export function TermsSections() {
                   Google Cloud Platform
                 </td>
                 <td className="py-3.5 px-4">Application/cloud hosting, compute and managed PostgreSQL</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">
                   Configuration / contractual details subject to confirmation
                 </td>
               </tr>
@@ -523,7 +523,7 @@ export function TermsSections() {
                   Redis / Queue Infrastructure
                 </td>
                 <td className="py-3.5 px-4">Caching, rate limiting and BullMQ background task processing</td>
-                <td className="py-3.5 px-4 font-mono text-[11px] text-amber-800">
+                <td className="py-3.5 px-4 font-mono text-xs text-amber-800">
                   Configuration / contractual details subject to confirmation
                 </td>
               </tr>
@@ -742,7 +742,7 @@ export function TermsSections() {
             Circumstances that may trigger immediate account or tenant suspension include serious breach of acceptable use, unauthorized security probing, non-payment, malicious communication transmission, or requests from regulatory authorities.
           </p>
 
-          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between text-xs">
+          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-on-surface font-semibold">Post-termination data retrieval & handling:</span>
             <span className="font-mono text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
               To be confirmed
@@ -991,73 +991,73 @@ export function TermsSections() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Product description</span>
-              <span className="font-mono text-[11px] font-bold text-emerald-800 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="font-mono text-xs font-bold text-emerald-800 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                 READY
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Customer Data def.</span>
-              <span className="font-mono text-[11px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              <span className="font-mono text-xs font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 LEGAL REVIEW
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Fees & billing</span>
-              <span className="font-mono text-[10px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 whitespace-nowrap">
+              <span className="font-mono text-xs font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 BUSINESS + LEGAL
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Termination</span>
-              <span className="font-mono text-[11px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              <span className="font-mono text-xs font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 LEGAL REVIEW
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Liability</span>
-              <span className="font-mono text-[11px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              <span className="font-mono text-xs font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 LEGAL REVIEW
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Indemnification</span>
-              <span className="font-mono text-[11px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              <span className="font-mono text-xs font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 LEGAL REVIEW
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Governing law</span>
-              <span className="font-mono text-[11px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              <span className="font-mono text-xs font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 LEGAL REVIEW
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Disputes</span>
-              <span className="font-mono text-[11px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              <span className="font-mono text-xs font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                 LEGAL REVIEW
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Privacy contact</span>
-              <span className="font-mono text-[11px] font-bold text-blue-800 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
+              <span className="font-mono text-xs font-bold text-blue-800 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
                 BUSINESS INPUT
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-2">
               <span className="text-on-surface font-medium">Effective date</span>
-              <span className="font-mono text-[11px] font-bold text-blue-800 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
+              <span className="font-mono text-xs font-bold text-blue-800 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
                 BUSINESS INPUT
               </span>
             </div>
@@ -1068,7 +1068,7 @@ export function TermsSections() {
       {/* =========================================================================
           SECTION 30: FINAL CTA
          ========================================================================= */}
-      <section className="p-8 sm:p-12 rounded-3xl bg-surface-container-lowest border border-outline-variant text-center max-w-4xl mx-auto shadow-xs">
+      <section className="p-6 sm:p-12 rounded-3xl bg-surface-container-lowest border border-outline-variant text-center max-w-4xl mx-auto shadow-xs">
         <h3 className="text-2xl sm:text-3xl font-display font-bold text-on-surface mb-3">
           Understand the platform. <br />
           <span className="text-primary">Then put it to work.</span>
@@ -1078,12 +1078,12 @@ export function TermsSections() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button href="/product" size="lg" className="w-full sm:w-auto shadow-sm">
+          <Button href="/product" size="lg" className="w-full sm:w-auto min-h-[44px] shadow-sm">
             Explore Product
             <ArrowRight className="w-4 h-4 ml-1.5" />
           </Button>
 
-          <Button href="/privacy" variant="outlined" size="lg" className="w-full sm:w-auto">
+          <Button href="/privacy" variant="outlined" size="lg" className="w-full sm:w-auto min-h-[44px]">
             View Privacy
           </Button>
         </div>

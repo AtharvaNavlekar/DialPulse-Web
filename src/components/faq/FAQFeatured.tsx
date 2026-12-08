@@ -17,7 +17,7 @@ export function FAQFeatured({ items, onSelectQuestion }: FAQFeaturedProps) {
 
   return (
     <section className="py-10 md:py-14 bg-surface-container-low border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -42,10 +42,10 @@ export function FAQFeatured({ items, onSelectQuestion }: FAQFeaturedProps) {
               key={faq.id}
               type="button"
               onClick={() => onSelectQuestion(faq.id)}
-              className="text-left p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 hover:shadow-xs transition-all duration-200 flex flex-col justify-between group h-full"
+              className="text-left min-w-0 min-h-[44px] p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 hover:shadow-xs transition-all duration-200 flex flex-col justify-between group h-full"
             >
               <div>
-                <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-outline uppercase tracking-wider mb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-semibold text-outline uppercase tracking-wider mb-2">
                   <span>0{index + 1} // {faq.category}</span>
                   <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                     JUMP TO ANSWER

@@ -113,10 +113,10 @@ export function SolutionsWorkflowVisual() {
   const activeStep = workflowSteps[activeStepId];
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-12 shadow-sm">
+    <div className="w-full bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 lg:p-10 shadow-sm">
       
       {/* Header */}
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <Layers className="w-3.5 h-3.5" />
           End-to-End Operational Lifecycle
@@ -130,7 +130,7 @@ export function SolutionsWorkflowVisual() {
       </div>
 
       {/* Horizontal Interactive Steps Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-8 pb-4 border-b border-slate-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-2.5 mb-8 pb-4 border-b border-slate-100">
         {workflowSteps.map((step) => {
           const Icon = step.icon;
           const isActive = step.id === activeStepId;
@@ -139,26 +139,26 @@ export function SolutionsWorkflowVisual() {
               key={step.id}
               onClick={() => setActiveStepId(step.id)}
               className={cn(
-                'p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between',
+                'min-h-[44px] p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between min-w-0',
                 isActive
                   ? 'bg-slate-900 text-white border-slate-900 shadow-md ring-2 ring-[#00695C]/20'
                   : 'bg-slate-50/80 hover:bg-slate-100 border-slate-200/80 text-slate-700'
               )}
             >
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between mb-2 w-full">
                 <span className={cn(
-                  'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded',
+                  'text-xs font-mono font-bold px-1.5 py-0.5 rounded',
                   isActive ? 'bg-teal-400 text-slate-950' : 'bg-slate-200 text-slate-600'
                 )}>
                   0{step.id + 1}
                 </span>
-                <Icon className={cn('w-4 h-4', isActive ? 'text-teal-300' : 'text-slate-400')} />
+                <Icon className={cn('w-4 h-4 shrink-0', isActive ? 'text-teal-300' : 'text-slate-400')} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className={cn('text-xs font-bold font-display leading-tight', isActive ? 'text-white' : 'text-slate-900')}>
                   {step.label}
                 </div>
-                <div className={cn('text-[10px] truncate mt-0.5 font-mono', isActive ? 'text-slate-400' : 'text-slate-500')}>
+                <div className={cn('text-xs truncate mt-0.5 font-mono', isActive ? 'text-slate-400' : 'text-slate-500')}>
                   {step.sublabel}
                 </div>
               </div>
@@ -168,11 +168,11 @@ export function SolutionsWorkflowVisual() {
       </div>
 
       {/* Active Workflow Inspection Card */}
-      <div className="bg-slate-50/80 rounded-2xl border border-slate-200/90 p-6 sm:p-8 lg:p-10 space-y-6">
+      <div className="bg-slate-50/80 rounded-2xl border border-slate-200/90 p-5 sm:p-8 space-y-6">
         
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-[#00695C] text-white">
+          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-[#00695C] text-white shrink-0">
               STAGE 0{activeStep.id + 1} OF 07
             </span>
             <span className="text-sm font-bold font-display text-slate-900">
@@ -180,7 +180,7 @@ export function SolutionsWorkflowVisual() {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-slate-500">
             <span>Modules:</span>
             {activeStep.modules.map((m, i) => (
               <span key={i} className="px-2 py-0.5 rounded bg-white border border-slate-200 font-semibold text-[#00695C]">
@@ -197,9 +197,9 @@ export function SolutionsWorkflowVisual() {
         {/* Side-by-Side: Traditional CRM Breakdown vs DialPulse Advantage */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           
-          <div className="p-4 rounded-xl bg-white border border-rose-200/90 shadow-2xs">
+          <div className="p-4 rounded-xl bg-white border border-rose-200/90 shadow-2xs min-w-0">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-rose-700 uppercase mb-1.5">
-              <AlertTriangle className="w-3.5 h-3.5" />
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
               Where Disjointed Systems Fail
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -207,9 +207,9 @@ export function SolutionsWorkflowVisual() {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-teal-200/90 shadow-2xs">
+          <div className="p-4 rounded-xl bg-white border border-teal-200/90 shadow-2xs min-w-0">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#00695C] uppercase mb-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               The DialPulse Operating Advantage
             </div>
             <p className="text-xs text-slate-700 font-medium leading-relaxed">
@@ -219,14 +219,14 @@ export function SolutionsWorkflowVisual() {
 
         </div>
 
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200 text-xs font-mono text-slate-500">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-200 text-xs font-mono text-slate-500">
           <span>Continuous Workflow State Engine</span>
           <button
             onClick={() => setActiveStepId((prev) => (prev + 1) % workflowSteps.length)}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#00695C] hover:text-[#004D40] transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-1.5 font-semibold text-[#00695C] hover:text-[#004D40] transition-colors cursor-pointer self-start sm:self-auto"
           >
             <span>Next Stage: {workflowSteps[(activeStepId + 1) % workflowSteps.length].label}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>
 

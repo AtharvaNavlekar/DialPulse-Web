@@ -48,16 +48,16 @@ const ROLES = [
 
 export function SecurityRbac() {
   return (
-    <section className="py-20 md:py-32 bg-surface-container-low border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface-container-low border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <UserCheck className="w-3.5 h-3.5" />
             <span>ACCESS GOVERNANCE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight leading-tight">
             Not everyone needs <br />
             <span className="text-primary">the same access.</span>
           </h2>
@@ -67,20 +67,20 @@ export function SecurityRbac() {
         </div>
 
         {/* Role Hierarchy Visual Index */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {ROLES.map((r) => {
             const Icon = r.icon;
             return (
               <div 
                 key={r.role}
-                className="p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 transition-colors flex flex-col justify-between shadow-2xs group"
+                className="min-w-0 p-6 rounded-3xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 transition-colors flex flex-col justify-between shadow-2xs group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-bold">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-bold">
                       SCOPE: {r.scope}
                     </span>
                   </div>
@@ -89,12 +89,12 @@ export function SecurityRbac() {
                     {r.role}
                   </h3>
 
-                  <p className="text-xs text-on-surface-variant leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed mb-4">
                     {r.desc}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-outline-variant/40 text-[10px] font-mono text-primary font-semibold">
+                <div className="pt-3 border-t border-outline-variant/40 text-xs font-mono text-primary font-semibold">
                   // {r.tag}
                 </div>
               </div>

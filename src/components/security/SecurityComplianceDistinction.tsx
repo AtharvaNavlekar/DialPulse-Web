@@ -3,21 +3,21 @@ import { Scale, AlertTriangle } from 'lucide-react';
 
 export function SecurityComplianceDistinction() {
   return (
-    <section className="py-20 md:py-28 bg-[#1F3A5F] text-white border-b border-slate-700 relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-[#1F3A5F] text-white border-b border-slate-700 relative overflow-x-clip">
       <div 
         aria-hidden="true" 
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(0,105,92,0.15),transparent_60%)] pointer-events-none" 
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
           
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#80D5C4] text-xs font-mono font-semibold tracking-wider uppercase mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#80D5C4] text-xs font-mono font-semibold tracking-wider uppercase mb-5">
             <Scale className="w-3.5 h-3.5" />
             <span>CLARITY OF OBLIGATIONS</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight leading-tight mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-white tracking-tight leading-tight mb-5">
             Security controls are not <br />
             <span className="text-[#80D5C4]">a legal certification.</span>
           </h2>

@@ -38,16 +38,16 @@ const RESPONSIBILITIES = [
 
 export function SecurityCustomerResponsibility() {
   return (
-    <section className="py-20 md:py-32 bg-surface border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-surface border-b border-outline-variant/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <Users2 className="w-3.5 h-3.5" />
             <span>SHARED RESPONSIBILITY MODEL</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-on-surface tracking-tight leading-tight">
             Security is <span className="text-primary">shared.</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-on-surface-variant leading-relaxed">
@@ -56,15 +56,15 @@ export function SecurityCustomerResponsibility() {
         </div>
 
         {/* 8-item Balanced Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {RESPONSIBILITIES.map((item, idx) => (
             <div 
               key={item.title}
-              className="p-6 rounded-3xl bg-surface-container-low border border-outline-variant/80 flex flex-col justify-between"
+              className="min-w-0 p-6 rounded-3xl bg-surface-container-low border border-outline-variant/80 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[10px] font-mono text-outline">0{idx + 1}</span>
+                  <span className="text-xs font-mono text-outline">0{idx + 1}</span>
                   <Check className="w-4 h-4 text-primary" />
                 </div>
                 <h3 className="text-sm font-display font-bold text-on-surface mb-2">
@@ -75,7 +75,7 @@ export function SecurityCustomerResponsibility() {
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-outline-variant/40 text-[10px] font-mono text-outline">
+              <div className="mt-4 pt-3 border-t border-outline-variant/40 text-xs font-mono text-outline">
                 // CUSTOMER_DOMAIN
               </div>
             </div>

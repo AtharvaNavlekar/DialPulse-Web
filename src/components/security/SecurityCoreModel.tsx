@@ -14,23 +14,23 @@ const PIPELINE_STAGES = [
 
 export function SecurityCoreModel() {
   return (
-    <section className="py-20 md:py-32 bg-[#0F172A] text-white border-b border-slate-800 relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-[#0F172A] text-white border-b border-slate-800 relative overflow-hidden">
       {/* Background ambient lighting */}
       <div 
         aria-hidden="true" 
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,105,92,0.12),transparent_70%)] pointer-events-none" 
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 md:mb-20">
+        <div className="max-w-3xl mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-[#80D5C4] text-xs font-mono font-semibold tracking-wider uppercase mb-4">
             <Layers className="w-3.5 h-3.5" />
             <span>AUTHORIZATION ARCHITECTURE</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-white leading-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-4xl font-display font-bold tracking-tight text-white leading-tight mb-5">
             Every request starts <br />
             <span className="text-[#80D5C4]">with context.</span>
           </h2>
@@ -41,27 +41,27 @@ export function SecurityCoreModel() {
         </div>
 
         {/* 8-stage Visual Flow Pipeline */}
-        <div className="p-6 sm:p-10 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl mb-12">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-8">
-            <div className="flex items-center gap-2">
-              <Lock className="w-4 h-4 text-[#80D5C4]" />
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#80D5C4]">
+        <div className="p-5 sm:p-8 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl mb-10 sm:mb-12">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-6 sm:mb-8">
+            <div className="flex items-center gap-2 min-w-0">
+              <Lock className="w-4 h-4 text-[#80D5C4] shrink-0" />
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#80D5C4] break-all sm:break-normal">
                 SERVER_AUTHORITATIVE_CHAIN
               </span>
             </div>
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-xs font-mono text-slate-400">
               ZERO_CLIENT_AUTH_BYPASS
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
             {PIPELINE_STAGES.map((stage, idx, arr) => (
               <div 
                 key={stage.step}
-                className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col justify-between relative group hover:border-teal-500/40 transition-colors"
+                className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col justify-between relative group hover:border-teal-500/40 transition-colors min-w-0"
               >
                 <div>
-                  <span className="text-[10px] font-mono text-slate-500 block mb-1">
+                  <span className="text-xs font-mono text-slate-400 block mb-1">
                     STAGE {stage.step}
                   </span>
                   <div className="text-xs sm:text-sm font-mono font-bold text-white group-hover:text-[#80D5C4] transition-colors">
@@ -69,12 +69,12 @@ export function SecurityCoreModel() {
                   </div>
                 </div>
 
-                <div className="mt-3 text-[11px] text-slate-400 leading-tight">
+                <div className="mt-3 text-xs text-slate-400 leading-relaxed">
                   {stage.desc}
                 </div>
 
                 {idx < arr.length - 1 && (
-                  <div className="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 z-10 text-slate-600 pointer-events-none">
+                  <div className="hidden xl:block absolute -right-2 top-1/2 -translate-y-1/2 z-10 text-slate-600 pointer-events-none">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 )}

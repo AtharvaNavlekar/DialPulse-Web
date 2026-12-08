@@ -56,31 +56,31 @@ export function PipelineMockup() {
       </div>
 
       {/* Board */}
-      <div className="flex-1 flex bg-slate-50/40 p-4 md:p-6 gap-4 md:gap-5 overflow-x-auto relative">
+      <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-slate-50/40 p-4 md:p-6 gap-4 md:gap-5 relative">
         {columns.map((col, i) => (
-          <div key={i} className="flex-1 flex flex-col min-w-[200px] max-w-[280px] relative z-10">
+          <div key={i} className="flex flex-col min-w-0 relative z-10">
             {/* Column Header */}
             <div className="flex items-center justify-between mb-3 px-1">
-              <div className="flex items-center gap-2">
-                <div className={`w-2.5 h-2.5 rounded-full ${col.color}`} />
-                <span className="font-bold text-xs text-slate-700 uppercase tracking-wide">{col.title}</span>
-                <span className="text-[11px] font-bold text-slate-500 bg-slate-200/60 px-1.5 py-0.2 rounded-full">{col.count}</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <div className={`w-2.5 h-2.5 rounded-full shrink-0 ${col.color}`} />
+                <span className="font-bold text-xs text-slate-700 uppercase tracking-wide truncate">{col.title}</span>
+                <span className="text-xs font-bold text-slate-500 bg-slate-200/60 px-1.5 py-0.5 rounded-full shrink-0">{col.count}</span>
               </div>
-              <MoreHorizontal className="w-4 h-4 text-slate-400 cursor-pointer" />
+              <MoreHorizontal className="w-4 h-4 text-slate-400 cursor-pointer shrink-0" />
             </div>
 
             {/* Cards */}
-            <div className="flex flex-col gap-3 overflow-y-auto">
+            <div className="flex flex-col gap-3">
               {col.cards.map((card, j) => (
                 <div key={j} className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs hover:shadow-sm hover:border-teal-300 transition-all cursor-pointer group">
-                  <div className="flex justify-between items-start mb-2.5">
+                  <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
                     <div className="font-bold text-sm text-slate-900 group-hover:text-[#00695C] transition-colors">{card.name}</div>
-                    <div className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-100">{card.value}</div>
+                    <div className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-100 shrink-0">{card.value}</div>
                   </div>
                   <div className="text-xs text-slate-500 font-medium mb-3">{card.contact}</div>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {card.tags.map((tag, k) => (
-                      <span key={k} className="px-2 py-0.5 rounded bg-slate-100 text-[10px] font-semibold text-slate-600">
+                      <span key={k} className="px-2 py-0.5 rounded bg-slate-100 text-xs font-semibold text-slate-600">
                         {tag}
                       </span>
                     ))}

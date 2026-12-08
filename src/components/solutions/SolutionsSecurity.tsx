@@ -42,9 +42,9 @@ export function SolutionsSecurity() {
   ];
 
   return (
-    <div className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-12 shadow-sm">
+    <div className="w-full bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 lg:p-10 shadow-sm">
       
-      <div className="max-w-3xl mb-10">
+      <div className="max-w-3xl mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 border border-teal-200 text-[#00695C] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
           <Shield className="w-3.5 h-3.5" />
           Enterprise Data & Security Architecture
@@ -57,20 +57,20 @@ export function SolutionsSecurity() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {securityPillars.map((pillar, i) => {
           const Icon = pillar.icon;
           return (
             <div 
               key={i} 
-              className="p-6 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors flex flex-col justify-between"
+              className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors flex flex-col justify-between min-w-0"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#00695C]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#00695C] shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+                  <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
                     {pillar.badge}
                   </span>
                 </div>
@@ -82,8 +82,8 @@ export function SolutionsSecurity() {
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center gap-1.5 text-[11px] font-mono text-[#00695C] font-semibold">
-                <CheckCircle className="w-3.5 h-3.5" />
+              <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center gap-1.5 text-xs font-mono text-[#00695C] font-semibold">
+                <CheckCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>Verified System Invariant</span>
               </div>
             </div>
@@ -91,13 +91,13 @@ export function SolutionsSecurity() {
         })}
       </div>
 
-      <div className="mt-8 p-5 rounded-2xl bg-teal-50/70 border border-teal-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
-        <div className="text-slate-700">
+      <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-teal-50/70 border border-teal-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
+        <div className="text-slate-700 min-w-0">
           <span className="font-bold text-[#00695C]">Security Architecture:</span> Multi-tenant isolation boundaries, structured data retention controls, and encrypted communication channels.
         </div>
         <Link
           to="/security"
-          className="inline-flex items-center gap-1.5 font-bold text-[#00695C] hover:text-[#004D40] transition-colors shrink-0"
+          className="min-h-[44px] inline-flex items-center gap-1.5 font-bold text-[#00695C] hover:text-[#004D40] transition-colors shrink-0"
         >
           <span>View Security Architecture & Controls</span>
           <span>→</span>

@@ -71,19 +71,19 @@ export function LeadRelatedFeatures() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 md:py-20 bg-white border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-medium tracking-wider uppercase mb-4">
             <span>PLATFORM ECOSYSTEM</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight mb-5">
+          <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight mb-5">
             A lead rarely <br />
             works alone.
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             Customer intake connects into every operational channel in DialPulse: voice, messaging, organizational scoping, operational reporting, and communication compliance.
           </p>
         </div>
@@ -96,14 +96,14 @@ export function LeadRelatedFeatures() {
               <Link
                 key={idx}
                 to={item.route}
-                className={`${item.span} group rounded-[24px] bg-[#F8FAF8] border border-slate-200 p-8 flex flex-col justify-between hover:border-[#00695C] hover:bg-white transition-all shadow-xs hover:shadow-md`}
+                className={`${item.span} min-w-0 group rounded-[24px] bg-[#F8FAF8] border border-slate-200 p-6 sm:p-8 flex flex-col justify-between hover:border-[#00695C] hover:bg-white transition-all shadow-xs hover:shadow-md`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-mono text-[#00695C] uppercase tracking-wider font-semibold">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-xs font-mono text-[#00695C] uppercase tracking-wider font-semibold">
                       {item.relationship}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:bg-[#00695C] group-hover:text-white transition-colors">
+                    <div className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:bg-[#00695C] group-hover:text-white transition-colors shrink-0">
                       <ArrowRight className="w-4 h-4" />
                     </div>
                   </div>
@@ -122,9 +122,9 @@ export function LeadRelatedFeatures() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-slate-600">
+                <div className="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono text-slate-500 group-hover:text-slate-700">
                   <span>Explore {item.title}</span>
-                  <span className="text-[11px]">→</span>
+                  <span>→</span>
                 </div>
               </Link>
             );

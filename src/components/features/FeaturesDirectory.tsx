@@ -22,14 +22,14 @@ const iconMap: Record<string, any> = {
 
 export function FeaturesDirectory() {
   return (
-    <section id="feature-directory" className="py-20 md:py-28 bg-[#F8FAF8] border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+    <section id="feature-directory" className="py-14 md:py-20 bg-[#F8FAF8] border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <span className="text-xs font-mono font-semibold tracking-wider text-[#00695C] uppercase block mb-3">
               FEATURE INDEX
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 tracking-tight">
               Explore DialPulse.
             </h2>
           </div>
@@ -56,7 +56,7 @@ export function FeaturesDirectory() {
               <Link
                 key={feat.slug}
                 to={feat.route}
-                className={`${spanClass} group rounded-[24px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs hover:shadow-md hover:border-[#00695C]/40 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#00695C] focus:ring-offset-2`}
+                className={`${spanClass} min-w-0 group rounded-[24px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-xs hover:shadow-md hover:border-[#00695C]/40 transition-all duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#00695C] focus:ring-offset-2`}
               >
                 <div>
                   <div className="flex items-start justify-between mb-6">
@@ -78,7 +78,7 @@ export function FeaturesDirectory() {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#00695C]">
-                  <span className="tracking-wide uppercase font-mono text-[11px]">Explore capability</span>
+                  <span className="tracking-wide uppercase font-mono text-xs">Explore capability</span>
                   <span className="inline-flex items-center gap-1 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-200">
                     Explore <ArrowUpRight className="w-4 h-4" />
                   </span>

@@ -44,7 +44,7 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ feature, index = 0 }) 
     <Link 
       ref={cardRef}
       to={feature.href}
-      className={`group p-8 rounded-[24px] bg-surface-container-lowest border border-outline-variant transition-all duration-300 hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.12)] hover:border-outline flex flex-col h-full relative overflow-hidden ${!isVisible ? 'motion-safe:opacity-0' : 'motion-safe:animate-slide-up'}`}
+      className={`group p-6 sm:p-8 rounded-[24px] bg-surface-container-lowest border border-outline-variant transition-all duration-300 hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.12)] hover:border-outline flex flex-col h-full min-w-0 relative overflow-hidden ${!isVisible ? 'motion-safe:opacity-0' : 'motion-safe:animate-slide-up'}`}
       style={{ animationDelay: `${index * 150}ms` }}
     >
       <div className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-transparent transition-colors duration-500 pointer-events-none" />

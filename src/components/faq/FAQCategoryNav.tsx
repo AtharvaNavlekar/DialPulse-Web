@@ -16,20 +16,20 @@ export function FAQCategoryNav({
   const allCount = Object.values(categoryCounts).reduce((acc, count) => acc + count, 0);
 
   return (
-    <div className="sticky top-16 md:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-outline-variant/80 py-3 shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="sticky top-[4.5rem] z-30 bg-white/95 backdrop-blur-md border-b border-outline-variant/80 py-2.5 shadow-xs">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Scrollable container for mobile & desktop */}
+        {/* Scrollable on mobile, clean wrapped pills on tablet/desktop */}
         <nav 
           aria-label="FAQ Category Filters"
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 scroll-smooth"
+          className="flex items-center sm:flex-wrap gap-2 overflow-x-auto no-scrollbar py-1 scroll-smooth"
         >
           {/* ALL Tab */}
           <button
             type="button"
             onClick={() => onSelectCategory('all')}
             className={cn(
-              'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider uppercase transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5',
+              'px-3.5 min-h-[44px] rounded-full text-xs font-mono font-semibold tracking-wider uppercase transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5',
               selectedCategory === 'all'
                 ? 'bg-primary text-white shadow-xs'
                 : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface border border-outline-variant/60'
@@ -37,7 +37,7 @@ export function FAQCategoryNav({
           >
             <span>ALL</span>
             <span className={cn(
-              'text-[10px] px-1.5 py-0.2 rounded-full font-mono font-normal',
+              'text-xs px-1.5 py-0.5 rounded-full font-mono font-normal',
               selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-surface-variant text-on-surface-variant'
             )}>
               {allCount}
@@ -55,7 +55,7 @@ export function FAQCategoryNav({
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
                 className={cn(
-                  'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider uppercase transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5',
+                  'px-3.5 min-h-[44px] rounded-full text-xs font-mono font-semibold tracking-wider uppercase transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5',
                   isSelected
                     ? 'bg-primary text-white shadow-xs'
                     : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface border border-outline-variant/60'
@@ -63,7 +63,7 @@ export function FAQCategoryNav({
               >
                 <span>{cat.label}</span>
                 <span className={cn(
-                  'text-[10px] px-1.5 py-0.2 rounded-full font-mono font-normal',
+                  'text-xs px-1.5 py-0.5 rounded-full font-mono font-normal',
                   isSelected ? 'bg-white/20 text-white' : 'bg-surface-variant text-on-surface-variant'
                 )}>
                   {count}

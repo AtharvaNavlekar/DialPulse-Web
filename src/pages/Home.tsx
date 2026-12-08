@@ -146,7 +146,7 @@ export default function Home() {
       <section className="py-14 md:py-20 bg-[#00695C] relative overflow-hidden flex items-center justify-center text-center">
          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_70%)] pointer-events-none" />
          <div className="relative z-10 px-4">
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold text-white leading-none tracking-tight flex flex-col items-center gap-2">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-display font-extrabold text-white leading-none tracking-tight flex flex-col items-center gap-2">
                <span>CAPTURE</span>
                <span className="text-teal-200 text-xl sm:text-2xl md:text-3xl">✦</span>
                <span>CONNECT</span>
@@ -249,20 +249,20 @@ export default function Home() {
                  <div className="space-y-6">
                     <div>
                        <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 font-mono">Enterprise Sales</div>
-                       <a href="mailto:sales@dialpulse.com" className="text-xl text-slate-900 font-semibold hover:text-[#00695C] transition-colors">
+                       <a href="mailto:sales@dialpulse.com" className="text-lg sm:text-xl text-slate-900 font-semibold hover:text-[#00695C] transition-colors break-all sm:break-normal">
                          sales@dialpulse.com
                        </a>
                     </div>
                     <div>
                        <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 font-mono">Customer Support</div>
-                       <a href="mailto:support@dialpulse.com" className="text-xl text-slate-900 font-semibold hover:text-[#00695C] transition-colors">
+                       <a href="mailto:support@dialpulse.com" className="text-lg sm:text-xl text-slate-900 font-semibold hover:text-[#00695C] transition-colors break-all sm:break-normal">
                          support@dialpulse.com
                        </a>
                     </div>
                  </div>
               </div>
               
-              <div className="lg:col-span-7 bg-white rounded-2xl md:rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-2xs text-left">
+              <div className="lg:col-span-7 min-w-0 bg-white rounded-2xl md:rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-2xs text-left">
                  <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); }}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                        <div>
@@ -301,7 +301,7 @@ export default function Home() {
                     </div>
                     <button 
                       type="submit" 
-                      className="w-full h-12 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white font-bold text-base transition-colors shadow-2xs mt-2"
+                      className="w-full min-h-[44px] h-12 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white font-bold text-base transition-colors shadow-2xs mt-2"
                     >
                        Request Live Demo
                     </button>

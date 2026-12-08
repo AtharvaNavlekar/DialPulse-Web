@@ -18,21 +18,21 @@ export function FeatureIndex() {
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
-       <div className="w-full lg:w-4/12 flex flex-col gap-2.5">
+       <div className="w-full lg:w-4/12 min-w-0 flex flex-col gap-2.5">
           {features.map((feat, i) => {
             const isActive = activeTab === i;
             return (
               <button 
                 key={i} 
                 onClick={() => setActiveTab(i)}
-                className={`text-left p-4 md:p-5 rounded-2xl transition-all duration-200 border cursor-pointer ${
+                className={`w-full min-w-0 min-h-[44px] text-left p-4 md:p-5 rounded-2xl transition-all duration-200 border cursor-pointer ${
                   isActive 
                     ? 'bg-teal-50/70 border-teal-200 shadow-2xs' 
                     : 'bg-white/60 border-slate-200/60 hover:bg-slate-50 hover:border-slate-300'
                 }`}
               >
                  <div className="flex items-center gap-3 mb-1">
-                    <span className={`font-mono text-xs font-bold ${isActive ? 'text-[#00695C]' : 'text-slate-400'}`}>
+                    <span className={`font-mono text-xs font-bold shrink-0 ${isActive ? 'text-[#00695C]' : 'text-slate-400'}`}>
                       {feat.num}
                     </span>
                     <h3 className={`text-base md:text-lg font-display font-bold ${isActive ? 'text-slate-900' : 'text-slate-700'}`}>
@@ -40,7 +40,7 @@ export function FeatureIndex() {
                     </h3>
                  </div>
                  {isActive && (
-                   <p className="text-xs md:text-sm text-slate-600 ml-7 animate-fade-in leading-relaxed">
+                   <p className="text-xs md:text-sm text-slate-600 ml-0 sm:ml-7 animate-fade-in leading-relaxed">
                      {feat.desc}
                    </p>
                  )}
@@ -48,17 +48,17 @@ export function FeatureIndex() {
             );
           })}
        </div>
-       <div className="w-full lg:w-8/12 min-h-[480px] h-[520px] md:h-[580px] relative">
-          <div className={`absolute inset-0 transition-opacity duration-300 ${activeTab === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+       <div className="w-full lg:w-8/12 min-w-0 lg:h-[580px] relative">
+          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 0 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
             <PipelineMockup />
           </div>
-          <div className={`absolute inset-0 transition-opacity duration-300 ${activeTab === 1 || activeTab === 2 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 1 || activeTab === 2 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
             <OmnichannelMockup />
           </div>
-          <div className={`absolute inset-0 transition-opacity duration-300 ${activeTab === 3 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 3 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
             <AnalyticsMockup />
           </div>
-          <div className={`absolute inset-0 transition-opacity duration-300 ${activeTab === 4 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 4 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
             <ComplianceMockup />
           </div>
        </div>

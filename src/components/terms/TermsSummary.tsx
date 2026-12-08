@@ -65,7 +65,7 @@ export function TermsSummary() {
 
   return (
     <section className="py-12 bg-surface-container-low border-b border-outline-variant/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold block mb-1">
@@ -81,7 +81,7 @@ export function TermsSummary() {
         </div>
 
         {/* 5 concise cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {SUMMARY_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -89,14 +89,14 @@ export function TermsSummary() {
                 key={item.id}
                 href={`#${item.targetId}`}
                 onClick={(e) => scrollToSection(e, item.targetId)}
-                className="group p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 hover:shadow-md transition-all flex flex-col justify-between"
+                className="group min-w-0 p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/80 hover:border-primary/50 hover:shadow-md transition-all flex flex-col justify-between min-h-[44px]"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant group-hover:text-primary transition-colors">
+                    <span className="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant group-hover:text-primary transition-colors">
                       {item.tag}
                     </span>
                   </div>

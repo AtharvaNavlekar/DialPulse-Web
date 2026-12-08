@@ -33,13 +33,13 @@ export function FAQAccordionItem({ faq, isOpen, onToggle }: FAQAccordionItemProp
           aria-expanded={isOpen}
           aria-controls={contentId}
           onClick={onToggle}
-          className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset group"
+          className="w-full text-left p-4 sm:p-6 min-h-[44px] flex items-center justify-between gap-3 sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset group"
         >
-          <div className="flex items-start gap-3">
+          <div className="flex items-start gap-3 min-w-0">
             {faq.highlighted && (
               <span 
                 title="Key architecture answer"
-                className="mt-1 w-2 h-2 rounded-full bg-primary shrink-0" 
+                className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0" 
                 aria-hidden="true" 
               />
             )}

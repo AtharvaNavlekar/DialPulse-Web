@@ -6,11 +6,11 @@ export const ResourcesCaseStudies: React.FC = () => {
   const [showNotice, setShowNotice] = useState(false);
 
   return (
-    <section id="case-studies" className="py-16 md:py-24 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="case-studies" className="py-14 md:py-20 bg-white border-b border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Container with Asymmetric Border Styling */}
-        <div className="bg-[#F8FAF8] border border-slate-200 rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+        <div className="bg-[#F8FAF8] border border-slate-200 rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-x-clip">
           
           <div className="max-w-3xl">
             {/* Header Badge */}
@@ -27,41 +27,41 @@ export const ResourcesCaseStudies: React.FC = () => {
             </div>
 
             {/* Headline */}
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#191C1B] tracking-tight leading-[1.1] mb-6">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#191C1B] tracking-tight leading-[1.1] mb-6">
               The work behind <br />
               <span className="text-[#00695C]">the results.</span>
             </h2>
 
             {/* Supporting Copy */}
-            <p className="text-lg text-[#3F4946] leading-relaxed mb-8">
+            <p className="text-base sm:text-lg text-[#3F4946] leading-relaxed mb-8">
               When real customer stories are ready, this is where they&rsquo;ll live. We document actual operational architecture, telemetry outcomes, and team transitions rather than generic promotional quotes.
             </p>
 
             {/* Blueprint Architecture Indicators (What will be published) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 pt-4 border-t border-slate-200">
-              <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="min-w-0 p-4 rounded-xl bg-white border border-slate-200">
                 <div className="text-xs font-mono font-semibold text-[#00695C] mb-1">
                   WORKFLOW TOPOLOGY
                 </div>
-                <div className="text-xs text-slate-600">
+                <div className="text-xs sm:text-sm text-slate-600">
                   How high-velocity calling teams replace fragmented phone dials with unified lead routing.
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="min-w-0 p-4 rounded-xl bg-white border border-slate-200">
                 <div className="text-xs font-mono font-semibold text-[#00695C] mb-1">
                   SUPERVISION AT SCALE
                 </div>
-                <div className="text-xs text-slate-600">
+                <div className="text-xs sm:text-sm text-slate-600">
                   Real team lead hierarchies managing 50+ concurrent agents with live queue intervention.
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="min-w-0 p-4 rounded-xl bg-white border border-slate-200">
                 <div className="text-xs font-mono font-semibold text-[#00695C] mb-1">
                   GOVERNANCE OUTCOMES
                 </div>
-                <div className="text-xs text-slate-600">
+                <div className="text-xs sm:text-sm text-slate-600">
                   Automated opt-outs and quiet hours eliminating outreach violations and compliance risk.
                 </div>
               </div>
@@ -74,10 +74,10 @@ export const ResourcesCaseStudies: React.FC = () => {
                 variant="outlined"
                 size="md"
                 onClick={() => setShowNotice(true)}
-                className="border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="w-full sm:w-auto justify-center min-h-[44px] border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 <span>View Case Studies</span>
-                <span className="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded ml-1">
+                <span className="text-xs font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded ml-1">
                   Coming soon
                 </span>
               </Button>
@@ -100,17 +100,17 @@ export const ResourcesCaseStudies: React.FC = () => {
           aria-modal="true"
           aria-labelledby="case-studies-notice-title"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 border border-slate-200 shadow-xl relative">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-slate-200 shadow-xl relative">
             <button
               onClick={() => setShowNotice(false)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
+              className="absolute top-3 right-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
               aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-[#00695C]">
+            <div className="flex items-center gap-3 mb-4 pr-8">
+              <div className="w-10 h-10 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-[#00695C] shrink-0">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
@@ -132,7 +132,7 @@ export const ResourcesCaseStudies: React.FC = () => {
                 variant="filled"
                 size="sm"
                 onClick={() => setShowNotice(false)}
-                className="bg-[#00695C] text-white"
+                className="bg-[#00695C] text-white min-h-[44px]"
               >
                 Understood
               </Button>
