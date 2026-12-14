@@ -117,7 +117,7 @@ export function CookiePreferencesModal({ isOpen, onClose, onSave }: CookiePrefer
                   </span>
                 </div>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  Required for essential website operation, security enforcement, CSRF protection, and preserving your privacy choices. These cannot be disabled.
+                  Required for essential website operation, security enforcement, CSRF protection, and preserving your privacy choices. Visitor intelligence and inquiry telemetry are relayed directly to DialPulse Central CRM and are never stored locally in browser storage.
                 </p>
                 <div className="font-mono text-xs text-slate-500 pt-1 break-words">
                   Examples: <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-700">dialpulse_cookie_consent_v1</code>, active session authentication tokens.

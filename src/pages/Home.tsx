@@ -1,316 +1,538 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useSEO } from '@/lib/seo/useSEO';
 import { HeroMockup } from '@/components/marketing/mockups/HeroMockup';
 import { FeatureIndex } from '@/components/marketing/sections/FeatureIndex';
 import { ComplianceMockup } from '@/components/marketing/mockups/ComplianceMockup';
-import { ShieldCheck, Phone, Database, CheckCircle2, ArrowRight } from 'lucide-react';
+import {
+  validateDemoRequest,
+  COMPANY_SIZE_OPTIONS,
+  type DemoRequestInput,
+  type DemoRequestErrors,
+} from '@/lib/demoForm';
+import { dispatchMarketingLead } from '@/lib/centralCrm/client';
+import { trackEvent } from '@/lib/analytics';
+import {
+  ShieldCheck,
+  PhoneCall,
+  Database,
+  ArrowRight,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
+
+const PROOF_METRICS = [
+  {
+    label: 'ROLE WORKSPACES',
+    value: '6',
+    detail: 'Owner, CTO, IT Admin, Manager, Team Leader, Telecaller',
+  },
+  {
+    label: 'CORE MODULES',
+    value: '13',
+    detail: 'Leads, Pipeline, Loan Products, Calls, Messages, Audit',
+  },
+  {
+    label: 'ACCESSIBILITY AUDIT',
+    value: 'WCAG 2.2 AA',
+    detail: 'Verified contrast and keyboard navigation across views',
+  },
+  {
+    label: 'DATA ISOLATION',
+    value: 'Tenant-Scoped',
+    detail: 'Strict per-organization database isolation and RBAC',
+  },
+];
+
+const ROLE_WORKSPACES = [
+  {
+    role: 'Owner',
+    scope: 'Company Scope',
+    viewTitle: 'Executive Operations Dashboard',
+    desc: 'Monitor company-wide pipeline exposure, follow-up risk, team calling volume, and tenant compliance posture from one operational overview.',
+  },
+  {
+    role: 'Manager',
+    scope: 'Managed Teams Scope',
+    viewTitle: 'Managed Teams Overview',
+    desc: 'Balance workload across supervised branches, review callback SLA exceptions, and audit daily outreach velocity without spreadsheet exports.',
+  },
+  {
+    role: 'Team Leader',
+    scope: 'Branch Scope',
+    viewTitle: 'Team Overview',
+    desc: 'Track branch follow-up priorities, reassign uncontacted enquiries rapidly, and coach agents using structured disposition histories.',
+  },
+  {
+    role: 'Telecaller',
+    scope: 'Own Records Scope',
+    viewTitle: 'My Sales Workspace',
+    desc: 'Focus on who to call next, due callbacks, and personal pipeline progress with click-to-log dispositions and instant Messages follow-ups.',
+  },
+];
 
 export default function Home() {
   useSEO({
-    title: 'DialPulse | The Complete CRM for Sales & Communication Teams',
-    description: 'DialPulse is a product-led CRM bringing lead management, calling, omnichannel messaging, and compliance into a single, high-performance operating layer.',
+    title: 'DialPulse CRM | Client Operations, Calling & Compliance Platform',
+    description:
+      'DialPulse is a multi-tenant CRM built for telecalling and WhatsApp-first sales teams across real estate, education, lending, and financial services.',
   });
 
+  const [formData, setFormData] = useState<DemoRequestInput>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    companySize: COMPANY_SIZE_OPTIONS[1],
+  });
+  const [formErrors, setFormErrors] = useState<DemoRequestErrors>({});
+  const [submittedRequest, setSubmittedRequest] = useState<DemoRequestInput | null>(null);
+
+  const handleFieldChange = (field: keyof DemoRequestInput, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (formErrors[field]) {
+      setFormErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
+  const handleDemoSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const validation = validateDemoRequest(formData);
+    if (!validation.valid) {
+      setFormErrors(validation.errors);
+      return;
+    }
+
+    setFormErrors({});
+    setSubmittedRequest(validation.sanitized);
+
+    void dispatchMarketingLead({
+      formType: 'home_demo_request',
+      firstName: validation.sanitized.firstName,
+      lastName: validation.sanitized.lastName,
+      email: validation.sanitized.email,
+      companySize: validation.sanitized.companySize,
+    });
+    trackEvent('form_submit', {
+      form: 'home_demo_request',
+      companySize: validation.sanitized.companySize,
+    });
+  };
+
   return (
-    <div className="flex flex-col bg-white w-full max-w-full overflow-x-clip">
-      
+    <div className="flex flex-col bg-[#F7F9F8] text-[#18211F] w-full max-w-full overflow-x-clip">
       {/* 1. HERO SECTION */}
-      <section className="relative pt-8 pb-12 sm:pt-10 sm:pb-14 md:pt-12 md:pb-16 overflow-hidden bg-slate-50/50 border-b border-slate-200/80">
-        <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,rgba(0,105,92,0.06),transparent_60%)] pointer-events-none" />
-        
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="bg-white border border-slate-200/90 rounded-2xl md:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-[0_20px_50px_-15px_rgba(0,105,92,0.08)] flex flex-col lg:flex-row items-center gap-8 lg:gap-10 relative overflow-hidden">
-            
-            {/* Copy (Left) */}
-            <div className="w-full lg:w-1/2 min-w-0 relative z-20 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-xs font-mono font-bold text-[#00695C] mb-5 uppercase tracking-wider shadow-2xs">
-                <span className="flex h-2 w-2 rounded-full bg-[#00695C] animate-pulse shrink-0"></span>
-                The Operating Layer for Sales
-              </div>
-              
-              <h1 className="text-3xl sm:text-4xl lg:text-[3.125rem] font-display font-extrabold text-slate-900 tracking-tight leading-[1.08] mb-5">
-                Every customer conversation.<br />
-                <span className="text-[#00695C]">One unified workspace.</span>
-              </h1>
-              
-              <p className="text-base sm:text-lg text-slate-600 mb-7 leading-relaxed max-w-xl">
-                From lead capture to final follow-up. DialPulse brings your softphone calling, messaging, visual pipelines, and compliance checks into a single, lightning-fast CRM.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <a 
-                  href="https://app.dialpulse.com/signup" 
-                  className="inline-flex items-center justify-center px-6 min-h-[44px] h-12 rounded-xl bg-[#00695C] text-white font-bold text-sm sm:text-base hover:bg-[#004D40] transition-all shadow-sm shadow-teal-700/20"
-                >
-                  Get Started Free
-                </a>
-                <a 
-                  href="/contact" 
-                  className="inline-flex items-center justify-center px-6 min-h-[44px] h-12 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm sm:text-base hover:bg-slate-50 hover:border-slate-400 transition-all shadow-2xs"
-                >
-                  Request a Demo
-                </a>
-              </div>
+      <section className="pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16 bg-[#F7F9F8] border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Editorial Value Proposition */}
+          <div className="max-w-3xl text-left mb-7 lg:mb-9">
+            <p className="text-xs font-mono font-semibold text-[#00695C] tracking-wider uppercase mb-2.5">
+              Client Operations · Telecalling & Compliance CRM
+            </p>
 
-              {/* Trust Subtext */}
-              <div className="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-medium text-slate-600">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Multi-tenant data isolation</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>In-browser WebRTC telephony</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Automated compliance guardrails</span>
-                </div>
-              </div>
-            </div>
-            
-            {/* Product Visual (Right) */}
-            <div className="w-full lg:w-1/2 min-w-0 relative z-20">
-               <HeroMockup />
+            <h1 className="text-[clamp(2.25rem,4.1vw,3.35rem)] font-display font-extrabold text-[#18211F] tracking-[-0.03em] leading-[1.08] mb-4">
+              Every customer conversation.{' '}
+              <span className="text-[#00695C]">One governed workspace.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#52605C] leading-relaxed max-w-2xl mb-6">
+              Built for high-density sales teams across real estate, lending, education, and financial services. DialPulse unifies role-scoped lead pipelines, calling dispositions, Messages, and pre-dispatch compliance checks in one fast interface.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a
+                href="#demo-request"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-6 rounded-[8px] bg-[#00695C] hover:bg-[#005449] text-white font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Request Architecture Demo</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </a>
+              <Link
+                to="/product"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-6 rounded-[8px] bg-white hover:bg-[#F1F5F3] text-[#18211F] border border-[#D8E0DD] font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Explore Product Architecture</span>
+              </Link>
             </div>
 
+            <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-1 sm:gap-x-2.5 text-xs text-[#52605C]">
+              <span>Multi-tenant PostgreSQL isolation</span>
+              <span className="hidden sm:inline" aria-hidden="true">·</span>
+              <span>TRAI quiet-hours & DNC guardrails</span>
+              <span className="hidden sm:inline" aria-hidden="true">·</span>
+              <span>Light & Dark M3 workspace themes</span>
+            </div>
+          </div>
+
+          {/* Full-Width Authentic Interactive Client-CRM Preview */}
+          <HeroMockup />
+        </div>
+      </section>
+
+      {/* 2. HAIRLINE-DIVIDED ARCHITECTURAL PROOF STRIP */}
+      <section className="py-10 sm:py-12 bg-[#FFFFFF] border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[14px] border border-[#D8E0DD] bg-[#FFFFFF] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E5ECE9]">
+            {PROOF_METRICS.map((metric, idx) => (
+              <div
+                key={metric.label}
+                className={`p-5 sm:p-6 flex flex-col justify-between ${
+                  idx >= 2 ? 'sm:border-t lg:border-t-0 border-[#E5ECE9]' : ''
+                } ${idx % 2 === 1 ? 'sm:border-l lg:border-l-0 border-[#E5ECE9]' : ''}`}
+              >
+                <span className="text-[11px] font-mono font-semibold text-[#52605C] tracking-wider">
+                  {metric.label}
+                </span>
+                <div className="font-display font-bold text-2xl sm:text-[1.75rem] text-[#18211F] tabular-nums tracking-tight mt-2">
+                  {metric.value}
+                </div>
+                <p className="text-xs text-[#52605C] mt-1.5 leading-relaxed">{metric.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 2. METRIC HIGHLIGHTS BAR */}
-      <section className="py-6 sm:py-7 bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-8">
-             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-               <span className="font-mono text-lg sm:text-xl font-extrabold text-slate-900">Native</span>
-               <span className="text-xs font-bold text-slate-500 tracking-wider uppercase mt-0.5">Softphone & CRM</span>
-             </div>
-             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-               <span className="font-mono text-lg sm:text-xl font-extrabold text-slate-900">Strict</span>
-               <span className="text-xs font-bold text-slate-500 tracking-wider uppercase mt-0.5">RBAC & Data Isolation</span>
-             </div>
-             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-               <span className="font-mono text-lg sm:text-xl font-extrabold text-slate-900">Built-in</span>
-               <span className="text-xs font-bold text-slate-500 tracking-wider uppercase mt-0.5">DNC Compliance</span>
-             </div>
-             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-               <span className="font-mono text-lg sm:text-xl font-extrabold text-slate-900">Unified</span>
-               <span className="text-xs font-bold text-slate-500 tracking-wider uppercase mt-0.5">Omnichannel Inbox</span>
-             </div>
+      {/* 3. INTERACTIVE CAPABILITY EXPLORER */}
+      <section className="py-14 sm:py-20 bg-[#F7F9F8] border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-mono font-semibold text-[#00695C] tracking-wider uppercase mb-2">
+              Platform Capabilities
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-[#18211F] tracking-tight leading-tight mb-3">
+              Engineered for daily sales execution without tab fatigue.
+            </h2>
+            <p className="text-sm sm:text-base text-[#52605C] leading-relaxed">
+              Move between lead pipelines, calling logs, Messages, performance reports, and policy enforcement inside one coherent Material 3 workspace.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* 3. EDITORIAL STORY SECTION */}
-      <section className="py-14 md:py-20 bg-slate-50/60 border-b border-slate-200 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <div className="relative text-left min-w-0">
-              <span className="text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider block mb-3">Context Matters</span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-slate-900 leading-[1.08] tracking-tight">
-                Every customer conversation has history.
-              </h2>
-            </div>
-            <div className="text-left space-y-4 min-w-0">
-              <div className="w-12 h-1 bg-[#00695C] rounded-full" />
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Sales context is commonly scattered across browser tabs, messaging apps, and external telephony tools. When your team dials a lead, they need the full story—every prior call, SMS, objection, and consent timestamp—rendered in real time.
-              </p>
-              <p className="text-base text-[#00695C] font-semibold leading-relaxed">
-                DialPulse unifies communication and customer records into one high-performance interface. No duplicate data entry. No compliance surprises.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. FEATURE INDEX */}
-      <section className="py-14 md:py-20 bg-white border-b border-slate-200 relative">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 md:mb-12 max-w-2xl text-left">
-             <span className="text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider block mb-2">Platform Capabilities</span>
-             <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 leading-tight tracking-tight mb-3">
-                The operating layer for every customer workflow.
-             </h2>
-             <p className="text-base sm:text-lg text-slate-600">
-                Switch between high-volume prospecting, rigorous compliance checking, and deep analytics without changing tabs.
-             </p>
-          </div>
-          
           <FeatureIndex />
         </div>
       </section>
 
-      {/* 5. LARGE BRAND STATEMENT */}
-      <section className="py-14 md:py-20 bg-[#00695C] relative overflow-hidden flex items-center justify-center text-center">
-         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_70%)] pointer-events-none" />
-         <div className="relative z-10 px-4">
-            <h2 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-display font-extrabold text-white leading-none tracking-tight flex flex-col items-center gap-2">
-               <span>CAPTURE</span>
-               <span className="text-teal-200 text-xl sm:text-2xl md:text-3xl">✦</span>
-               <span>CONNECT</span>
-               <span className="text-teal-200 text-xl sm:text-2xl md:text-3xl">✦</span>
-               <span>FOLLOW UP</span>
-               <span className="text-teal-200 text-xl sm:text-2xl md:text-3xl">✦</span>
-               <span>GROW</span>
-            </h2>
-         </div>
-      </section>
-
-      {/* 6. ROLE / PEOPLE SECTION */}
-      <section className="py-14 md:py-20 bg-slate-50/60 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-            <span className="text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider block mb-2">Role-Based Control</span>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 mb-3 leading-tight">
-              Built for the whole team.
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600">
-              DialPulse provides distinct, powerful views tailored to exactly what each role needs to execute effectively.
-            </p>
+      {/* 4. ROLE-BASED WORKSPACES SECTION */}
+      <section className="py-14 sm:py-20 bg-[#FFFFFF] border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-mono font-semibold text-[#00695C] tracking-wider uppercase mb-2">
+                Role-Adapted Interfaces
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-[#18211F] tracking-tight leading-tight">
+                Each role sees the exact scope it is authorized to operate.
+              </h2>
+            </div>
+            <Link
+              to="/features/teams"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00695C] hover:text-[#004D40] whitespace-nowrap shrink-0"
+            >
+              <span>Inspect role permission model</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-             {[
-               { role: 'OWNER', focus: 'Visibility & Control', desc: 'Monitor top-level conversion rates, enforce global compliance protocols, and manage multi-tenant security.', color: 'text-teal-800', bg: 'bg-teal-50', border: 'border-teal-200' },
-               { role: 'SALES LEAD', focus: 'Team Performance', desc: 'Track outbound volume, review call recordings for QA, and optimize pipeline stages dynamically.', color: 'text-blue-800', bg: 'bg-blue-50', border: 'border-blue-200' },
-               { role: 'TELECALLER', focus: 'High-Volume Execution', desc: 'Click to dial, log rapid dispositions, and dispatch follow-up templates directly inside the lead timeline.', color: 'text-emerald-800', bg: 'bg-emerald-50', border: 'border-emerald-200' },
-               { role: 'OPERATIONS', focus: 'Reporting & Oversight', desc: 'Configure custom fields, monitor live agent statuses, and automate intelligent lead distribution.', color: 'text-indigo-800', bg: 'bg-indigo-50', border: 'border-indigo-200' }
-             ].map((item, i) => (
-               <div key={i} className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 hover:border-teal-300 hover:shadow-sm transition-all text-left min-w-0">
-                  <div className="inline-block font-mono text-xs font-bold text-[#00695C] tracking-widest uppercase mb-3 bg-slate-100 px-2.5 py-1 rounded-md">
-                    {item.role}
+
+          {/* Hairline-Divided 2x2 Architectural Grid */}
+          <div className="rounded-[14px] border border-[#D8E0DD] bg-[#FFFFFF] overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-[#E5ECE9]">
+            {ROLE_WORKSPACES.map((item, idx) => (
+              <div
+                key={item.role}
+                className={`p-6 sm:p-8 flex flex-col justify-between ${
+                  idx >= 2 ? 'md:border-t border-[#E5ECE9]' : ''
+                } ${idx % 2 === 1 ? 'md:border-l border-[#E5ECE9]' : ''}`}
+              >
+                <div>
+                  <div className="flex items-center gap-2 text-xs text-[#52605C] mb-3">
+                    <span className="font-mono font-semibold text-[#00695C]">{item.role}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{item.scope}</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900 mb-2">
-                    {item.focus}
+                  <h3 className="text-lg sm:text-xl font-display font-bold text-[#18211F] tracking-tight mb-2">
+                    {item.viewTitle}
                   </h3>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {item.desc}
-                  </p>
-               </div>
-             ))}
+                  <p className="text-sm text-[#52605C] leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 7. NATIVE COMPLIANCE PROOF */}
-      <section className="py-14 md:py-20 bg-white border-b border-slate-200 relative">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="bg-slate-50/70 rounded-2xl md:rounded-3xl border border-slate-200 p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
-              <div className="w-full lg:w-1/2 min-w-0 text-left">
-                 <span className="text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider block mb-2">Zero-Trust Rules</span>
-                 <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 mb-5 leading-tight">
-                   Native Compliance Engine
-                 </h2>
-                 <p className="text-base sm:text-lg text-slate-600 mb-7 leading-relaxed">
-                   Telemarketing regulations are strict. DialPulse includes an evaluation engine that checks every outgoing call or message against DNC lists, safe contact windows, and frequency caps before dispatch.
-                 </p>
-                 <ul className="space-y-3.5">
-                    <li className="flex items-center gap-3 text-sm sm:text-base text-slate-800 font-medium">
-                      <div className="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <span>Multi-tenant data isolation & verified role access</span>
-                    </li>
-                    <li className="flex items-center gap-3 text-sm sm:text-base text-slate-800 font-medium">
-                      <div className="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
-                        <Phone className="w-4 h-4" />
-                      </div>
-                      <span>Automatic local-timezone validation for outbound calls</span>
-                    </li>
-                    <li className="flex items-center gap-3 text-sm sm:text-base text-slate-800 font-medium">
-                      <div className="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
-                        <Database className="w-4 h-4" />
-                      </div>
-                      <span>Centralized Do-Not-Call (DNC) registry synchronization</span>
-                    </li>
-                 </ul>
-              </div>
-              <div className="w-full lg:w-1/2 min-w-0 relative">
-                 <ComplianceMockup />
-              </div>
-           </div>
+      {/* 5. NATIVE COMPLIANCE ENGINE PROOF */}
+      <section className="py-14 sm:py-20 bg-[#F7F9F8] border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-center">
+              <p className="text-xs font-mono font-semibold text-[#00695C] tracking-wider uppercase mb-2">
+                Governance & Compliance
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-[#18211F] tracking-tight leading-tight mb-4">
+                Policy checks run before every outbound call or message.
+              </h2>
+              <p className="text-sm sm:text-base text-[#52605C] leading-relaxed mb-6">
+                Outbound outreach is validated server-side against tenant DNC registries, local quiet-hour windows, and rolling contact frequency caps—with every allowed or blocked decision written to the immutable audit trail.
+              </p>
+
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3 text-sm text-[#18211F]">
+                  <div className="w-8 h-8 rounded-[8px] bg-[#D9F2EC] text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
+                    <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div className="font-semibold">Multi-tenant isolation & role enforcement</div>
+                    <p className="text-xs text-[#52605C] mt-0.5">
+                      Backend policy profiles restrict every query, export, and action to the signed-in tenant and scope.
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-[#18211F]">
+                  <div className="w-8 h-8 rounded-[8px] bg-[#D9F2EC] text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
+                    <PhoneCall className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div className="font-semibold">Automated TRAI quiet-hours validation</div>
+                    <p className="text-xs text-[#52605C] mt-0.5">
+                      Calls attempted outside permitted local windows are rejected cleanly with clear recovery guidance.
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-[#18211F]">
+                  <div className="w-8 h-8 rounded-[8px] bg-[#D9F2EC] text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
+                    <Database className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div className="font-semibold">Opt-out & DNC registry synchronization</div>
+                    <p className="text-xs text-[#52605C] mt-0.5">
+                      Lead opt-out preferences pause outreach immediately across calling and messaging queues.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-7 flex">
+              <ComplianceMockup />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 8. CONTACT & DEMO REQUEST */}
-      <section className="py-14 md:py-20 bg-slate-50/60">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-5 text-left min-w-0">
-                 <span className="text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider block mb-2">Get In Touch</span>
-                 <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 mb-4 leading-tight">
-                   Talk to our team.
-                 </h2>
-                 <p className="text-base sm:text-lg text-slate-600 mb-8">
-                   Get a customized walkthrough of DialPulse tailored to your team size, sales process, and compliance requirements.
-                 </p>
-                 <div className="space-y-6">
-                    <div>
-                       <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 font-mono">Enterprise Sales</div>
-                       <a href="mailto:sales@dialpulse.com" className="text-lg sm:text-xl text-slate-900 font-semibold hover:text-[#00695C] transition-colors break-all sm:break-normal">
-                         sales@dialpulse.com
-                       </a>
-                    </div>
-                    <div>
-                       <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 font-mono">Customer Support</div>
-                       <a href="mailto:support@dialpulse.com" className="text-lg sm:text-xl text-slate-900 font-semibold hover:text-[#00695C] transition-colors break-all sm:break-normal">
-                         support@dialpulse.com
-                       </a>
-                    </div>
-                 </div>
+      {/* 6. VALIDATED DEMO REQUEST & CONTACT SECTION */}
+      <section id="demo-request" className="py-14 sm:py-20 bg-[#FFFFFF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5 text-left">
+              <p className="text-xs font-mono font-semibold text-[#00695C] tracking-wider uppercase mb-2">
+                Schedule Walkthrough
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-[#18211F] tracking-tight leading-tight mb-4">
+                Walk through DialPulse with our solutions team.
+              </h2>
+              <p className="text-sm sm:text-base text-[#52605C] leading-relaxed mb-8">
+                Share your seat count and calling workflow. We will configure a tenant walkthrough covering your role hierarchy, lead ingestion, and compliance guardrails.
+              </p>
+
+              <div className="rounded-[12px] border border-[#D8E0DD] bg-[#F7F9F8] divide-y divide-[#E5ECE9]">
+                <div className="p-4">
+                  <div className="text-[11px] font-mono font-semibold text-[#52605C] uppercase tracking-wider">
+                    Enterprise Sales
+                  </div>
+                  <a
+                    href="mailto:sales@dialpulse.com"
+                    className="text-base font-semibold text-[#18211F] hover:text-[#00695C] transition-colors inline-block mt-1"
+                  >
+                    sales@dialpulse.com
+                  </a>
+                </div>
+                <div className="p-4">
+                  <div className="text-[11px] font-mono font-semibold text-[#52605C] uppercase tracking-wider">
+                    Customer Support
+                  </div>
+                  <a
+                    href="mailto:support@dialpulse.com"
+                    className="text-base font-semibold text-[#18211F] hover:text-[#00695C] transition-colors inline-block mt-1"
+                  >
+                    support@dialpulse.com
+                  </a>
+                </div>
               </div>
-              
-              <div className="lg:col-span-7 min-w-0 bg-white rounded-2xl md:rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-2xs text-left">
-                 <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); }}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                       <div>
-                         <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">First Name</label>
-                         <input 
-                           type="text" 
-                           placeholder="Sarah" 
-                           className="w-full bg-slate-50 border border-slate-200 rounded-xl h-11 px-3.5 text-sm text-slate-900 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all" 
-                         />
-                       </div>
-                       <div>
-                         <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">Last Name</label>
-                         <input 
-                           type="text" 
-                           placeholder="Connor" 
-                           className="w-full bg-slate-50 border border-slate-200 rounded-xl h-11 px-3.5 text-sm text-slate-900 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all" 
-                         />
-                       </div>
-                    </div>
+            </div>
+
+            <div className="lg:col-span-7 rounded-[16px] border border-[#D8E0DD] bg-[#F7F9F8] p-6 sm:p-8">
+              {submittedRequest ? (
+                <div
+                  role="status"
+                  className="bg-white rounded-[12px] border border-[#D8E0DD] p-6 sm:p-8 text-left space-y-4"
+                >
+                  <div className="w-10 h-10 rounded-[10px] bg-[#D1FAE5] text-[#047857] flex items-center justify-center">
+                    <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-display font-bold text-[#18211F]">
+                      Demo request received
+                    </h3>
+                    <p className="text-sm text-[#52605C] mt-1 leading-relaxed">
+                      Thank you, {submittedRequest.firstName}. We have logged your walkthrough request for{' '}
+                      <strong className="text-[#18211F]">{submittedRequest.email}</strong> (
+                      {submittedRequest.companySize}). Our solutions team will follow up with scheduling options.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmittedRequest(null);
+                      setFormData({
+                        firstName: '',
+                        lastName: '',
+                        email: '',
+                        companySize: COMPANY_SIZE_OPTIONS[1],
+                      });
+                    }}
+                    className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-[8px] bg-[#F1F5F3] hover:bg-[#E5ECE9] border border-[#D8E0DD] text-xs font-semibold text-[#18211F] transition-colors cursor-pointer"
+                  >
+                    Submit another request
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleDemoSubmit} noValidate className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">Work Email</label>
-                      <input 
-                        type="email" 
-                        placeholder="sarah@company.com" 
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl h-11 px-3.5 text-sm text-slate-900 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all" 
+                      <label
+                        htmlFor="home-first-name"
+                        className="block text-xs font-semibold text-[#18211F] mb-1.5"
+                      >
+                        First Name
+                      </label>
+                      <input
+                        id="home-first-name"
+                        type="text"
+                        value={formData.firstName}
+                        onChange={(e) => handleFieldChange('firstName', e.target.value)}
+                        aria-invalid={Boolean(formErrors.firstName)}
+                        aria-describedby={formErrors.firstName ? 'home-first-name-error' : undefined}
+                        placeholder="Priya"
+                        className={`w-full h-11 px-3.5 rounded-[8px] border bg-white text-sm text-[#18211F] placeholder:text-[#52605C]/70 focus:outline-none transition-colors ${
+                          formErrors.firstName
+                            ? 'border-[#BA1A1A] focus:border-[#BA1A1A]'
+                            : 'border-[#D8E0DD] focus:border-[#00695C]'
+                        }`}
                       />
+                      {formErrors.firstName && (
+                        <p
+                          id="home-first-name-error"
+                          role="alert"
+                          className="mt-1.5 text-xs text-[#BA1A1A] flex items-center gap-1"
+                        >
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{formErrors.firstName}</span>
+                        </p>
+                      )}
                     </div>
+
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">Company Size</label>
-                      <select className="w-full bg-slate-50 border border-slate-200 rounded-xl h-11 px-3.5 text-sm text-slate-900 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all">
-                        <option>1 - 20 employees</option>
-                        <option>21 - 100 employees</option>
-                        <option>101 - 500 employees</option>
-                        <option>500+ enterprise</option>
-                      </select>
+                      <label
+                        htmlFor="home-last-name"
+                        className="block text-xs font-semibold text-[#18211F] mb-1.5"
+                      >
+                        Last Name
+                      </label>
+                      <input
+                        id="home-last-name"
+                        type="text"
+                        value={formData.lastName}
+                        onChange={(e) => handleFieldChange('lastName', e.target.value)}
+                        aria-invalid={Boolean(formErrors.lastName)}
+                        aria-describedby={formErrors.lastName ? 'home-last-name-error' : undefined}
+                        placeholder="Nair"
+                        className={`w-full h-11 px-3.5 rounded-[8px] border bg-white text-sm text-[#18211F] placeholder:text-[#52605C]/70 focus:outline-none transition-colors ${
+                          formErrors.lastName
+                            ? 'border-[#BA1A1A] focus:border-[#BA1A1A]'
+                            : 'border-[#D8E0DD] focus:border-[#00695C]'
+                        }`}
+                      />
+                      {formErrors.lastName && (
+                        <p
+                          id="home-last-name-error"
+                          role="alert"
+                          className="mt-1.5 text-xs text-[#BA1A1A] flex items-center gap-1"
+                        >
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{formErrors.lastName}</span>
+                        </p>
+                      )}
                     </div>
-                    <button 
-                      type="submit" 
-                      className="w-full min-h-[44px] h-12 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white font-bold text-base transition-colors shadow-2xs mt-2"
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="home-work-email"
+                      className="block text-xs font-semibold text-[#18211F] mb-1.5"
                     >
-                       Request Live Demo
-                    </button>
-                 </form>
-              </div>
-           </div>
+                      Work Email
+                    </label>
+                    <input
+                      id="home-work-email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => handleFieldChange('email', e.target.value)}
+                      aria-invalid={Boolean(formErrors.email)}
+                      aria-describedby={formErrors.email ? 'home-work-email-error' : undefined}
+                      placeholder="priya@company.com"
+                      className={`w-full h-11 px-3.5 rounded-[8px] border bg-white text-sm text-[#18211F] placeholder:text-[#52605C]/70 focus:outline-none transition-colors ${
+                        formErrors.email
+                          ? 'border-[#BA1A1A] focus:border-[#BA1A1A]'
+                          : 'border-[#D8E0DD] focus:border-[#00695C]'
+                      }`}
+                    />
+                    {formErrors.email && (
+                      <p
+                        id="home-work-email-error"
+                        role="alert"
+                        className="mt-1.5 text-xs text-[#BA1A1A] flex items-center gap-1"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{formErrors.email}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="home-company-size"
+                      className="block text-xs font-semibold text-[#18211F] mb-1.5"
+                    >
+                      Team Size
+                    </label>
+                    <select
+                      id="home-company-size"
+                      value={formData.companySize}
+                      onChange={(e) => handleFieldChange('companySize', e.target.value)}
+                      className="w-full h-11 px-3.5 rounded-[8px] border border-[#D8E0DD] bg-white text-sm text-[#18211F] focus:outline-none focus:border-[#00695C] transition-colors"
+                    >
+                      {COMPANY_SIZE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full min-h-[44px] h-11 rounded-[8px] bg-[#00695C] hover:bg-[#005449] text-white font-semibold text-sm transition-colors cursor-pointer mt-2"
+                  >
+                    Request Live Demo
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
         </div>
       </section>
-
     </div>
   );
 }

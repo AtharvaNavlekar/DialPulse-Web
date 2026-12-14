@@ -1,78 +1,149 @@
-import { ShieldCheck, Smartphone, Check, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShieldCheck, CheckCircle2, XCircle, Smartphone } from 'lucide-react';
+import {
+  evaluateComplianceScenario,
+  type ComplianceScenarioId,
+} from '@/lib/workspacePreview';
+
+const SCENARIOS: Array<{ id: ComplianceScenarioId; label: string }> = [
+  { id: 'frequency_cap', label: 'Frequency Cap' },
+  { id: 'quiet_hours', label: 'Quiet Hours' },
+  { id: 'allowed', label: 'Permitted Call' },
+];
 
 export function ComplianceMockup() {
+  const [scenarioId, setScenarioId] = useState<ComplianceScenarioId>('frequency_cap');
+  const evaluation = evaluateComplianceScenario(scenarioId);
+
   return (
-    <div className="w-full bg-white rounded-2xl md:rounded-3xl p-5 md:p-8 border border-slate-200 shadow-[0_20px_50px_-15px_rgba(0,105,92,0.12)] relative z-10 overflow-hidden text-left">
-       <div className="relative z-10">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-             <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 border border-amber-200">
-                   <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                   <h3 className="text-slate-900 font-bold text-lg md:text-xl">Policy Engine Evaluation</h3>
-                   <div className="text-slate-400 text-xs font-mono font-medium">REQ_ID: #882-A491-00</div>
-                </div>
-             </div>
-             <div className="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 border border-rose-200">
-                <X className="w-3.5 h-3.5 text-rose-600" />
-                <span>Transmission Blocked</span>
-             </div>
+    <div className="w-full h-full bg-[#FFFFFF] rounded-[16px] border border-[#D8E0DD] flex flex-col overflow-hidden text-left">
+      {/* Header */}
+      <div className="px-5 py-4 border-b border-[#D8E0DD] bg-[#F7F9F8] flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-[10px] bg-[#D9F2EC] text-[#00695C] flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-[#18211F] font-display font-bold text-base sm:text-lg leading-tight">
+              Policy Engine Evaluation
+            </h3>
+            <p className="text-xs text-[#52605C]">
+              Deterministic pre-dispatch enforcement · Test a scenario
+            </p>
+          </div>
+        </div>
+
+        {/* Interactive Scenario Switcher */}
+        <div
+          role="tablist"
+          aria-label="Compliance scenarios"
+          className="inline-flex items-center p-0.5 rounded-[8px] bg-[#E5ECE9] border border-[#D8E0DD]"
+        >
+          {SCENARIOS.map((sc) => {
+            const active = scenarioId === sc.id;
+            return (
+              <button
+                key={sc.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setScenarioId(sc.id)}
+                className={`px-2.5 py-1 rounded-[6px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  active ? 'bg-white text-[#00695C]' : 'text-[#52605C] hover:text-[#18211F]'
+                }`}
+              >
+                {sc.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Request Summary & Outcome */}
+      <div className="p-5 space-y-4 flex-1">
+        <div className="rounded-[12px] border border-[#D8E0DD] bg-[#F7F9F8] p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-8 h-8 rounded-[8px] bg-white border border-[#D8E0DD] flex items-center justify-center text-[#52605C] shrink-0">
+              <Smartphone className="w-4 h-4" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-[#18211F] truncate">
+                {evaluation.requestSummary}
+              </div>
+              <div className="text-[11px] font-mono text-[#52605C] tabular-nums">
+                Evaluated at {evaluation.timestamp}
+              </div>
+            </div>
           </div>
 
-          {/* Workflow Sequence */}
-          <div className="flex flex-col gap-3 relative">
-             {/* Step 1 */}
-             <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-3.5 md:p-4 flex flex-wrap sm:flex-nowrap items-center gap-3 shadow-2xs">
-                <div className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-500">
-                   <Smartphone className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                   <div className="text-xs md:text-sm font-bold text-slate-900">Agent Initiates Contact</div>
-                   <div className="text-xs text-slate-500 font-medium">Outbound SMS to +1 (555) 019-4822</div>
-                </div>
-                <div className="text-xs font-mono font-bold text-slate-400 bg-white px-2 py-0.5 rounded border border-slate-200 shrink-0">14:02:11 PST</div>
-             </div>
-
-             {/* Step 2 */}
-             <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-3.5 md:p-4 flex flex-wrap sm:flex-nowrap items-center gap-3 shadow-2xs ml-1.5 sm:ml-4 md:ml-6 border-l-4 border-l-emerald-500">
-                <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
-                   <Check className="w-3.5 h-3.5" />
-                </div>
-                <div className="flex-1 min-w-0">
-                   <div className="text-xs md:text-sm font-bold text-slate-900">Consent & Registry Check</div>
-                   <div className="text-xs text-slate-500 font-medium">Contact verified opted-in via inbound form</div>
-                </div>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">Pass</span>
-             </div>
-
-             {/* Step 3 */}
-             <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-3.5 md:p-4 flex flex-wrap sm:flex-nowrap items-center gap-3 shadow-2xs ml-1.5 sm:ml-4 md:ml-6 border-l-4 border-l-emerald-500">
-                <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
-                   <Check className="w-3.5 h-3.5" />
-                </div>
-                <div className="flex-1 min-w-0">
-                   <div className="text-xs md:text-sm font-bold text-slate-900">Timezone Validation</div>
-                   <div className="text-xs text-slate-500 font-medium">Recipient local time: 17:02 EST (Permitted window)</div>
-                </div>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">Pass</span>
-             </div>
-
-             {/* Step 4 (Failure) */}
-             <div className="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 md:p-4 flex flex-wrap sm:flex-nowrap items-center gap-3 shadow-2xs ml-1.5 sm:ml-4 md:ml-6 border-l-4 border-l-rose-500">
-                <div className="w-7 h-7 rounded-full bg-rose-100 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0">
-                   <X className="w-3.5 h-3.5" />
-                </div>
-                <div className="flex-1 min-w-0">
-                   <div className="text-xs md:text-sm font-bold text-rose-900">Frequency Limit Exceeded</div>
-                   <div className="text-xs text-rose-700 font-medium mt-0.5">
-                      Rule <span className="font-mono font-bold bg-rose-100 px-1 py-0.2 rounded">MAX_MSG_24H</span>: Already reached 2 contacts today.
-                   </div>
-                </div>
-                <span className="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full shrink-0">Blocked</span>
-             </div>
+          <div
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-[6px] border whitespace-nowrap shrink-0 ${
+              evaluation.outcome === 'allowed'
+                ? 'bg-[#D1FAE5] text-[#064E3B] border-[#047857]/25'
+                : 'bg-[#FFDAD6] text-[#410002] border-[#BA1A1A]/25'
+            }`}
+          >
+            {evaluation.outcome === 'allowed' ? (
+              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            <span>{evaluation.outcomeLabel}</span>
           </div>
-       </div>
+        </div>
+
+        {/* Hairline-Divided Evaluation Steps (Zero thick border-l-4 stripes) */}
+        <div className="rounded-[12px] border border-[#D8E0DD] divide-y divide-[#E5ECE9] overflow-hidden">
+          {evaluation.steps.map((step) => {
+            const isBlocked = step.status === 'blocked';
+            return (
+              <div
+                key={step.id}
+                className={`p-3.5 flex items-start justify-between gap-3 ${
+                  isBlocked ? 'bg-[#FFDAD6]/35' : 'bg-white'
+                }`}
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  {isBlocked ? (
+                    <XCircle
+                      className="w-4 h-4 text-[#BA1A1A] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <CheckCircle2
+                      className="w-4 h-4 text-[#047857] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <div
+                      className={`text-xs font-semibold ${
+                        isBlocked ? 'text-[#410002]' : 'text-[#18211F]'
+                      }`}
+                    >
+                      {step.title}
+                    </div>
+                    <p
+                      className={`text-xs mt-0.5 leading-relaxed ${
+                        isBlocked ? 'text-[#7F1D1D]' : 'text-[#52605C]'
+                      }`}
+                    >
+                      {step.detail}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`text-[11px] font-mono font-semibold shrink-0 ${
+                    isBlocked ? 'text-[#BA1A1A]' : 'text-[#047857]'
+                  }`}
+                >
+                  {isBlocked ? 'Blocked' : 'Passed'}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

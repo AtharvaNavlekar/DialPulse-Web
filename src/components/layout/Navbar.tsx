@@ -5,11 +5,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X, Calendar } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/components/common/Logo';
 import { headerNavigation } from '@/config/navigation';
-import { FloatingNav } from '@/components/ui/floating-navbar';
 import { DesktopDropdown, type OpenMenuType } from '@/components/layout/DesktopDropdown';
 import { MobileDrawer } from '@/components/layout/MobileDrawer';
 
@@ -18,22 +17,17 @@ export function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const location = useLocation();
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
 
-  // Close menus on route changes
   useEffect(() => {
     setOpenMenu(null);
     setIsMobileOpen(false);
   }, [location.pathname]);
 
-  // Click & touch outside listener
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent | TouchEvent) => {
-      if (
-        navContainerRef.current &&
-        !navContainerRef.current.contains(event.target as Node)
-      ) {
+      if (navContainerRef.current && !navContainerRef.current.contains(event.target as Node)) {
         setOpenMenu(null);
       }
     };
@@ -45,16 +39,12 @@ export function Navbar() {
     };
   }, []);
 
-  // Cleanup timeout on unmount
   useEffect(() => {
     return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
 
-  // Keyboard accessibility: Escape closes dropdown and mobile drawer
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -66,7 +56,6 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Viewport resize: automatically close mobile drawer if screen widens to desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
@@ -77,11 +66,8 @@ export function Navbar() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Hover handlers with brief intent grace period
   const handleMouseEnter = (menu: OpenMenuType) => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setOpenMenu(menu);
   };
 
@@ -91,258 +77,192 @@ export function Navbar() {
     }, 160);
   };
 
-  // Active state evaluation
   const isProductActive =
     location.pathname === '/product' || location.pathname.startsWith('/features');
-
   const isSolutionsActive =
     location.pathname === '/solutions' || location.pathname.startsWith('/solutions');
-
   const isResourcesActive =
     location.pathname === '/resources' ||
     location.pathname.startsWith('/resources') ||
     location.pathname === '/faq' ||
     location.pathname.startsWith('/faq') ||
-    location.pathname === '/security' ||
-    location.pathname.startsWith('/security') ||
     location.pathname === '/blog' ||
-    location.pathname.startsWith('/blog') ||
     location.pathname === '/guides' ||
-    location.pathname.startsWith('/guides') ||
     location.pathname === '/case-studies' ||
-    location.pathname.startsWith('/case-studies') ||
-    location.pathname === '/compare' ||
-    location.pathname.startsWith('/compare');
-
+    location.pathname === '/compare';
   const isPricingActive = location.pathname === '/pricing';
+  const isSecurityActive = location.pathname === '/security';
 
   return (
-    <div ref={navContainerRef}>
-      <FloatingNav
-        isMenuOpen={Boolean(openMenu || isMobileOpen)}
-        dropdown={
-          <>
-            <DesktopDropdown
-              openMenu={openMenu}
-              setOpenMenu={setOpenMenu}
-              handleMouseEnter={handleMouseEnter}
-              handleMouseLeave={handleMouseLeave}
-            />
-            <MobileDrawer
-              isOpen={isMobileOpen}
-              onClose={() => setIsMobileOpen(false)}
-            />
-          </>
-        }
-      >
-        {/* Top Header Row (Compact & Balanced) */}
-        <div className="flex items-center justify-between gap-4 lg:gap-8 h-14 px-3.5 sm:px-5 lg:px-6 w-full">
-          {/* 1. Brand Logo */}
-          <div className="flex items-center shrink-0 whitespace-nowrap">
+    <div ref={navContainerRef} className="sticky top-0 z-50 w-full">
+      <header className="w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="flex items-center justify-between gap-8 h-14 lg:h-16">
+            {/* Zone 1: Single-line Brand Wordmark */}
             <Logo size="md" variant="light" />
-          </div>
 
-          {/* 2. Primary Navigation Links: Product, Solutions, Resources, Pricing */}
-          <nav
-            className="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0"
-            aria-label="Main Navigation"
-            onMouseLeave={handleMouseLeave}
-          >
-            {/* Product Trigger */}
-            <button
-              type="button"
-              id="product-menu-button"
-              aria-expanded={openMenu === 'product'}
-              aria-haspopup="true"
-              aria-controls="product-dropdown-panel"
-              aria-current={isProductActive ? 'page' : undefined}
-              onMouseEnter={() => handleMouseEnter('product')}
-              onClick={() => setOpenMenu(openMenu === 'product' ? null : 'product')}
-              className={cn(
-                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight cursor-pointer',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
-                openMenu === 'product'
-                  ? 'bg-teal-50/90 text-[#00695C] font-semibold'
-                  : isProductActive
-                  ? 'bg-teal-50/50 text-[#00695C] font-semibold hover:bg-teal-50/70'
-                  : 'font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/60'
-              )}
+            {/* Zone 2: Concise Single-line Navigation Links */}
+            <nav
+              className="hidden lg:flex items-center gap-1.5 min-w-0"
+              aria-label="Main Navigation"
+              onMouseLeave={handleMouseLeave}
             >
-              <span>{headerNavigation.product.title}</span>
-              <ChevronDown
+              <button
+                type="button"
+                id="product-menu-button"
+                aria-expanded={openMenu === 'product'}
+                aria-haspopup="true"
+                aria-controls="product-dropdown-panel"
+                aria-current={isProductActive ? 'page' : undefined}
+                onMouseEnter={() => handleMouseEnter('product')}
+                onClick={() => setOpenMenu(openMenu === 'product' ? null : 'product')}
                 className={cn(
-                  'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
-                  openMenu === 'product'
-                    ? 'rotate-180 text-[#00695C]'
-                    : isProductActive
-                    ? 'text-[#00695C]'
-                    : 'text-slate-400 group-hover:text-slate-600'
+                  'group inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                  openMenu === 'product' || isProductActive
+                    ? 'bg-[#D9F2EC] text-[#00695C] font-semibold'
+                    : 'font-medium text-[#52605C] hover:text-[#18211F] hover:bg-[#F1F5F3]'
                 )}
-                aria-hidden="true"
-              />
-              {openMenu === 'product' && (
-                <span
-                  className="absolute -bottom-1 left-3 right-3 h-0.5 bg-[#00695C] rounded-full"
+              >
+                <span>{headerNavigation.product.title}</span>
+                <ChevronDown
+                  className={cn(
+                    'w-3.5 h-3.5 transition-transform duration-150 shrink-0',
+                    openMenu === 'product' ? 'rotate-180 text-[#00695C]' : 'opacity-70'
+                  )}
                   aria-hidden="true"
                 />
-              )}
-            </button>
+              </button>
 
-            {/* Solutions Trigger */}
-            <button
-              type="button"
-              id="solutions-menu-button"
-              aria-expanded={openMenu === 'solutions'}
-              aria-haspopup="true"
-              aria-controls="solutions-dropdown-panel"
-              aria-current={isSolutionsActive ? 'page' : undefined}
-              onMouseEnter={() => handleMouseEnter('solutions')}
-              onClick={() => setOpenMenu(openMenu === 'solutions' ? null : 'solutions')}
-              className={cn(
-                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight cursor-pointer',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
-                openMenu === 'solutions'
-                  ? 'bg-teal-50/90 text-[#00695C] font-semibold'
-                  : isSolutionsActive
-                  ? 'bg-teal-50/50 text-[#00695C] font-semibold hover:bg-teal-50/70'
-                  : 'font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/60'
-              )}
-            >
-              <span>{headerNavigation.solutions.title}</span>
-              <ChevronDown
+              <button
+                type="button"
+                id="solutions-menu-button"
+                aria-expanded={openMenu === 'solutions'}
+                aria-haspopup="true"
+                aria-controls="solutions-dropdown-panel"
+                aria-current={isSolutionsActive ? 'page' : undefined}
+                onMouseEnter={() => handleMouseEnter('solutions')}
+                onClick={() => setOpenMenu(openMenu === 'solutions' ? null : 'solutions')}
                 className={cn(
-                  'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
-                  openMenu === 'solutions'
-                    ? 'rotate-180 text-[#00695C]'
-                    : isSolutionsActive
-                    ? 'text-[#00695C]'
-                    : 'text-slate-400 group-hover:text-slate-600'
+                  'group inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                  openMenu === 'solutions' || isSolutionsActive
+                    ? 'bg-[#D9F2EC] text-[#00695C] font-semibold'
+                    : 'font-medium text-[#52605C] hover:text-[#18211F] hover:bg-[#F1F5F3]'
                 )}
-                aria-hidden="true"
-              />
-              {openMenu === 'solutions' && (
-                <span
-                  className="absolute -bottom-1 left-3 right-3 h-0.5 bg-[#00695C] rounded-full"
+              >
+                <span>{headerNavigation.solutions.title}</span>
+                <ChevronDown
+                  className={cn(
+                    'w-3.5 h-3.5 transition-transform duration-150 shrink-0',
+                    openMenu === 'solutions' ? 'rotate-180 text-[#00695C]' : 'opacity-70'
+                  )}
                   aria-hidden="true"
                 />
-              )}
-            </button>
+              </button>
 
-            {/* Resources Trigger */}
-            <button
-              type="button"
-              id="resources-menu-button"
-              aria-expanded={openMenu === 'resources'}
-              aria-haspopup="true"
-              aria-controls="resources-dropdown-panel"
-              aria-current={isResourcesActive ? 'page' : undefined}
-              onMouseEnter={() => handleMouseEnter('resources')}
-              onClick={() => setOpenMenu(openMenu === 'resources' ? null : 'resources')}
-              className={cn(
-                'group relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight cursor-pointer',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
-                openMenu === 'resources'
-                  ? 'bg-teal-50/90 text-[#00695C] font-semibold'
-                  : isResourcesActive
-                  ? 'bg-teal-50/50 text-[#00695C] font-semibold hover:bg-teal-50/70'
-                  : 'font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/60'
-              )}
-            >
-              <span>{headerNavigation.resources.title}</span>
-              <ChevronDown
+              <button
+                type="button"
+                id="resources-menu-button"
+                aria-expanded={openMenu === 'resources'}
+                aria-haspopup="true"
+                aria-controls="resources-dropdown-panel"
+                aria-current={isResourcesActive ? 'page' : undefined}
+                onMouseEnter={() => handleMouseEnter('resources')}
+                onClick={() => setOpenMenu(openMenu === 'resources' ? null : 'resources')}
                 className={cn(
-                  'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
-                  openMenu === 'resources'
-                    ? 'rotate-180 text-[#00695C]'
-                    : isResourcesActive
-                    ? 'text-[#00695C]'
-                    : 'text-slate-400 group-hover:text-slate-600'
+                  'group inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                  openMenu === 'resources' || isResourcesActive
+                    ? 'bg-[#D9F2EC] text-[#00695C] font-semibold'
+                    : 'font-medium text-[#52605C] hover:text-[#18211F] hover:bg-[#F1F5F3]'
                 )}
-                aria-hidden="true"
-              />
-              {openMenu === 'resources' && (
-                <span
-                  className="absolute -bottom-1 left-3 right-3 h-0.5 bg-[#00695C] rounded-full"
+              >
+                <span>{headerNavigation.resources.title}</span>
+                <ChevronDown
+                  className={cn(
+                    'w-3.5 h-3.5 transition-transform duration-150 shrink-0',
+                    openMenu === 'resources' ? 'rotate-180 text-[#00695C]' : 'opacity-70'
+                  )}
                   aria-hidden="true"
                 />
-              )}
-            </button>
+              </button>
 
-            {/* Direct Pricing Link */}
-            <Link
-              to={headerNavigation.pricing.href}
-              aria-current={isPricingActive ? 'page' : undefined}
-              onMouseEnter={() => setOpenMenu(null)}
-              className={cn(
-                'px-3 py-1.5 rounded-xl text-sm whitespace-nowrap shrink-0 transition-colors tracking-tight',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30 focus-visible:ring-offset-1',
-                isPricingActive
-                  ? 'bg-teal-50/50 text-[#00695C] font-semibold hover:bg-teal-50/70'
-                  : 'font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/60'
-              )}
-            >
-              {headerNavigation.pricing.label}
-            </Link>
-          </nav>
+              <Link
+                to="/security"
+                aria-current={isSecurityActive ? 'page' : undefined}
+                onMouseEnter={() => setOpenMenu(null)}
+                className={cn(
+                  'px-3 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors',
+                  isSecurityActive
+                    ? 'bg-[#D9F2EC] text-[#00695C] font-semibold'
+                    : 'font-medium text-[#52605C] hover:text-[#18211F] hover:bg-[#F1F5F3]'
+                )}
+              >
+                Security
+              </Link>
 
-          {/* 3. Action Group: Sign In + Talk to DialPulse CTA */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <a
-              href="https://app.dialpulse.com/login"
-              className="text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors px-2.5 py-1.5 rounded-lg hover:bg-slate-100/60 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/30"
-            >
-              Sign In
-            </a>
+              <Link
+                to={headerNavigation.pricing.href}
+                aria-current={isPricingActive ? 'page' : undefined}
+                onMouseEnter={() => setOpenMenu(null)}
+                className={cn(
+                  'px-3 py-2 rounded-[8px] text-sm whitespace-nowrap shrink-0 transition-colors',
+                  isPricingActive
+                    ? 'bg-[#D9F2EC] text-[#00695C] font-semibold'
+                    : 'font-medium text-[#52605C] hover:text-[#18211F] hover:bg-[#F1F5F3]'
+                )}
+              >
+                {headerNavigation.pricing.label}
+              </Link>
+            </nav>
 
-            <Link
-              to={headerNavigation.cta.href}
-              className={cn(
-                'inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl text-sm font-semibold tracking-normal whitespace-nowrap shrink-0 transition-all shadow-2xs hover:shadow-xs active:scale-[0.98]',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C] focus-visible:ring-offset-1',
-                location.pathname === '/contact'
-                  ? 'bg-[#004D40] text-white ring-2 ring-[#00695C]/30'
-                  : 'bg-[#00695C] hover:bg-[#004D40] text-white'
-              )}
-            >
-              <Calendar className="w-3.5 h-3.5 opacity-90 shrink-0" aria-hidden="true" />
-              <span>{headerNavigation.cta.label}</span>
-            </Link>
+            {/* Zone 3: Single Primary Action */}
+            <div className="hidden lg:flex items-center shrink-0">
+              <Link
+                to={headerNavigation.cta.href}
+                className={cn(
+                  'inline-flex items-center justify-center min-h-[40px] h-10 px-4 rounded-[8px] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors active:scale-[0.98]',
+                  location.pathname === '/contact'
+                    ? 'bg-[#004D40] text-white'
+                    : 'bg-[#00695C] hover:bg-[#005449] text-white'
+                )}
+              >
+                {headerNavigation.cta.label}
+              </Link>
+            </div>
+
+            {/* Mobile Toggle (Clean single icon button, >=44px target) */}
+            <div className="flex lg:hidden items-center gap-2 shrink-0">
+              <Link
+                to={headerNavigation.cta.href}
+                className="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-[8px] text-xs font-semibold bg-[#00695C] hover:bg-[#005449] text-white whitespace-nowrap shrink-0"
+              >
+                Contact
+              </Link>
+              <button
+                type="button"
+                id="mobile-nav-toggle"
+                onClick={() => {
+                  setIsMobileOpen(!isMobileOpen);
+                  setOpenMenu(null);
+                }}
+                className="w-11 h-11 flex items-center justify-center rounded-[8px] text-[#18211F] hover:bg-[#F1F5F3] transition-colors cursor-pointer shrink-0"
+                aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isMobileOpen}
+                aria-controls="mobile-nav-drawer"
+              >
+                {isMobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
 
-          {/* 4. Mobile & Tablet Navigation Controls */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
-            <Link
-              to={headerNavigation.cta.href}
-              className={cn(
-                'inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[42px] px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs transition-all active:scale-[0.98] whitespace-nowrap shrink-0',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/40 focus-visible:ring-offset-1',
-                location.pathname === '/contact'
-                  ? 'bg-[#004D40] text-white'
-                  : 'bg-[#00695C] hover:bg-[#004D40] text-white'
-              )}
-            >
-              <Calendar className="w-3.5 h-3.5 opacity-90 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">{headerNavigation.cta.label}</span>
-              <span className="sm:hidden">Contact</span>
-            </Link>
-
-            <button
-              type="button"
-              id="mobile-nav-toggle"
-              onClick={() => {
-                setIsMobileOpen(!isMobileOpen);
-                setOpenMenu(null);
-              }}
-              className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-950 hover:bg-slate-100/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00695C]/40 cursor-pointer shrink-0"
-              aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isMobileOpen}
-              aria-controls="mobile-nav-drawer"
-            >
-              {isMobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
+          <DesktopDropdown
+            openMenu={openMenu}
+            setOpenMenu={setOpenMenu}
+            handleMouseEnter={handleMouseEnter}
+            handleMouseLeave={handleMouseLeave}
+          />
+          <MobileDrawer isOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} />
         </div>
-      </FloatingNav>
+      </header>
     </div>
   );
 }

@@ -1,4 +1,6 @@
-export type EventName = 
+import { dispatchMarketingEvent } from '@/lib/centralCrm/client';
+
+export type EventName =
   | 'page_view'
   | 'hero_cta_click'
   | 'feature_view'
@@ -15,10 +17,6 @@ export type EventName =
   | 'login_click'
   | 'signup_click';
 
-export function trackEvent(eventName: EventName, properties?: Record<string, any>) {
-  // In a production environment, this would integrate with Google Analytics, Plausible, etc.
-  // For the AI Studio preview, we just log to the console safely.
-  if (process.env.NODE_ENV !== 'production') {
-    console.log(`[Analytics Track]: ${eventName}`, properties);
-  }
+export function trackEvent(eventName: EventName, properties?: Record<string, unknown>) {
+  void dispatchMarketingEvent(eventName, properties);
 }

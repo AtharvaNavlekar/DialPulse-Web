@@ -38,7 +38,7 @@ export default function Pricing() {
   };
 
   return (
-    <div className="w-full bg-[#F8FAFC] min-h-screen text-slate-900 selection:bg-[#00695C] selection:text-white">
+    <div className="w-full bg-[#F7F9F8] min-h-screen text-[#18211F] selection:bg-[#00695C] selection:text-white">
       {/* 1. LIGHT HERO */}
       <PricingHero />
 
@@ -46,17 +46,16 @@ export default function Pricing() {
       <PricingValueBanner />
 
       {/* 3. LIGHT PRICING & PLAN CARDS */}
-      <section id="pricing-plans" className="py-12 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto space-y-10">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#00695C] bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+      <section id="pricing-plans" className="py-12 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#F7F9F8] border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#00695C]">
               Commercial Tiers
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-slate-900 tracking-tight">
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-[#18211F] tracking-tight">
               Transparent, per-seat platform plans.
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#52605C] text-sm sm:text-base leading-relaxed">
               Scale seats effortlessly as your calling operation expands. All commercial terms reflect verified telephony, database isolation, and compliance capabilities.
             </p>
 

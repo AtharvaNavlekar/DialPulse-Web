@@ -3,65 +3,94 @@ import { PipelineMockup } from '@/components/marketing/mockups/PipelineMockup';
 import { OmnichannelMockup } from '@/components/marketing/mockups/OmnichannelMockup';
 import { AnalyticsMockup } from '@/components/marketing/mockups/AnalyticsMockup';
 import { ComplianceMockup } from '@/components/marketing/mockups/ComplianceMockup';
-import { AIMockup } from '@/components/marketing/mockups/AIMockup';
+
+const CAPABILITIES = [
+  {
+    num: '01.',
+    title: 'Leads & Pipeline',
+    desc: 'Role-scoped lead lists and Kanban boards with keyboard-accessible stage updates and estimated deal values.',
+  },
+  {
+    num: '02.',
+    title: 'Calling & Dispositions',
+    desc: 'In-browser call logging with structured dispositions, callback reminders, and automated compliance verification.',
+  },
+  {
+    num: '03.',
+    title: 'Messages Inbox',
+    desc: 'Unified customer conversations and call timelines in one tenant-isolated workspace with opt-out safeguards.',
+  },
+  {
+    num: '04.',
+    title: 'Reports & Intelligence',
+    desc: 'Tabular pipeline snapshots, period comparisons, and bar-or-table reporting scoped to each role.',
+  },
+  {
+    num: '05.',
+    title: 'Compliance Engine',
+    desc: 'Pre-dispatch evaluation for DNC registries, TRAI quiet-hour cutoffs, and rolling 24-hour frequency caps.',
+  },
+];
 
 export function FeatureIndex() {
   const [activeTab, setActiveTab] = useState(0);
-  
-  const features = [
-    { num: '01', title: 'Leads & Pipeline', desc: 'Centralized multi-stage pipelines with automatic deal value tracking.', color: 'text-[#00695C]' },
-    { num: '02', title: 'Calling & History', desc: 'Native WebRTC softphone with click-to-call and verified recordings.', color: 'text-blue-700' },
-    { num: '03', title: 'Omnichannel Inbox', desc: 'Unified WhatsApp, SMS, and email threads in one customer timeline.', color: 'text-teal-700' },
-    { num: '04', title: 'Analytics & Reports', desc: 'Real-time conversion velocity, connect rates, and agent metrics.', color: 'text-indigo-700' },
-    { num: '05', title: 'Compliance Engine', desc: 'Automated DNC registries, quiet hours, and frequency caps.', color: 'text-emerald-700' },
-  ];
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
-       <div className="w-full lg:w-4/12 min-w-0 flex flex-col gap-2.5">
-          {features.map((feat, i) => {
-            const isActive = activeTab === i;
-            return (
-              <button 
-                key={i} 
-                onClick={() => setActiveTab(i)}
-                className={`w-full min-w-0 min-h-[44px] text-left p-4 md:p-5 rounded-2xl transition-all duration-200 border cursor-pointer ${
-                  isActive 
-                    ? 'bg-teal-50/70 border-teal-200 shadow-2xs' 
-                    : 'bg-white/60 border-slate-200/60 hover:bg-slate-50 hover:border-slate-300'
-                }`}
-              >
-                 <div className="flex items-center gap-3 mb-1">
-                    <span className={`font-mono text-xs font-bold shrink-0 ${isActive ? 'text-[#00695C]' : 'text-slate-400'}`}>
-                      {feat.num}
-                    </span>
-                    <h3 className={`text-base md:text-lg font-display font-bold ${isActive ? 'text-slate-900' : 'text-slate-700'}`}>
-                      {feat.title}
-                    </h3>
-                 </div>
-                 {isActive && (
-                   <p className="text-xs md:text-sm text-slate-600 ml-0 sm:ml-7 animate-fade-in leading-relaxed">
-                     {feat.desc}
-                   </p>
-                 )}
-              </button>
-            );
-          })}
-       </div>
-       <div className="w-full lg:w-8/12 min-w-0 lg:h-[580px] relative">
-          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 0 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
-            <PipelineMockup />
-          </div>
-          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 1 || activeTab === 2 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
-            <OmnichannelMockup />
-          </div>
-          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 3 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
-            <AnalyticsMockup />
-          </div>
-          <div className={`transition-opacity duration-300 lg:absolute lg:inset-0 ${activeTab === 4 ? 'block opacity-100 z-10' : 'hidden lg:block lg:opacity-0 lg:z-0 lg:pointer-events-none'}`}>
-            <ComplianceMockup />
-          </div>
-       </div>
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      {/* Left Navigation List */}
+      <div
+        role="tablist"
+        aria-label="Platform capabilities"
+        className="lg:col-span-4 flex flex-col gap-2 min-w-0"
+      >
+        {CAPABILITIES.map((feat, i) => {
+          const isActive = activeTab === i;
+          return (
+            <button
+              key={feat.num}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveTab(i)}
+              className={`w-full min-h-[44px] text-left p-4 rounded-[12px] border transition-colors duration-150 cursor-pointer ${
+                isActive
+                  ? 'bg-[#D9F2EC]/65 border-[#00695C]/40'
+                  : 'bg-[#FFFFFF] border-[#D8E0DD] hover:bg-[#F7F9F8]'
+              }`}
+            >
+              <div className="flex items-baseline gap-2.5">
+                <span
+                  className={`font-mono text-xs font-semibold tabular-nums shrink-0 ${
+                    isActive ? 'text-[#00695C]' : 'text-[#52605C]'
+                  }`}
+                >
+                  {feat.num}
+                </span>
+                <h3
+                  className={`text-sm sm:text-base font-display font-bold tracking-tight ${
+                    isActive ? 'text-[#00201B]' : 'text-[#18211F]'
+                  }`}
+                >
+                  {feat.title}
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-[#52605C] mt-1.5 leading-relaxed pl-7">
+                {feat.desc}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Right Interactive Preview Surface */}
+      <div className="lg:col-span-8 min-w-0 flex">
+        <div className="w-full min-h-[440px]">
+          {activeTab === 0 && <PipelineMockup />}
+          {(activeTab === 1 || activeTab === 2) && <OmnichannelMockup />}
+          {activeTab === 3 && <AnalyticsMockup />}
+          {activeTab === 4 && <ComplianceMockup />}
+        </div>
+      </div>
     </div>
   );
 }

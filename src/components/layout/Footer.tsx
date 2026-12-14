@@ -38,14 +38,14 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#0B1311] text-slate-300 relative border-t border-slate-800/80">
+    <footer className="w-full bg-[#0B100E] text-[#AFBBB7] relative border-t border-[#34403C]">
       {/* LAYER 1: CTA PANEL */}
       <FooterCTA />
 
       {/* LAYER 2: FOOTER DIRECTORY */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-14 sm:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-14 sm:pb-12">
         {/* Desktop 5-Column Grid Layout (visible on lg+) */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-8 xl:gap-12 pb-14 border-b border-slate-800/80">
+        <div className="hidden lg:grid lg:grid-cols-12 gap-8 xl:gap-12 pb-14 border-b border-[#34403C]">
           {/* Column 1: BRAND AREA (span 4 columns) */}
           <div className="lg:col-span-4 space-y-5 pr-4">
             <div className="flex items-center gap-3">
@@ -53,10 +53,10 @@ export function Footer() {
             </div>
 
             <div className="space-y-2.5">
-              <div className="text-sm font-semibold text-white tracking-tight">
+              <div className="text-sm font-semibold text-[#F1F5F3] tracking-tight">
                 {brandArea.tagline}
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
+              <p className="text-xs text-[#AFBBB7] leading-relaxed max-w-sm">
                 {brandArea.description}
               </p>
             </div>
@@ -67,10 +67,10 @@ export function Footer() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs font-semibold text-slate-200 hover:text-[#80D5C4] hover:border-teal-800/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80D5C4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1311]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#171D1B] border border-[#34403C] text-xs font-semibold text-[#F1F5F3] hover:text-[#80D5C4] hover:border-[#80D5C4]/50 transition-colors"
                 >
                   <span>{link.label}</span>
-                  <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                  <ArrowRight className="w-3 h-3 text-[#AFBBB7]" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -448,17 +448,24 @@ export function Footer() {
         </div>
 
         {/* LAYER 3: LEGAL BOTTOM BAR */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono text-center sm:text-left">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#AFBBB7] font-mono text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2">
             {legalBottomBar.links.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className="py-1 hover:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#80D5C4] rounded-sm"
+                className="py-1 hover:text-[#80D5C4] transition-colors rounded-sm"
               >
                 {item.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('dialpulse_open_cookie_preferences'))}
+              className="py-1 hover:text-[#80D5C4] transition-colors rounded-sm cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
           </div>
 
           <div>

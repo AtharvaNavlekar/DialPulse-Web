@@ -97,14 +97,13 @@ export function DesktopDropdown({
             onMouseEnter={() => handleMouseEnter(openMenu)}
             onMouseLeave={handleMouseLeave}
             className={cn(
-              'relative -mt-px w-full pointer-events-auto',
-              'rounded-b-2xl rounded-t-xl border border-slate-200/90',
-              'bg-white/95 backdrop-blur-2xl',
-              'shadow-[0_24px_50px_-12px_rgba(15,23,42,0.12),0_6px_20px_-4px_rgba(0,0,0,0.04)]',
+              'relative mt-1.5 w-full pointer-events-auto',
+              'rounded-[14px] border border-[#D8E0DD]',
+              'bg-[#FFFFFF]',
+              'shadow-[0_16px_36px_-10px_rgba(24,33,31,0.12),0_4px_12px_-2px_rgba(24,33,31,0.05)]',
               'overflow-hidden px-5 py-4.5 sm:px-6 sm:py-5',
-              // Seamless hover bridge to eliminate any potential cursor dead zones
+              // Seamless hover bridge to eliminate cursor dead zones
               "before:content-[''] before:absolute before:-top-3 before:inset-x-0 before:h-3 before:pointer-events-auto",
-              // Content-proportional sensible maximum widths
               openMenu === 'product' && 'max-w-[min(calc(100vw-32px),_760px)]',
               openMenu === 'solutions' && 'max-w-[min(calc(100vw-32px),_880px)]',
               openMenu === 'resources' && 'max-w-[min(calc(100vw-32px),_700px)]'

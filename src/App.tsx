@@ -3,7 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { warmTransientVisitorContext } from '@/lib/fingerprint/fingerprintService';
+import { trackEvent } from '@/lib/analytics';
 import { Layout } from '@/components/layout/Layout';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import Home from '@/pages/Home';
@@ -26,10 +29,30 @@ import LeadManagementFeature from '@/pages/LeadManagementFeature';
 import ComingSoonPage from '@/pages/ComingSoonPage';
 import NotFound from '@/pages/NotFound';
 
+function RouteTelemetryTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    warmTransientVisitorContext();
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      trackEvent('page_view', {
+        pathname: location.pathname,
+      });
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [location.pathname, location.search]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <RouteTelemetryTracker />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />

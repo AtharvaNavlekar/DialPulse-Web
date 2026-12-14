@@ -24,85 +24,63 @@ export default function Product() {
     <div className="flex flex-col bg-white w-full max-w-full overflow-x-clip">
       
       {/* 1. HERO SECTION: DEFINING DIALPULSE AS AN OPERATING PLATFORM */}
-      <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 md:pt-14 md:pb-20 overflow-hidden bg-slate-50/70 border-b border-slate-200/80">
-        <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,rgba(0,105,92,0.07),transparent_65%)] pointer-events-none" />
-        
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          {/* Status & Category Eyebrows */}
-          <div className="flex flex-wrap items-center gap-3 mb-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-mono font-bold text-[#00695C] uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              MULTI-TENANT CRM SAAS PLATFORM
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-xs font-mono font-semibold text-[#00695C]">
-              <Lock className="w-3.5 h-3.5 shrink-0" />
-              <span>TENANT ISOLATION [IMPLEMENTED]</span>
-            </div>
-          </div>
+      <section className="relative pt-10 pb-14 sm:pt-14 sm:pb-18 overflow-hidden bg-[#F7F9F8] border-b border-[#D8E0DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <p className="text-xs font-mono font-semibold text-[#00695C] tracking-wider uppercase mb-3">
+            Multi-Tenant CRM Platform · Tenant Isolation Enforced
+          </p>
 
           <div className="max-w-4xl">
-            <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-display font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+            <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-display font-extrabold text-[#18211F] tracking-tight leading-[1.08]">
               The complete communication & sales operating platform.
             </h1>
-            
-            <p className="text-base sm:text-lg text-slate-600 mt-5 leading-relaxed font-normal max-w-3xl">
-              DialPulse is not merely a contact database. It is a multi-tenant operating layer that synchronizes lead ingestion, in-browser WebRTC softphone calling, omnichannel messaging, and team hierarchy under automated compliance guardrails and tenant-isolated AI.
+
+            <p className="text-base sm:text-lg text-[#52605C] mt-5 leading-relaxed font-normal max-w-3xl">
+              DialPulse is a multi-tenant operating layer that synchronizes lead ingestion, in-browser calling, Messages, and team hierarchy under automated compliance guardrails and role-scoped visibility.
             </p>
           </div>
 
-          {/* Quick Pillar Highlights Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-8 pt-7 border-t border-slate-200/70">
-            <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs min-w-0">
-              <div className="text-xs font-mono uppercase text-slate-500 font-bold tracking-wider">Pillar 1</div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 font-display mt-0.5">Capture & Pipeline</div>
-              <div className="text-xs text-slate-500 mt-1">Custom lead schemas & Kanban</div>
+          {/* Quick Pillar Highlights Bar — Client-CRM Hairline Grid */}
+          <div className="mt-8 rounded-[14px] border border-[#D8E0DD] bg-white overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E5ECE9]">
+            <div className="p-4 sm:p-5 min-w-0">
+              <div className="text-[11px] font-mono text-[#00695C] font-semibold">01. Capture & Pipeline</div>
+              <div className="text-sm sm:text-base font-bold text-[#18211F] font-display mt-1">Custom lead schemas & Kanban</div>
             </div>
 
-            <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs min-w-0">
-              <div className="text-xs font-mono uppercase text-slate-500 font-bold tracking-wider">Pillar 2</div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 font-display mt-0.5">Communicate</div>
-              <div className="text-xs text-slate-500 mt-1">WebRTC voice & omnichannel queues</div>
+            <div className="p-4 sm:p-5 min-w-0 sm:border-l lg:border-l-0 border-[#E5ECE9]">
+              <div className="text-[11px] font-mono text-[#00695C] font-semibold">02. Communicate</div>
+              <div className="text-sm sm:text-base font-bold text-[#18211F] font-display mt-1">Call logging & Messages inbox</div>
             </div>
 
-            <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs min-w-0">
-              <div className="text-xs font-mono uppercase text-slate-500 font-bold tracking-wider">Pillar 3</div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 font-display mt-0.5">Manage & Supervise</div>
-              <div className="text-xs text-slate-500 mt-1">Multi-tier role boundaries (RBAC)</div>
+            <div className="p-4 sm:p-5 min-w-0 sm:border-t lg:border-t-0 border-[#E5ECE9]">
+              <div className="text-[11px] font-mono text-[#00695C] font-semibold">03. Supervise</div>
+              <div className="text-sm sm:text-base font-bold text-[#18211F] font-display mt-1">Role-based access boundaries</div>
             </div>
 
-            <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs min-w-0">
-              <div className="text-xs font-mono uppercase text-slate-500 font-bold tracking-wider">Pillar 4</div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 font-display mt-0.5">Comply & Protect</div>
-              <div className="text-xs text-slate-500 mt-1">DNC checks & timezone locks</div>
+            <div className="p-4 sm:p-5 min-w-0 sm:border-t sm:border-l lg:border-t-0 lg:border-l-0 border-[#E5ECE9]">
+              <div className="text-[11px] font-mono text-[#00695C] font-semibold">04. Comply & Audit</div>
+              <div className="text-sm sm:text-base font-bold text-[#18211F] font-display mt-1">DNC checks & quiet-hour locks</div>
             </div>
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3.5 mt-7">
+          <div className="flex flex-wrap items-center gap-3 mt-7">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-6 rounded-xl bg-[#00695C] hover:bg-[#004D40] text-white text-sm font-semibold tracking-normal transition-all shadow-xs hover:shadow-sm"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-6 rounded-[8px] bg-[#00695C] hover:bg-[#005449] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
             >
-              <Calendar className="w-4 h-4 shrink-0" />
+              <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Book Architecture Demo</span>
             </Link>
 
             <a
               href="#explorer"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-6 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-sm font-semibold border border-slate-200 transition-all shadow-2xs"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] h-11 px-6 rounded-[8px] bg-white hover:bg-[#F1F5F3] text-[#18211F] text-sm font-semibold border border-[#D8E0DD] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Explore Modules Below</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
-
-            <div className="ml-auto hidden lg:flex items-center gap-2 text-xs font-mono text-slate-500">
-              <Terminal className="w-3.5 h-3.5 text-[#00695C]" />
-              <span>Audit Version: 2026.1 • Product Truth Verified</span>
-            </div>
           </div>
-
         </div>
       </section>
 
