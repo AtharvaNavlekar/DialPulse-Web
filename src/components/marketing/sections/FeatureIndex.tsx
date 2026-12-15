@@ -32,8 +32,19 @@ const CAPABILITIES = [
   },
 ];
 
-export function FeatureIndex() {
-  const [activeTab, setActiveTab] = useState(0);
+interface FeatureIndexProps {
+  activeTab?: number;
+  onTabChange?: (index: number) => void;
+}
+
+export function FeatureIndex({ activeTab: controlledTab, onTabChange }: FeatureIndexProps = {}) {
+  const [internalTab, setInternalTab] = useState(0);
+  const activeTab = controlledTab ?? internalTab;
+
+  const handleSelectTab = (index: number) => {
+    setInternalTab(index);
+    onTabChange?.(index);
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
@@ -51,7 +62,7 @@ export function FeatureIndex() {
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => setActiveTab(i)}
+              onClick={() => handleSelectTab(i)}
               className={`w-full min-h-[44px] text-left p-4 rounded-[12px] border transition-colors duration-150 cursor-pointer ${
                 isActive
                   ? 'bg-[#D9F2EC]/65 border-[#00695C]/40'
