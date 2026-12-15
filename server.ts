@@ -17,9 +17,31 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = 3000;
+const DEFAULT_PORT = 3000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 const isProd = NODE_ENV === 'production';
+
+function resolveServerPort(rawPort: string | undefined, prodMode: boolean): number {
+  if (!prodMode) {
+    return DEFAULT_PORT;
+  }
+
+  if (rawPort === undefined || rawPort.trim() === '') {
+    return DEFAULT_PORT;
+  }
+
+  const trimmed = rawPort.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    throw new Error('Invalid PORT configuration: expected an integer between 1 and 65535.');
+  }
+
+  const parsed = Number.parseInt(trimmed, 10);
+  if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > 65535) {
+    throw new Error('Invalid PORT configuration: expected an integer between 1 and 65535.');
+  }
+
+  return parsed;
+}
 
 // Transient per-IP rate limiter (in memory only — never stores visitor profiles or PII)
 const RATE_WINDOW_MS = 60_000;
@@ -87,6 +109,7 @@ async function forwardToCentralCrm(options: {
 }
 
 async function startServer() {
+  const port = resolveServerPort(process.env.PORT, isProd);
   const app = express();
   const httpServer = http.createServer(app);
   app.set('trust proxy', 1);
@@ -190,8 +213,8 @@ async function startServer() {
     });
   }
 
-  httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`[DialPulse Marketing Relay] Listening on http://0.0.0.0:${PORT}`);
+  httpServer.listen(port, '0.0.0.0', () => {
+    console.log(`[DialPulse Marketing Relay] Listening on http://0.0.0.0:${port}`);
   });
 }
 
