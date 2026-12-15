@@ -199,8 +199,28 @@ export function HomeLifecycleSection() {
   };
 
   return (
-    <section className="py-20 sm:py-24 lg:py-28 bg-[#F7F9F8] border-b border-[#D8E0DD]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+    <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28 bg-[#F7F9F8] border-b border-[#D8E0DD]">
+      {/* Layer 1: Supplied Operational Lifecycle Atmospheric Wave Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <img
+          src="/assets/backgrounds/workflow-bg.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-bottom opacity-85 sm:opacity-100 select-none"
+        />
+        {/* Layer 2: Upper section transition & light central clarity while preserving lower curves */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/40 via-[#FFFFFF]/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FFFFFF]/70 to-transparent" />
+      </div>
+
+      {/* Layer 3: Split-Screen Lifecycle Content */}
+      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Editorial Split-Screen */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Operational Journey Stages */}

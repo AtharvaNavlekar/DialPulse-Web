@@ -9,69 +9,35 @@ export function HomeHeroSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[#F7F9F8] pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-[#D8E0DD]">
-      {/* Restrained DialPulse M3 Atmospheric Backdrop (strictly #CCE8E1, #E5ECE9, #00695C, #F7F9F8, #FFFFFF) */}
+    <section className="relative isolate overflow-hidden bg-[#FFFFFF] pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-[#D8E0DD]">
+      {/* Layer 1: Supplied DialPulse Hero Atmospheric Landscape framed near natural 16:9 proportions */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[660px] sm:h-[780px] lg:h-[880px] xl:h-[980px] -z-10 overflow-hidden bg-[#F7F9F8]"
       >
-        {/* Top soft sage-to-teal radial atmosphere */}
+        <img
+          src="/assets/backgrounds/hero-bg.webp"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-full object-cover object-[center_70%] sm:object-bottom select-none"
+        />
+        {/* Layer 2: Subtle top edge & center-sky readability veil without obscuring left/right landscape */}
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FFFFFF]/50 to-transparent" />
         <div
-          className="absolute inset-x-0 top-0 h-[620px]"
+          className="absolute inset-x-0 top-0 h-[400px] sm:h-[440px]"
           style={{
             background:
-              'radial-gradient(ellipse 75% 58% at 50% 0%, rgba(204, 232, 225, 0.72) 0%, rgba(229, 236, 233, 0.42) 48%, rgba(247, 249, 248, 0) 80%)',
+              'radial-gradient(ellipse 46% 60% at 50% 28%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 60%, rgba(255, 255, 255, 0) 100%)',
           }}
         />
-        {/* Subtle secondary lower wash behind the floating CRM dashboard */}
-        <div
-          className="absolute inset-x-0 top-[340px] h-[480px]"
-          style={{
-            background:
-              'radial-gradient(ellipse 68% 55% at 50% 45%, rgba(0, 105, 92, 0.075) 0%, rgba(204, 232, 225, 0.28) 45%, rgba(255, 255, 255, 0) 78%)',
-          }}
-        />
-        {/* Subtle architectural arcs & precision lines derived strictly from M3 primary/outline tokens */}
-        <svg
-          className="absolute left-1/2 top-0 -translate-x-1/2 w-[1440px] max-w-none h-[760px] opacity-65"
-          viewBox="0 0 1440 760"
-          fill="none"
-        >
-          <circle
-            cx="720"
-            cy="120"
-            r="340"
-            stroke="#00695C"
-            strokeOpacity="0.08"
-            strokeWidth="1"
-          />
-          <circle
-            cx="720"
-            cy="120"
-            r="520"
-            stroke="#00695C"
-            strokeOpacity="0.06"
-            strokeWidth="1"
-            strokeDasharray="4 8"
-          />
-          <circle
-            cx="720"
-            cy="120"
-            r="700"
-            stroke="#4A635D"
-            strokeOpacity="0.05"
-            strokeWidth="1"
-          />
-          <path
-            d="M0 490 Q 360 420 720 465 T 1440 440 L 1440 760 L 0 760 Z"
-            fill="#FFFFFF"
-            fillOpacity="0.58"
-          />
-        </svg>
-        {/* Smooth vertical transition into the clean white canvas below */}
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/80 to-transparent" />
+        {/* Smooth atmospheric transition into the clean white canvas behind the lower dashboard & next section */}
+        <div className="absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/75 to-transparent" />
       </div>
 
+      {/* Layer 3: Interactive Hero Copy & Floating CRM Dashboard */}
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Centered Enterprise SaaS Hero Content (720-860px measure) */}
         <motion.div

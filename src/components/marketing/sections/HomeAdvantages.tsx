@@ -32,14 +32,29 @@ export function HomeAdvantages() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
           {/* Column 1: Unified Client Operations */}
           <article className="rounded-[18px] border border-[#D8E0DD] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col">
-            <div className="rounded-[14px] bg-[#F7F9F8] border border-[#E5ECE9] p-5 mb-6">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="w-10 h-10 rounded-[10px] bg-[#CCE8E1] text-[#00201B] flex items-center justify-center">
-                  <Layers className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span className="text-[11px] font-mono text-[#52605C]">01 · Unified Record</span>
+            <div className="relative isolate overflow-hidden rounded-[14px] bg-[#F7F9F8] border border-[#E5ECE9] p-5 mb-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+              >
+                <img
+                  src="/assets/backgrounds/capabilities-bg.webp"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-left-top opacity-85 select-none"
+                />
+                <div className="absolute inset-0 bg-[#F7F9F8]/35" />
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="w-10 h-10 rounded-[10px] bg-[#CCE8E1] text-[#00201B] flex items-center justify-center">
+                    <Layers className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-[11px] font-mono text-[#52605C]">01 · Unified Record</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
                 <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5ECE9] p-2.5 text-center">
                   <GitBranch className="w-3.5 h-3.5 text-[#00695C] mx-auto mb-1" aria-hidden="true" />
                   <div className="text-[11px] font-semibold text-[#18211F]">Pipeline</div>
@@ -52,6 +67,7 @@ export function HomeAdvantages() {
                   <MessageSquare className="w-3.5 h-3.5 text-[#00695C] mx-auto mb-1" aria-hidden="true" />
                   <div className="text-[11px] font-semibold text-[#18211F]">Messages</div>
                 </div>
+              </div>
               </div>
             </div>
 
@@ -97,23 +113,39 @@ export function HomeAdvantages() {
 
           {/* Column 3: Operational Efficiency */}
           <article className="rounded-[18px] border border-[#D8E0DD] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col">
-            <div className="rounded-[14px] bg-[#F7F9F8] border border-[#E5ECE9] p-5 mb-6">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="w-10 h-10 rounded-[10px] bg-[#CCE8E1] text-[#00201B] flex items-center justify-center">
-                  <Gauge className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span className="text-[11px] font-mono text-[#52605C]">03 · Daily Velocity</span>
+            <div className="relative isolate overflow-hidden rounded-[14px] bg-[#F7F9F8] border border-[#E5ECE9] p-5 mb-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+              >
+                <img
+                  src="/assets/backgrounds/capabilities-bg.webp"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-right-bottom opacity-85 select-none"
+                />
+                <div className="absolute inset-0 bg-[#F7F9F8]/35" />
               </div>
-              <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5ECE9] p-3 space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#18211F]">
-                    <Clock className="w-3.5 h-3.5 text-[#00695C]" aria-hidden="true" />
-                    <span>Follow-up Queue</span>
-                  </span>
-                  <span className="font-mono text-[11px] text-[#00695C] tabular-nums">Prioritized</span>
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="w-10 h-10 rounded-[10px] bg-[#CCE8E1] text-[#00201B] flex items-center justify-center">
+                    <Gauge className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-[11px] font-mono text-[#52605C]">03 · Daily Velocity</span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-[#E5ECE9] overflow-hidden">
-                  <div className="h-full w-3/4 rounded-full bg-[#00695C]" />
+                <div className="rounded-[8px] bg-[#FFFFFF] border border-[#E5ECE9] p-3 space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#18211F]">
+                      <Clock className="w-3.5 h-3.5 text-[#00695C]" aria-hidden="true" />
+                      <span>Follow-up Queue</span>
+                    </span>
+                    <span className="font-mono text-[11px] text-[#00695C] tabular-nums">Prioritized</span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-[#E5ECE9] overflow-hidden">
+                    <div className="h-full w-3/4 rounded-full bg-[#00695C]" />
+                  </div>
                 </div>
               </div>
             </div>

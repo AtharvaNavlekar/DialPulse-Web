@@ -48,8 +48,23 @@ export function HomeCapabilitiesMosaic() {
         {/* 12-Column Asymmetric Capability Mosaic */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6">
           {/* Featured 6-col x 2-row Panel: Leads & Pipeline Management */}
-          <article className="md:col-span-2 lg:col-span-6 lg:row-span-2 rounded-[18px] border border-[#D8E0DD] bg-[#F7F9F8] p-6 sm:p-7 flex flex-col justify-between gap-6">
-            <div>
+          <article className="relative isolate overflow-hidden md:col-span-2 lg:col-span-6 lg:row-span-2 rounded-[18px] border border-[#D8E0DD] bg-[#F7F9F8] p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+            >
+              <img
+                src="/assets/backgrounds/capabilities-bg.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-left-top opacity-85 select-none"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#F7F9F8]/55 via-[#FFFFFF]/45 to-[#F7F9F8]/65" />
+            </div>
+
+            <div className="relative z-10">
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="inline-flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-[10px] bg-[#CCE8E1] text-[#00201B] flex items-center justify-center shrink-0">
@@ -77,7 +92,7 @@ export function HomeCapabilitiesMosaic() {
             </div>
 
             {/* Compact Data-Backed Pipeline Preview */}
-            <div className="rounded-[14px] border border-[#D8E0DD] bg-[#FFFFFF] overflow-hidden">
+            <div className="relative z-10 rounded-[14px] border border-[#D8E0DD] bg-[#FFFFFF] overflow-hidden shadow-[0_6px_18px_-12px_rgba(0,32,27,0.12)]">
               <div className="px-4 py-2.5 border-b border-[#E5ECE9] bg-[#F1F5F3]/70 flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[#18211F]">Pipeline Stage Snapshot</span>
                 <span className="font-mono text-[11px] text-[#52605C] tabular-nums">
@@ -149,7 +164,7 @@ export function HomeCapabilitiesMosaic() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-1">
               <span className="text-xs text-[#52605C]">
                 Supports list view, Kanban board, and CSV import deduplication
               </span>
@@ -260,8 +275,23 @@ export function HomeCapabilitiesMosaic() {
           </article>
 
           {/* Bottom Middle (3 cols): Reports & Intelligence */}
-          <article className="lg:col-span-3 rounded-[18px] border border-[#D8E0DD] bg-[#F7F9F8] p-5 flex flex-col justify-between gap-4">
-            <div>
+          <article className="relative isolate overflow-hidden lg:col-span-3 rounded-[18px] border border-[#D8E0DD] bg-[#F7F9F8] p-5 flex flex-col justify-between gap-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+            >
+              <img
+                src="/assets/backgrounds/capabilities-bg.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-right-bottom opacity-80 select-none"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#F7F9F8]/80 via-[#F7F9F8]/50 to-[#F7F9F8]/35" />
+            </div>
+
+            <div className="relative z-10">
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="w-8 h-8 rounded-[9px] bg-[#FFFFFF] border border-[#D8E0DD] text-[#00695C] flex items-center justify-center shrink-0">
                   <BarChart3 className="w-4 h-4" aria-hidden="true" />
@@ -282,7 +312,7 @@ export function HomeCapabilitiesMosaic() {
             </div>
 
             {/* Compact Tabular Report Preview */}
-            <div className="rounded-[12px] border border-[#D8E0DD] bg-[#FFFFFF] p-3 space-y-2.5">
+            <div className="relative z-10 rounded-[12px] border border-[#D8E0DD] bg-[#FFFFFF] p-3 space-y-2.5">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[11px] font-medium text-[#52605C]">Open Pipeline</span>
                 <span className="text-sm font-display font-bold text-[#18211F] tabular-nums">
@@ -314,7 +344,7 @@ export function HomeCapabilitiesMosaic() {
             <button
               type="button"
               onClick={() => handleInspectCapability(3, 'reports_intelligence')}
-              className="w-full min-h-[40px] px-3 rounded-[8px] bg-[#FFFFFF] hover:bg-[#F1F5F3] border border-[#D8E0DD] text-xs font-semibold text-[#18211F] transition-colors cursor-pointer text-left flex items-center justify-between"
+              className="relative z-10 w-full min-h-[40px] px-3 rounded-[8px] bg-[#FFFFFF] hover:bg-[#F1F5F3] border border-[#D8E0DD] text-xs font-semibold text-[#18211F] transition-colors cursor-pointer text-left flex items-center justify-between"
             >
               <span>Inspect reporting</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#00695C] shrink-0" aria-hidden="true" />

@@ -307,14 +307,34 @@ function RoleVisualCard({ roleId }: { roleId: RoleStoryItem['id'] }) {
 
 export function HomeRoleShowcase() {
   return (
-    <section
-      className="py-20 sm:py-24 lg:py-28 border-b border-[#D8E0DD] relative overflow-hidden"
-      style={{
-        background:
-          'linear-gradient(180deg, #FFFFFF 0%, #F7F9F8 14%, #F1F5F3 52%, #F7F9F8 88%, #FFFFFF 100%)',
-      }}
-    >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+    <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28 bg-[#F7F9F8] border-b border-[#D8E0DD]">
+      {/* Layer 1: Continuous Full-Width Role Environment Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <img
+          src="/assets/backgrounds/roles-bg.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-85 sm:opacity-95 select-none"
+        />
+        {/* Layer 2: Soft edge fades into adjacent sections and subtle central legibility wash */}
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#F7F9F8] via-[#F7F9F8]/65 to-transparent" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 72% at 50% 50%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.18) 62%, rgba(255, 255, 255, 0) 100%)',
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/75 to-transparent" />
+      </div>
+
+      {/* Layer 3: Interactive & Editorial Role Storytelling Content */}
+      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Centered Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-20">
           <p className="text-xs font-mono font-semibold text-[#00695C] tracking-[0.08em] mb-3">
